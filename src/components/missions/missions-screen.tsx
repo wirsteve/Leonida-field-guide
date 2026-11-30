@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpenCheck, Check, ChevronDown, ChevronRight, Eye, Lightbulb, Save, Trophy } from "lucide-react";
+import { BookOpenCheck, Check, ChevronDown, ChevronRight, Eye, Lightbulb, Lock, Save, Trophy } from "lucide-react";
 import type { GuideEvaluation, PublicGuideRecord, RosterEntry } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { isFun } from "@/components/guide/labels";
@@ -52,11 +52,13 @@ export function MissionsScreen() {
 
   return (
     <main className="page">
-      <header className="pb-5 pt-4">
-        <p className="eyebrow text-sea">{stage ? `${stage.chapterLabel} · Missions` : "Missions"}</p>
-        <h1 className="headline mt-2 text-[2.1rem] leading-[1.02] text-ivory text-balance">{stage?.title ?? "Your missions"}</h1>
-        {stage?.intro && <p className="mt-3 text-[1rem] leading-relaxed text-ivory-2">{stage.intro}</p>}
-      </header>
+      <MissionDossier
+        chapterLabel={stage?.chapterLabel ?? null}
+        chapter={chapter}
+        title={stage?.title ?? "Your missions"}
+        intro={stage?.intro}
+        roster={roster}
+      />
       <StatusBanner />
 
       {evaluation && <ReadinessPanel readiness={evaluation.readiness} compact />}
@@ -76,11 +78,8 @@ export function MissionsScreen() {
           <SectionLabel>
             <span id="up-next">Up next in the story</span>
           </SectionLabel>
-          <div className="space-y-3">
-            {upNext.map((r) => (
-              <UpNextCard key={r.id} record={r} />
-            ))}
-          </div>
+          <UpNextCard record={upNext[0]} />
+          {upNext.length > 1 && <AlsoOpen records={upNext.slice(1)} />}
         </section>
       )}
 
@@ -128,49 +127,213 @@ export function MissionsScreen() {
   );
 }
 
+/** "(Jason)" → J, "(Lucia)" → L, "(together)" → J+L, from a neutral label. */
+function whoOf(label: string): { short: string; long: string } | null {
+  const m = /\((Jason|Lucia|together)\)/i.exec(label);
+  if (!m) return null;
+  const who = m[1].toLowerCase();
+  return who === "jason" ? { short: "J", long: "Jason" } : who === "lucia" ? { short: "L", long: "Lucia" } : { short: "J+L", long: "Jason and Lucia" };
+}
+
+function stripWho(label: string): string {
+  return label.replace(/\s*\((?:Jason|Lucia|together)\)\s*$/i, "");
+}
+
+function AlsoOpen({ records }: { records: PublicGuideRecord[] }) {
+  const { openRecord } = useActions();
+  return (
+    <div className="mt-3">
+      <p className="eyebrow mb-2 text-ivory-3">Also open now</p>
+      <ul className="space-y-2">
+        {records.map((r) => (
+          <li key={r.id}>
+            <button
+              type="button"
+              onClick={() => openRecord(r.id)}
+              className="tap flex min-h-12 w-full items-center gap-2.5 rounded-2xl border border-gold/25 bg-gold/5 px-3.5 text-left hover:bg-gold/10"
+            >
+              <span className="size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+              <span className="min-w-0 flex-1 truncate text-[0.95rem] text-ivory">{r.nameWithheld ? stripWho(r.name) : r.name}</span>
+              {r.nameWithheld && <WhoBadge label={r.name} />}
+              <span className="inline-flex items-center gap-1 text-[0.8125rem] text-gold">
+                <Lightbulb size={14} aria-hidden /> {hasGuide(r) ? "Guide" : "Details"}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function WhoBadge({ label }: { label: string }) {
+  const who = whoOf(label);
+  if (!who) return null;
+  return (
+    <span
+      title={who.long}
+      className="inline-grid h-6 min-w-6 shrink-0 place-items-center rounded-full bg-ivory/10 px-1.5 font-[family-name:var(--font-display)] text-[0.75rem] font-semibold tracking-wide text-ivory-2"
+    >
+      <span aria-hidden>{who.short}</span>
+      <span className="sr-only">Playing as {who.long}</span>
+    </span>
+  );
+}
+
+function ProgressRing({ value, total, size = 64 }: { value: number; total: number; size?: number }) {
+  const r = (size - 8) / 2;
+  const c = 2 * Math.PI * r;
+  const pct = total > 0 ? value / total : 0;
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden className="-rotate-90">
+        <defs>
+          <linearGradient id="ring-sunset" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--color-coral)" />
+            <stop offset="55%" stopColor="var(--color-gold)" />
+            <stop offset="100%" stopColor="var(--color-sea)" />
+          </linearGradient>
+        </defs>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(242 238 229 / 0.1)" strokeWidth="6" />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="url(#ring-sunset)"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeDasharray={`${c * pct} ${c}`}
+          style={{ transition: "stroke-dasharray 700ms var(--ease-out-soft)" }}
+        />
+      </svg>
+      <span className="absolute inset-0 grid place-items-center font-[family-name:var(--font-display)] text-[1rem] font-semibold text-ivory">
+        {Math.round(pct * 100)}%
+      </span>
+    </div>
+  );
+}
+
+/** One segment per mission: done, available now, or not reached. */
+function SegmentBar({ entries }: { entries: RosterEntry[] }) {
+  return (
+    <span aria-hidden className="mt-2 flex h-1.5 w-full gap-[3px]">
+      {entries.map((e) => (
+        <span
+          key={e.recordId}
+          className={cx(
+            "h-full flex-1 rounded-full",
+            e.status === "completed" ? "bg-sea" : e.status === "available" ? "bg-gold" : "bg-ivory/10",
+          )}
+        />
+      ))}
+    </span>
+  );
+}
+
+function MissionDossier({
+  chapterLabel, chapter, title, intro, roster,
+}: { chapterLabel: string | null; chapter: number | null; title: string; intro?: string; roster: RosterEntry[] }) {
+  const inChapter = roster.filter((r) => r.chapter === chapter);
+  const chapterDone = inChapter.filter((r) => r.status === "completed").length;
+  const storyDone = roster.filter((r) => r.status === "completed").length;
+  return (
+    <header className="relative mt-2 overflow-hidden rounded-[1.6rem] border border-rule-strong bg-panel">
+      <div aria-hidden className="horizon chart-grid absolute inset-0" />
+      <div className="relative p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="eyebrow text-sea">{chapterLabel ? `${chapterLabel} · Missions` : "Missions"}</p>
+            <h1 className="headline mt-2 text-[1.95rem] leading-[1.04] text-ivory text-balance">{title}</h1>
+          </div>
+          {chapter !== null && (
+            <span aria-hidden className="numeral numeral-lit -mr-1 shrink-0 text-[5.25rem]">
+              {String(chapter).padStart(2, "0")}
+            </span>
+          )}
+        </div>
+        {intro && <p className="mt-3 text-[0.95rem] leading-relaxed text-ivory-2">{intro}</p>}
+        {roster.length > 0 && (
+          <div className="mt-5 flex items-center gap-4 rounded-2xl bg-ink/45 p-3.5">
+            <ProgressRing value={chapterDone} total={inChapter.length} />
+            <div className="min-w-0 flex-1">
+              <p className="eyebrow text-ivory-3">This chapter</p>
+              <p className="mt-1 text-[0.95rem] text-ivory">
+                {chapterDone} of {inChapter.length} story missions
+              </p>
+              <p className="eyebrow mt-3 text-ivory-3">Whole story</p>
+              <div className="mt-1.5 flex items-center gap-2">
+                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ivory/10">
+                  <span
+                    className="block h-full rounded-full bg-gradient-to-r from-coral via-gold to-sea"
+                    style={{ width: `${(storyDone / roster.length) * 100}%`, transition: "width 700ms var(--ease-out-soft)" }}
+                  />
+                </span>
+                <span className="text-[0.75rem] tabular-nums text-ivory-3">
+                  {storyDone}/{roster.length}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
+
 function UpNextCard({ record }: { record: PublicGuideRecord }) {
   const { openRecord, openCheck, mark } = useActions();
   const guide = hasGuide(record);
   const firstPrep = record.prep?.[0];
   return (
-    <article className="rounded-[var(--radius-card)] border border-rule-strong bg-panel p-4">
-      <button type="button" onClick={() => openRecord(record.id)} className="tap block w-full text-left">
-        <p className="headline text-[1.35rem] leading-tight text-ivory">{record.name}</p>
-        {firstPrep ? (
-          <p className="mt-2 flex gap-2 text-[0.9rem] leading-relaxed text-ivory-2">
-            <BookOpenCheck size={16} className="mt-1 shrink-0 text-gold" aria-hidden />
-            <span>
-              <span className="font-medium text-gold">Before you start: </span>
-              {firstPrep}
+    <article className="sunset-ring relative overflow-hidden rounded-[var(--radius-card)] p-4">
+      <div aria-hidden className="horizon absolute inset-0 opacity-70" />
+      <div className="relative">
+        <p className="eyebrow flex items-center gap-2 text-coral">
+          <span className="beacon size-2 rounded-full bg-coral" aria-hidden />
+          Next job
+        </p>
+        <button type="button" onClick={() => openRecord(record.id)} className="tap mt-2 block w-full text-left">
+          <span className="flex items-center gap-2">
+            <span className="headline text-[1.5rem] leading-tight text-ivory">{record.nameWithheld ? stripWho(record.name) : record.name}</span>
+            {record.nameWithheld && <WhoBadge label={record.name} />}
+          </span>
+          {firstPrep ? (
+            <span className="mt-2 flex gap-2 text-[0.9rem] leading-relaxed text-ivory-2">
+              <BookOpenCheck size={16} className="mt-1 shrink-0 text-gold" aria-hidden />
+              <span>
+                <span className="font-medium text-gold">Before you start: </span>
+                {firstPrep}
+              </span>
             </span>
-          </p>
-        ) : (
-          <p className="mt-1.5 text-[0.9rem] text-ivory-3">{record.guidance}</p>
-        )}
-        {record.saveBeforeStarting && <p className="mt-2 text-[0.8125rem] font-medium text-coral">Make a separate save before starting.</p>}
-      </button>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => openRecord(record.id)}
-          className="tap inline-flex min-h-11 items-center gap-1.5 rounded-full bg-gold px-4 text-[0.875rem] font-medium text-ink hover:bg-[#ebc27e]"
-        >
-          <Lightbulb size={16} aria-hidden /> {guide ? "Mission guide" : "Details"}
+          ) : (
+            <span className="mt-1.5 block text-[0.9rem] text-ivory-3">{record.guidance}</span>
+          )}
+          {record.saveBeforeStarting && <span className="mt-2 block text-[0.8125rem] font-medium text-coral">Make a separate save before starting.</span>}
         </button>
-        <button
-          type="button"
-          onClick={() => openCheck(record.id)}
-          className="tap inline-flex min-h-11 items-center rounded-full bg-ivory/8 px-4 text-[0.875rem] text-ivory hover:bg-ivory/12"
-        >
-          Check before starting
-        </button>
-        <button
-          type="button"
-          onClick={() => mark(record, "complete")}
-          className="tap inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ivory/8 px-4 text-[0.875rem] text-ivory hover:bg-ivory/12"
-        >
-          <Check size={16} aria-hidden /> Done
-        </button>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => openRecord(record.id)}
+            className="tap inline-flex min-h-11 items-center gap-1.5 rounded-full bg-gold px-4 text-[0.875rem] font-medium text-ink hover:bg-[#ebc27e]"
+          >
+            <Lightbulb size={16} aria-hidden /> {guide ? "Mission guide" : "Details"}
+          </button>
+          <button
+            type="button"
+            onClick={() => openCheck(record.id)}
+            className="tap inline-flex min-h-11 items-center rounded-full bg-ivory/8 px-4 text-[0.875rem] text-ivory hover:bg-ivory/12"
+          >
+            Check before starting
+          </button>
+          <button
+            type="button"
+            onClick={() => mark(record, "complete")}
+            className="tap inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ivory/8 px-4 text-[0.875rem] text-ivory hover:bg-ivory/12"
+          >
+            <Check size={16} aria-hidden /> Done
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -262,6 +425,7 @@ function ChapterGroup({
   const [toggled, setToggled] = useState<boolean | null>(null);
   const open = toggled ?? current;
   const done = entries.filter((e) => e.status === "completed").length;
+  const complete = done === entries.length;
   const label = `Chapter ${String(chapter).padStart(2, "0")}`;
   return (
     <section aria-label={`${label} story`}>
@@ -270,21 +434,32 @@ function ChapterGroup({
         aria-expanded={open}
         onClick={() => setToggled(!open)}
         className={cx(
-          "tap flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border px-4 text-left hover:bg-panel/70",
-          current ? "border-sea/40 bg-sea/8" : "border-rule bg-panel/40",
+          "tap flex w-full items-center gap-3 rounded-[var(--radius-card)] px-4 py-3 text-left",
+          current ? "sunset-ring" : "border border-rule bg-panel/45 hover:bg-panel/70",
         )}
       >
-        <span className="text-[0.95rem] font-medium text-ivory">
-          {label}
-          {current && <span className="ml-2 text-[0.75rem] font-normal text-sea">You&apos;re here</span>}
+        <span aria-hidden className={cx("numeral w-12 shrink-0 text-[2.6rem]", (current || complete) && "numeral-lit")}>
+          {String(chapter).padStart(2, "0")}
         </span>
-        <span className="flex items-center gap-2 text-[0.8125rem] text-ivory-3">
-          <span>{`${done} of ${entries.length} done`}</span>
-          <ChevronDown size={18} className={cx("transition-transform", open && "rotate-180")} aria-hidden />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center justify-between gap-2">
+            <span className="flex min-w-0 items-center gap-2 text-[0.95rem] font-medium text-ivory">
+              <span className="shrink-0">{label}</span>
+              {current && (
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.75rem] font-normal text-coral">
+                  <span className="beacon size-1.5 rounded-full bg-coral" aria-hidden /> You&apos;re here
+                </span>
+              )}
+              {complete && !current && <span className="text-[0.75rem] font-normal text-sea">Complete</span>}
+            </span>
+            <ChevronDown size={18} className={cx("shrink-0 text-ivory-3 transition-transform", open && "rotate-180")} aria-hidden />
+          </span>
+          <SegmentBar entries={entries} />
+          <span className="mt-1.5 block text-[0.75rem] tabular-nums text-ivory-3">{`${done} of ${entries.length} done`}</span>
         </span>
       </button>
       {open && (
-        <ul className="mt-2 divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
+        <ul className="rise-in mt-2 divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
           {entries.map((entry, i) => (
             <RosterRow key={entry.recordId} entry={entry} index={i + 1} chapter={chapter} revealed={revealed} />
           ))}
@@ -299,9 +474,11 @@ function RosterRow({ entry, index, chapter, revealed }: { entry: RosterEntry; in
   const done = entry.status === "completed";
   const title = revealed.titles[entry.recordId];
   const name = title ?? entry.label;
-  const sub = done ? null : entry.status === "available" ? "Available now" : "Not reached in the guide yet";
+  const hiddenName = entry.nameWithheld && !title;
+  // A withheld title shows as "Story mission" plus who you play as.
+  const shown = hiddenName ? stripWho(entry.label) : name;
   return (
-    <li className={cx("flex items-center", entry.status === "upcoming" ? "bg-panel/25" : "bg-panel/50")}>
+    <li className={cx("flex items-center", entry.status === "upcoming" ? "bg-panel/25" : entry.status === "available" ? "bg-gold/5" : "bg-panel/50")}>
       <button
         type="button"
         aria-label={done ? `${name}: done. Mark not done` : `Mark chapter ${chapter} story mission ${index} complete`}
@@ -309,23 +486,41 @@ function RosterRow({ entry, index, chapter, revealed }: { entry: RosterEntry; in
         onClick={() => mark({ id: entry.recordId, name }, done ? null : "complete")}
         className="tap grid size-14 shrink-0 place-items-center"
       >
-        <span className={cx("grid size-7 place-items-center rounded-full border-2", done ? "border-sea bg-sea text-ink" : "border-ivory-3/60")}>
-          {done && <Check size={15} strokeWidth={3} aria-hidden />}
-        </span>
+        {done ? (
+          <span className="stamp-in grid size-7 place-items-center rounded-full bg-sea text-ink shadow-[0_0_0_3px_rgb(118_188_175/0.18)]">
+            <Check size={15} strokeWidth={3} aria-hidden />
+          </span>
+        ) : (
+          <span className={cx("grid size-7 place-items-center rounded-full border-2", entry.status === "available" ? "border-gold" : "border-ivory-3/50")} />
+        )}
       </button>
       <button
         type="button"
         disabled={entry.status === "upcoming"}
         onClick={() => openRecord(entry.recordId)}
-        className="tap flex min-h-14 min-w-0 flex-1 items-center gap-2 py-2 pr-2 text-left disabled:cursor-default"
+        className="tap flex min-h-14 min-w-0 flex-1 items-center gap-2.5 py-2 pr-2 text-left disabled:cursor-default"
       >
-        <span className="w-6 shrink-0 text-[0.8125rem] tabular-nums text-ivory-3">{String(index).padStart(2, "0")}</span>
+        <span className="w-6 shrink-0 font-[family-name:var(--font-display)] text-[0.875rem] font-semibold tabular-nums text-ivory-3">
+          {String(index).padStart(2, "0")}
+        </span>
         <span className="min-w-0 flex-1">
-          <span className={cx("block truncate text-[0.975rem]", done ? "text-ivory-2" : entry.status === "upcoming" ? "text-ivory-3" : "text-ivory")}>{name}</span>
-          {sub && <span className="block text-[0.75rem] text-ivory-3">{sub}</span>}
+          <span className="flex items-center gap-2">
+            <span className={cx("truncate text-[0.975rem]", done ? "text-ivory-2" : entry.status === "upcoming" ? "text-ivory-3" : "text-ivory")}>{shown}</span>
+            {hiddenName && <WhoBadge label={entry.label} />}
+          </span>
+          {entry.status === "available" && (
+            <span className="mt-0.5 flex items-center gap-1.5 text-[0.75rem] text-gold">
+              <span className="size-1.5 rounded-full bg-gold" aria-hidden /> Available now
+            </span>
+          )}
+          {entry.status === "upcoming" && (
+            <span className="mt-0.5 flex items-center gap-1 text-[0.75rem] text-ivory-3">
+              <Lock size={11} aria-hidden /> Not reached yet
+            </span>
+          )}
         </span>
       </button>
-      {entry.nameWithheld && !title && <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />}
+      {hiddenName && <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />}
     </li>
   );
 }

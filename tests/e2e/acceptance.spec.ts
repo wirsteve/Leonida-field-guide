@@ -163,8 +163,8 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     // Ticking a side mission off works from the tracker.
     await main(page).getByRole("button", { name: "Mark Check Out McKittrick Farm complete" }).click();
     await expect(page.getByText(/Marked complete|Check Out McKittrick Farm/).first()).toBeVisible();
-    // No chapter totals: counts read "N done", never "N of M".
-    await expect(main(page).getByText(/\d+ of \d+ (story )?missions/)).toHaveCount(0);
+    // Progress is shown per chapter and for the whole story (owner asked to see everything).
+    await expect(main(page).getByText(/^\d+ of \d+ story missions$/)).toBeVisible();
   });
 
   test("each mission has a spoiler-free guide with hints revealed one tap at a time", async ({ page }) => {
