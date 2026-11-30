@@ -1,0 +1,595 @@
+[
+  {
+    "id": "story-301",
+    "title": "Welcome to Vice City",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Welcome to Vice City Walkthrough",
+        "supports": "Objectives, back entrance, optional cash for dancers, covered parking, apartment on second floor, rewards. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/welcome-to-vice-city",
+        "publisher": "GTABase",
+        "title": "Welcome to Vice City | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route and rewards; trophy for completing Chapter 2. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638542",
+        "publisher": "Game8",
+        "title": "List of All Choices and Consequences | GTA 6",
+        "supports": "Choices and their stated consequences for this mission. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638531",
+        "publisher": "Game8",
+        "title": "Missables and Points of No Return | GTA 6",
+        "supports": "Apartment laptop puzzle (free garage and car) is lost when you leave the apartment at the start of Chapter 4. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "A short, relaxed drive-and-talk mission with no combat.",
+      "If you accept the cash offered inside, you have to spend all of it before you can continue. Declining is fine too and makes the mission shorter.",
+      "When you get home, park in the covered spot. That's where your owned cars are kept for this chapter."
+    ],
+    "hints": [
+      "If the front door turns you away, you're not stuck. There's another way in.",
+      "Walk around the building to the entrance on the other side.",
+      "Talk to the door staff out front, then go around to the far side of the building, where your contact comes out to meet you. Follow them inside and up the stairs."
+    ],
+    "missable": "Your home base for this chapter hides a laptop puzzle with a worthwhile reward. Solve it during this chapter: it can't be done later.",
+    "restrictedNotes": "Starts automatically after Chapter 2 'Checking Out' while driving into Vice City. Jason calls Dre'Quan, meet at the Jack of Hearts strip club in Crosstown. Bouncer refuses entry at the front; go round to the other entrance, Dre'Quan offers cash to throw at dancers (accept/decline; G8 says accepting means spending all of it before progressing). Upstairs meet Boobie Ike, who lets the couple stay in his apartment. Drive to Bayside Apartments, park in covered spot, apartment 201 on the second floor. Rewards: Bayside Apartments 201 (Ch3 home), trophy 'T**s Ass Drug Money' (Complete Chapter 2), and Moses texts afterward that Pay 'n' Sprays now buy/register Standard Tracker cars. MISSABLE (G8-MISS): Boobie's laptop password puzzle in this apartment gives the free Del Rio Boulevard Garage and Vanessa's Growler (Standout car, sells ~$20,500, registers $29,450). Lost permanently when you leave the apartment in Ch4 opener 'Ocean Beach' (story-401). No cash reward. No sources give a duration; estimatedMinutes left null. GTABASE UPDATE (read 2026-11-30): Declining the cash shortens the mission: Lucia takes the cash and goes off alone while Dre'Quan takes Jason straight upstairs. The Ubermacht '85 Sentinel you arrive in sells for about $1,760 at a Pay 'n' Spray. Reward now listed as 'Bayside Safehouse'."
+  },
+  {
+    "id": "story-302",
+    "title": "Dealer's Choice",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Dealer's Choice (Go See Dre'Quan) Walkthrough",
+        "supports": "Start in studio, hook question, Cut/Pure choice, deal, confrontation melee, drive to Southside; reward line $1,500 for Pure; says choice has no later effect. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/dealers-choice",
+        "publisher": "GTABase",
+        "title": "Dealer's Choice | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route; Cut/Pure 'Affects: mission only'; peaceful deal gives Professional bonus. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638542",
+        "publisher": "Game8",
+        "title": "List of All Choices and Consequences | GTA 6",
+        "supports": "Choices and their stated consequences for this mission. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/639173",
+        "publisher": "Game8",
+        "title": "Chapter 3 Walkthrough and All Missions | GTA 6",
+        "supports": "Chapter 3 order and overview advice on choices. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Play as Jason. This one is his alone.",
+      "Head back to the club and go up to the studio to start it."
+    ],
+    "tips": [
+      "Mostly driving and talking, with a short scuffle at the end that you can settle with your fists.",
+      "Partway through you pick between two options. The cleaner one keeps things calm; the other can turn into a gunfight.",
+      "If things do turn violent, grab the money first and leave quickly before the police arrive. You still get paid as long as you took the money.",
+      "Settling things without violence earns a bonus for your criminal profile."
+    ],
+    "hints": [
+      "When someone blocks your way after the deal, you don't need a gun.",
+      "The person who confronts you will attack whatever you say, so be ready to fight.",
+      "Knock him out with melee, get back in the car, and drive your passenger toward the marker. A cutscene takes over partway there."
+    ],
+    "missable": null,
+    "restrictedNotes": "Jason only. Start at Jack of Hearts recording booth with Dre'Quan. CHOICE 1 (timed): which hook for the song: 'Big Ol' Titties' or 'Finger in My Booty Hole' (G8; one web summary says timeout defaults to Big Ol' Titties, unverified). G8: the chosen hook is the lyric you hear in the Real Dimez song 'Cooties' on the radio and in cutscenes later, so it is a lasting but purely cosmetic choice. Boobie says the apartment comes with a favor. Drive with Dre'Quan to Tyrone (La Perle) for product. CHOICE 2: Cut or Pure. Pure: buyers test and pay with no trouble. Cut: buyers notice; offer half price to settle peacefully (product handed back with money), or 'Take it or leave it' leads to a fight (G8: possible wanted level). Football-throwing tutorial in the park. Peaceful resolution = Professional criminal-profile bonus. A man then claims the bag is his and attacks regardless; knock him out. Drive Dre'Quan toward Southside; cutscene: Cal fails to crack the hard drive and mentions Brian's old Vice City contact. MONEY CONFLICT: PPX header says $1,500 for Pure, but PPX body says you gain no money either way; G8 choices says Cut gives half money; G8 Ch3 overview says Cut gives more cash plus a shootout. Repo's SIDE_MONEY_CH3_END.md settled on $1,500 either way. PPX and GB both say Cut/Pure has no effect beyond this mission. Not flagged saveBefore because neither choice blocks content; the hook is cosmetic. Unlocks afterwards (per repo research): Get Your Wheels task, Yago street races, Mami Knows Best, Dubious Provenance, Meet the Heders gate. GTABASE UPDATE (read 2026-11-30): Skipping the recording session by asking to see Boobie skips the hook choice entirely. With Cut, the buyers notice it's stepped on and draw guns; focus on the buyer to answer: half price settles it peacefully, 'Take It or Leave It' (default on timeout) starts a shootout. In a shootout grab the money bag from the back of the car first (an FRA assault rifle is on the trunk) and leave fast or police arrive with 2 stars; you still get paid if you took the money."
+  },
+  {
+    "id": "story-303",
+    "title": "Meet the Heders",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Meet the Heders Walkthrough",
+        "supports": "Unlock timing (Cal visit, then Brian call 1-2 days later), clothes bag start, Surf and Turf relationship bonus, cigar choice, van disguise, SCOOP container on top of middle stack, trailer chase, lockup, Cut-off Tool reward. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/meet-the-heders",
+        "publisher": "GTABase",
+        "title": "Meet the Heders | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route; extra container holds a cigar and $600. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638542",
+        "publisher": "Game8",
+        "title": "List of All Choices and Consequences | GTA 6",
+        "supports": "Choices and their stated consequences for this mission. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "This one takes a while to unlock. Let a day or two pass in game (side jobs or sleeping both count) and wait for a call.",
+      "Start it from the bag of clothes in the apartment bedroom.",
+      "Carry healing items and ammo. The second half has gunfire on the road, and falling behind in the chase makes it much harder."
+    ],
+    "tips": [
+      "The first half is a relaxed dinner. Don't keep telling Lucia to hurry up while she gets ready; doing it too often hurts your relationship.",
+      "At dinner, ordering the dish Lucia asks for gives a small relationship boost.",
+      "The second half is a sneak-in, a bike chase, and a police escape. The car you end up driving is very fast, so stay on the highway and avoid crashing.",
+      "Only one container matters, but others like it in the yard can be cut open for small loot."
+    ],
+    "hints": [
+      "Look for the yellow containers with lettering on the side. The one you want is up high.",
+      "Climb to the container on top of the middle stack and cut the lock, keeping the moving bar inside the marked zone to cut faster.",
+      "When the container gets hauled away, jump on a nearby bike, ride right up behind the trailer and hold the jump button to leap on. Then get in the car and hold the button until it reverses out."
+    ],
+    "missable": null,
+    "restrictedNotes": "Unlock: after Dealer's Choice, Cal visits the Bayside apartment to look at the hard drive (about a day later, sooner if time passes), then Brian calls a day or two later. Start from the clothes bag in the bedroom. Part 1 (Jason): rooftop bar dinner with Brian and Lori on the east side of the city. Hand Lucia a drink; order Surf and Turf for a relationship bonus. Cigar (Cuban) accept/decline: G8 says no effect. Brian agrees to connect them with his old contact Raul. Part 2 (Lucia): Raul's test, steal a car from Port VC. White van across the bridge gives a disguise; dock gate lets you in. Yellow SCOOP containers; target on top of the middle stack. First other container: Magacizo cigar and $600. Gang hauls the container off on a trailer; chase on a bike while they shoot from the truck, jump on, reverse the car out, lose the cops, deliver to the lockup in the northwest corner of the city. PPX: Lucia finds a severed head in the trunk; Raul sends her CCTV of the theft. Reward: Cut-off Tool for both characters (opens orange SCOOP containers in the world). Web summaries mention conflicting restaurant names and one names the car a Pegassi; not verified. No cash reward listed. GTABASE UPDATE (read 2026-11-30): Pushing Lucia to hurry too many times lowers the relationship. If you lose the truck, it ends up at a Guardia Brothers compound in Salton; you can still take the car there but against heavy resistance. This mission introduces the nitrous system (hold L3; can be fitted to cars earlier but is costly)."
+  },
+  {
+    "id": "story-304",
+    "title": "Dubious Provenance",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Dubious Provenance (Visit the Antique Store) Walkthrough",
+        "supports": "Three parts, closet bag start, watch collateral, optional call expires at end of Chapter 3, break-in route, trust choice enabling Part 3, chase, shoot or spare, ~$2,500 loot and '32 Hustler. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/dubious-provenance",
+        "publisher": "GTABase",
+        "title": "Dubious Provenance | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same; give/decline consequences spelled out. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638542",
+        "publisher": "Game8",
+        "title": "List of All Choices and Consequences | GTA 6",
+        "supports": "Choices and their stated consequences for this mission. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/639173",
+        "publisher": "Game8",
+        "title": "Chapter 3 Walkthrough and All Missions | GTA 6",
+        "supports": "Chapter 3 order and overview advice on choices. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      },
+      {
+        "url": "https://www.videogameschronicle.com/guide/gta-6-dubious-provenance-walkthrough-should-you-trust-halifax/",
+        "publisher": "VGC",
+        "title": "GTA 6 Dubious Provenance walkthrough: Should you trust Halifax?",
+        "supports": "Three parts, time must pass, trust Halifax or Part 3 won't become available, shoot = big criminal-profile hit, spare = full reward, decline-and-never-call loses follow-ups at end of Chapter 3. Fetched with curl 2026-11-30."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-give-statue-trust-benedict-halifax-or-not/",
+        "publisher": "GamesRadar+",
+        "title": "GTA 6 Benedict Halifax: Should you trust the art dealer? (updated 2026-11-24)",
+        "supports": "Give statue is essential to progress; motel room 110; trust = he ghosts you until Evelyn calls; don't trust = straight to the final part, faster. Fetched with curl 2026-11-30."
+      },
+      {
+        "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-shoot-spare-kill-benedict-halifax/",
+        "publisher": "GamesRadar+",
+        "title": "Should you kill Benedict Halifax in GTA 6?",
+        "supports": "Shooting hurts criminal profile and draws police; sparing lets you loot the garage ('32 Hustler, registers for $21,000; cash and jewelry). Fetched with curl 2026-11-30."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-give-statue-to-benedict-halifax-or-not/",
+        "publisher": "PC Gamer",
+        "title": "GTA 6 Dubious Provenance: Should you give the statue to Benedict Halifax?",
+        "supports": "Declining only delays the mission; you must return to Capri and hand it over eventually. Fetched with curl 2026-11-30."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": true,
+    "prep": [
+      "There's a choice near the end that matters. Save before you start.",
+      "Start it from the bag in the apartment closet.",
+      "The first stop is on the far side of the map, so bring a fast car or use a ride app."
+    ],
+    "tips": [
+      "This job comes in three parts spread over several in-game days. Later parts start when you get a message, so play other things in between.",
+      "The break-in can be done quietly. Look for a back route instead of kicking the door.",
+      "The last part is a long chase that switches vehicles several times, so stay close and grab whatever ride is nearest.",
+      "Search the area after the final scene. There's cash, jewelry and a car worth taking."
+    ],
+    "hints": [
+      "In the final chase, keep up and don't worry about stopping the target early. You'll get a clean chance.",
+      "On the water, pull right alongside and hold the jump button to board. On land, take the bike in the yard.",
+      "When control switches to Lucia, jump out, use focus aim and shoot the target in the leg, then walk up and call your partner."
+    ],
+    "missable": "Early on you're asked to hand something over. Saying yes earns a one-time reward and keeps every later part of this job open. Saying no risks losing those parts and their rewards for good.",
+    "restrictedNotes": "PART 1 (Jason+Lucia): bag in Bayside closet, go to Evelyn Andrews Antiques in Capri (Mariana County, far west). Evelyn says the statue is an incredible fake or stolen and throws them out. Benedict Halifax offers an off-the-books appraisal. CHOICE A: give statue -> his Crowex Octane 'Bobby Ambrose' watch as collateral (equip at wardrobe) and parts 2-3 proceed. Decline -> optional 'Call Halifax about the Statue'; if never done it vanishes at the end of Chapter 3 and parts 2-3 are lost (story still continues; not needed for completion). Optional 'Explore Capri Together' (no requirement). Part 1 completion gates Here, Kitty Kitty and Boobie Time. PART 2: Halifax goes silent; break into the antique store after Evelyn leaves (back stairs -> lower roof -> window over AC unit; let Jason in; statue in desk drawer, north corner) -> motel next door, upstairs west room. CHOICE B: trust Halifax or not. CONFLICT: PPX and GB say trusting is what lets you play Part 3 (implying distrust loses it; several 2026-11-30 web summaries repeat that distrust has Halifax knock Evelyn out and Part 3 is lost). Game8 choices page says distrust only delays things a few days (wait for Evelyn to call saying he's a scammer). Game8's Ch3 overview oddly recommends 'don't trust him'. Safest advice: trust. PART 3: Evelyn calls; Maryam's house in NW Capri; Halifax flees by boat (Jason on Seashark, jump aboard), on foot, golf cart (bike in yard), pepper-sprays Jason; switch to Lucia, Focus + leg shot; call Jason. CHOICE C: shoot or spare Halifax. G8: shooting raises criminal profile (worse), sparing lowers it; stash available either way. Criminal profiles feed into the ending, so this is a lasting choice. Rewards: ~$2,500 jewelry and cash from the storage container, '32 Hustler car (keep or sell). G8 sources confirm a choice-heavy mission; confidence medium because of the trust conflict. GTABASE UPDATE (read 2026-11-30): The Crowex watch is missable: Halifax only offers it the first time (declining and calling back later does not give it). TRUST CHOICE NOW CONFLICTS 3 v 2: GTABase (updated), GamesRadar (upd. 2026-11-24) and Game8 say both answers lead to the same Part 3 chase: trust = he ghosts you until Evelyn calls; distrust = he takes you straight to the store, knocks Evelyn out and runs (GR calls distrust faster). PowerPyx and VGC say you must trust him or Part 3 won't be available. No source says trusting loses anything, so trusting is the safe advice. Motel: GB says room 111 of the Sweet Bay Inn, GR says room 110. SHOOT/SPARE: GB says it only affects criminal profile; G8 says stash available either way; VGC says sparing gives the full reward; GR says shooting draws police and sparing lets you loot freely. Shooting is a significant criminal-profile hit (feeds the ending). GR: '32 Hustler registers for $21,000."
+  },
+  {
+    "id": "story-305",
+    "title": "Mami Knows Best",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Mami Knows Best (Catch Up With Mia) Walkthrough",
+        "supports": "Objectives, Lucia only, junk to dumpster, mattress, gator attack, excavator, no reward. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/mami-knows-best",
+        "publisher": "GTABase",
+        "title": "Mami Knows Best | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Play as Lucia.",
+      "Make sure Lucia has a pistol with ammo, and get comfortable with quick aiming."
+    ],
+    "tips": [
+      "Mostly light chores and walking, with one sudden moment that needs a fast shot.",
+      "Clearing the yard is just pick up, carry and throw into the dumpster. Keep going until the scene moves on.",
+      "Near the end you drive heavy machinery. Close the claw to grab things and smash them around. How much you wreck is up to you, and the damage stays."
+    ],
+    "hints": [
+      "If something happens at the pool, react right away.",
+      "Be ready to draw your gun the moment the pool task finishes. You only have a short window.",
+      "Right after you pull the item out of the pool, an animal attacks. Draw your gun and shoot it fast, using focus aim if it helps. If you're too slow, the mission fails."
+    ],
+    "missable": null,
+    "restrictedNotes": "Lucia only. Meet her mother Mia in Peacock Bay; Mia has started her own real estate business. Drive to her first listing in Hamlet; the house is a wreck. Help Mia up, clear lawn junk into the blue dumpster, pull a mattress from the pool; an alligator grabs Mia's leg and you shoot it. M7 gang members from next door hold them at gunpoint and warn them off. Mia tells Lucia to wreck the M7 house and cars with the excavator across the street. Drive to Mia's office nearby. No reward. Unlocks Send Money to Lorena (call) and later South Leonida Real Estate.  Some web summaries disagree on beat order (mattress vs lawn); PPX and GB agree on the order used here. GTABASE UPDATE (read 2026-11-30): Confirms: too slow on the gator and Mia is killed, mission fails. Wrecking the M7 house is optional but the damage is permanent in the world. Right after the mission Lucia calls Lorena, unlocking Send Money to Lorena ($5,000 via BuckMe, 'all at once or in smaller payments')."
+  },
+  {
+    "id": "story-306",
+    "title": "South Leonida Real Estate",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-south-leonida-real-estate-meet-mia-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 South Leonida Real Estate (Meet Mia) Walkthrough",
+        "supports": "Unlock delay, note on office door, tail mechanics, alley door, property tour, fight with only a pistol, $2,000 reward many days later. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/south-leonida-real-estate",
+        "publisher": "GTABase",
+        "title": "South Leonida Real Estate | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route and reward timing. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Play as Lucia.",
+      "It can take several in-game days to appear after the previous job for the same contact. Keep playing and wait for a message, then start it from the note on the office door.",
+      "Stock up on armor and healing items before you start."
+    ],
+    "tips": [
+      "It includes a tail. Stay far enough back that the marker over the car stays white. If it starts filling yellow, ease off. Losing them isn't the end of the mission.",
+      "There's a fair bit of careful driving with passengers, so avoid crashing.",
+      "The final fight is tough. Pick up guns and ammo from enemies you take down.",
+      "The $2,000 payment for this job arrives many in-game days later, so don't worry if it isn't instant."
+    ],
+    "hints": [
+      "The final fight is the tough part. Upgrade from your pistol as soon as you can.",
+      "Grab a rifle from the first enemies you drop, clear the backyard first, then the front. There's a healing kit in the main bedroom.",
+      "When the shooting stops, hurry back inside. When someone starts talking, draw your pistol and fire quickly, or wait for an opening and then shoot."
+    ],
+    "missable": null,
+    "restrictedNotes": "Lucia only. Unlock: after Mami Knows Best, Mia contacts Lucia again (can take many in-game days); start via the note on her Hamlet office door. M7 kidnap Mia from the house; Lucia tails in Mia's car (your own car gets moved), searches the building, is captured. Mia bargains by offering to find M7 boss Terro a new HQ. Drive the gang to three properties; at the last house, Terro's lieutenant Viper attacks with his crew. Lucia only has a pistol (no normal loadout); clear the backyard then the front. Viper holds Mia hostage inside; shoot him while he talks. Mia and Lucia are freed and paid a commission: $2,000 from Mia many in-game days later. GB places this as #49 right after Mami Knows Best; PPX numbers it #73 (it appears late because of the wait). The 'tail' marker detail (white vs yellow) is from PPX and GB. GTABASE UPDATE (read 2026-11-30): Losing the tail is fine: Mia calls Lucia. The gang member on the left carries a Kozlov Hind assault rifle; trauma kit in the master bedroom. If you wait during Viper's hostage speech, Mia makes a move and gives you an opening. GB now numbers it #70."
+  },
+  {
+    "id": "story-307",
+    "title": "Here, Kitty Kitty",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Here, Kitty Kitty (Speak with Tyrone) Walkthrough",
+        "supports": "Requirement (Dubious Provenance Part 1), Jason only, $20 bribe or receipt, camp, chase, search body, drop-off unlock. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/here-kitty-kitty",
+        "publisher": "GTABase",
+        "title": "Here, Kitty Kitty | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route, both info options. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Play as Jason, on his own.",
+      "Carry at least $20 in cash for an optional shortcut."
+    ],
+    "tips": [
+      "A short investigation followed by an on-foot chase up a building.",
+      "You can pay a bystander for a lead or search the home yourself for clues. Either way gets you there.",
+      "Use your fists on anyone who attacks you during the chase. There's no need to shoot.",
+      "The job isn't over when the chase stops. Follow the objective back down to finish."
+    ],
+    "hints": [
+      "If you don't know where to go next, look around the home or ask someone nearby.",
+      "Pay the person by the door, or check the bedroom.",
+      "Inspect the receipt in the bedroom (or pay the $20 and follow the lead to the shop downstairs), then head to the marked camp and break open the ground-floor door."
+    ],
+    "missable": null,
+    "restrictedNotes": "Jason only. Requires Dubious Provenance Part 1. Talk to Tyrone at his La Perle apartment complex; he wants Jason to find Charles (Rockridge apartment). Info: pay the man by the door $20, or break in and inspect an Aline's Thrift Store receipt (Tyrone then gives an address). Homeless camp on NW edge of La Perle; Charles is strung out on Kitty Litter, flees upstairs, goes over the wall at the top; go back down and search his body for a bag of Kitty Litter. Reward: Tyrone unlocked as a goods drop-off (best narcotics rate). Starts Tyrone's optional 'Take Out Kitty Litter' labs strand ($2,000-$2,500 per lab) and later 'Spin On This'. Game8 also lists 'Tyrone' and 'Kitty Litter Labs' as separate main missions (classification conflict, see repo STORY_CH3_END.md). Web summary mention of a 'paid route using the shop downstairs' is unverified. GTABASE UPDATE (read 2026-11-30): The mission picks up where G8's separate 'Tyrone' mission ends: Dook texts Jason a photo of Charles and his Rockridge address. Paying the $20 bribe sends you to Charles' friend in the shop downstairs (this resolves the 'paid route via the shop downstairs' web-summary detail)."
+  },
+  {
+    "id": "story-308",
+    "title": "Send Money to Lorena",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Send Money to Lorena Walkthrough",
+        "supports": "Lucia only, starts via a call after Mami Knows Best, no map marker, $5,000 via BuckMe from checking, no reward. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/send-money-to-lorena",
+        "publisher": "GTABase",
+        "title": "Send Money to Lorena | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Phone-only, no travel (no amount given). Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": {
+      "min": 1,
+      "max": 2
+    },
+    "saveBefore": false,
+    "prep": [
+      "You need $5,000 in your checking account. Earn it first if you're short."
+    ],
+    "tips": [
+      "A phone-only task with no travel, done as Lucia. It has no map marker; look for it in the story list on the map.",
+      "Open BuckMe, choose to pay someone, pick the contact who called, and send $5,000 from checking.",
+      "Send it as a payment to that contact, not into savings. Money put into savings can't be taken back out."
+    ],
+    "hints": [],
+    "missable": null,
+    "restrictedNotes": "Lucia only (PPX). After Mami Knows Best, Lucia's aunt Lorena calls: her husband lost his job. Send $5,000 via BuckMe from checking. No reward. Shows in the map's story list (storybook icon, D-pad Right) with no marker. GB gives no amount. Unverified 2026-11-30 web summaries: some sites say Jason can do it (conflict with PPX); one warns the 'Buck Yourself' option moves money into permanent Family Savings (Family Savings being non-withdrawable is supported by GTABase's endings article per repo research); one says a 2026-11-23 patch fixed Lorena's call not triggering. estimatedMinutes is a trivial phone action, not a sourced figure. GTABASE UPDATE (read 2026-11-30): GB's Mami Knows Best page now says the $5,000 can be sent all at once or in smaller payments, which conflicts with a web summary claiming you can't send less. Either way the total is $5,000."
+  },
+  {
+    "id": "story-309",
+    "title": "Car Service",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Car Service (Steal The Car for Raul) Walkthrough",
+        "supports": "Unlock via blocked-number text, Lucia only, trunk gear (flash grenades, silenced Klose K17), van/roof route, dog warning, car location, delivery, $3,000 and unlocks. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/car-service",
+        "publisher": "GTABase",
+        "title": "Car Service | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route, rewards, dog and criminal profile tip. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Play as Lucia.",
+      "It appears about a day after the previous job with this contact, via a message from an unknown number.",
+      "A silenced pistol helps a lot. If you don't have one, there's one free in a car trunk near the start, along with flash grenades."
+    ],
+    "tips": [
+      "Stealth is the easy route. Climb onto the white van on the north side to reach the metal roof around the yard.",
+      "Going loud works, but more enemies arrive by car. Don't damage the car you came to take.",
+      "Leave the guard dog alone unless it attacks. Hurting it hits your criminal profile hard.",
+      "Pays $3,000."
+    ],
+    "hints": [
+      "Look for a way above the yard instead of walking in through a gate.",
+      "Climb the white van on the north side, then move along the metal roof.",
+      "The car you want is in the middle of the covered area, next to the small room. Get in, drive out fast, lose any police, then follow the route to the delivery point."
+    ],
+    "missable": null,
+    "restrictedNotes": "Lucia only. After Meet the Heders, Raul texts from a blocked number about a day later. Steal a Schafter V12 from a gang-front chop shop in Salton (south Vice City). Contact leaves flash grenades and a silenced Klose K17 in a nearby trunk. Two men loading a van in the middle, two gate guards, usually a dog; reinforcements by car if shooting starts. Deliver to Leonida Auto World (Balsero, far NW). Randy Kozlov reveals he's a high-end vehicle fence. Rewards: $3,000, Randy unlocked as vehicle drop-off (Standard Tracker cars and his Wish List), wanted areas in Port Gellhorn and Key Lento cleared. Destroying the car failing the mission comes from a web summary only; the player-facing tip just says not to damage it. Web summaries disagree on chop-shop layout; PPX/GB layout used."
+  },
+  {
+    "id": "story-310",
+    "title": "Send More Money to Lorena",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Send More Money to Lorena Walkthrough",
+        "supports": "Trigger (message with photos a few days after first payment), either character, another $5,000 via BuckMe, mandatory, no reward. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/send-more-money-to-lorena",
+        "publisher": "GTABase",
+        "title": "Send More Money to Lorena | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Phone-only, no travel. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": {
+      "min": 1,
+      "max": 2
+    },
+    "saveBefore": false,
+    "prep": [
+      "You need another $5,000 in checking."
+    ],
+    "tips": [
+      "Phone-only, like the first one. Either character can do it.",
+      "It appears in the map's story list a few in-game days after the first payment, once you get a message.",
+      "Pay the contact directly from checking, not into savings."
+    ],
+    "hints": [],
+    "missable": null,
+    "restrictedNotes": "A few in-game days after Send Money to Lorena, Lorena texts photos of Tommy (Lucia's son), then this is added to the story list. Mandatory main mission (PPX). Send another $5,000 via BuckMe. Later Lorena calls: the bank got suspicious of two large transfers, she told them she won the money, and asks Lucia not to send more. No reward. GB gives no amount. GTABASE UPDATE (read 2026-11-30): GB now says: exact same process and same amount as the first payment."
+  },
+  {
+    "id": "story-311",
+    "title": "Top Billing",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-top-billing-watch-the-real-dimez-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Top Billing (Watch the Real Dimez) Walkthrough",
+        "supports": "Unlock after Car Service, backstage route, follow Roxy, Peewees, house party, dog lure, knock out Kamal, green power box. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/top-billing",
+        "publisher": "GTABase",
+        "title": "Top Billing | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route, no reward. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638542",
+        "publisher": "Game8",
+        "title": "List of All Choices and Consequences | GTA 6",
+        "supports": "Choices and their stated consequences for this mission. Read from a 2026-11-21 capture; the live page returned an empty bot-check response (HTTP 202) on 2026-11-30."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "A story-heavy night out with light puzzle-solving and one punch, not a shootout.",
+      "You'll switch between Jason and Lucia.",
+      "If you're asked to give away food or cash along the way, any answer is fine.",
+      "When asked to cut the power, look for a green box at the sidewalk corner. The switch is on its left side."
+    ],
+    "hints": [
+      "If someone won't move away from a door, find something that will draw them off.",
+      "Check the other side of the house, near the kitchen.",
+      "Open the kitchen door where the dog is scratching to let it out. The person guarding the door leaves to deal with it."
+    ],
+    "missable": null,
+    "restrictedNotes": "After Car Service, Dre'Quan invites the couple to the Jack of Hearts to see Roxy and Bae-Luxe (the Real Dimez) headline. Backstage is down the hallway right of the usual stairs. DWNPLY hijacks the set; the Dimez get kicked out and argue in the lot; Roxy drives off; follow until a train blocks you; Peewees restaurant, order food at the counter. G8 choice: give a beggar fries, cash or nothing; all lead to Dre'Quan's fries being given away or stolen (no effect). House party south near VCIA (web summaries say Salton, SW 17th St). Jacki blocks the door; let her dog out of the kitchen to lure her. Knock out Kaamal/Kamal (spelling varies) to convince Roxy. Jason cuts power at the green box. Follow Roxy out; they reconcile. No reward. Some web summaries describe Kamal confronting Lucia rather than being knocked out; PPX/GB say melee him. GTABASE UPDATE (read 2026-11-30): Beggar at Peewees: fries, cash or nothing; only changes the conversation (GB live and G8 agree). If you miss the prompt to stop Kamal in time, you have to break into the room and deal with him there. GB now spells him Kamal."
+  },
+  {
+    "id": "story-312",
+    "title": "Boobie Time",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Boobie Time (Talk to Boobie) Walkthrough",
+        "supports": "Requirement (Dubious Provenance Part 1), Jason only, honk at second pickup, Seashark chase, bag pickup, smoke shop, Yasmani drop-off. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/boobie-time",
+        "publisher": "GTABase",
+        "title": "Boobie Time | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route and unlock. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Play as Jason, on his own, and go to the club.",
+      "Bring armor and ammo for a gunfight on the water."
+    ],
+    "tips": [
+      "Mostly driving a passenger between stops.",
+      "At the second stop, honk the horn. The mission won't move on until you do.",
+      "The water chase gets easier once the targets stop and circle. Save your shots for then.",
+      "You can watch the pickups from inside the car by holding the right stick."
+    ],
+    "hints": [
+      "Don't worry about hitting the riders on the move. They'll stop eventually.",
+      "Follow them down the river until they pull into a dead end and start circling.",
+      "Shoot them while they circle, then ride over the dropped bag and press the pick-up button. If you can't see the bag, focus aim helps you spot it in the water."
+    ],
+    "missable": null,
+    "restrictedNotes": "Jason only. Requires Dubious Provenance Part 1. Boobie needs a driver for collections: first stop a few blocks south, second southwest (honk, wait for man on stairs; one web summary names the dealer Zeek and Rockridge). Then to a club by the river; kids (web summaries: PTT Youngin$) steal the cash bag and Jason chases on a Seashark. Recover the bag, return, drive across the river to the Tropik Haze smoke shop in Little Cuba to meet Yasmani. Reward: Yasmani unlocked as a goods drop-off (best rates for jewelry and marked bills); leads to Yasmani's Jewelry Jobs ($20,000, Snap Gun). No cash reward. GTABASE UPDATE (read 2026-11-30): Hold R3 at the first pickup to watch from inside the car. The bag is stolen while Jason is inside the 'future club' with Boobie on an imagined tour. Use Focus to spot the bag in the water. Killing the thieves doesn't matter much for a Professional profile; recovering the money is what counts."
+  },
+  {
+    "id": "story-313",
+    "title": "First Impressions",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 First Impressions (Meeting with Raul) Walkthrough",
+        "supports": "Unlock after Car Service, both characters at Waxman Island garage, code 2404, police chase as Jason, criminal-rating advice, reverse out, bridge jump, van swap, $3,000. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/first-impressions",
+        "publisher": "GTABase",
+        "title": "First Impressions | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route and reward. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Bring Jason and Lucia to the start point together. It needs both.",
+      "Stock up on healing items and ammo. Jason does most of the shooting."
+    ],
+    "tips": [
+      "The start point is a garage with a keypad. The code is 2404.",
+      "A long police chase. You shoot from the passenger seat first, then take the wheel.",
+      "To keep a clean criminal profile, aim at tires and engines, and shoot officers in the legs rather than killing them.",
+      "Pays $3,000."
+    ],
+    "hints": [
+      "When the car comes to a stop, protect it and keep an eye on Jason's health.",
+      "Shoot anyone who gets close, and hold the inventory button to heal if you need to.",
+      "When control returns to Lucia, reverse all the way back to the street before driving off. Later, hit the partly raised bridge at speed to lose the police."
+    ],
+    "missable": null,
+    "restrictedNotes": "After Car Service, Raul asks them to collect a car and meet him; go to Waxman Island (Vice Beach) with both characters, keypad code 2404. Lucia drives to south Ocean Beach; Raul jumps in having just robbed a Fleeca bank; police chase with Jason shooting. Car crashes, hold off cops, reverse out, drive to Rialto Islands, jump the partly open bridge, swap to a van in a parking lot, drop Raul in Bayside. Raul reveals they were a decoy for his crew's bigger heist across town; pays $3,000 and promises more work. G8 Ch3 list puts it after Boobie Time; one web summary claims it starts with a separate Schafter theft, which looks like confusion with Car Service. Web summaries agree no choices and nothing missable."
+  },
+  {
+    "id": "story-314",
+    "title": "Caught Slipping",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Caught Slipping Walkthrough",
+        "supports": "Requirement (Boobie Time and First Impressions), auto start at apartment, two foot chases with Focus leg shots, Big House Storage. Fetched with curl 2026-11-30; walkthrough text identical to a 2026-11-21 capture."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/caught-slipping",
+        "publisher": "GTABase",
+        "title": "Caught Slipping | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same route and trigger. Fetched with curl 2026-11-30 (page updated since 2026-11-21; newer details noted in restrictedNotes)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "It starts on its own the next time you try to enter your apartment after certain jobs are done, so arrive with a gun and ammo for both characters."
+    ],
+    "tips": [
+      "Two short foot chases, one for each character, then a short drive.",
+      "Focus aim and a leg shot stops a runner fast.",
+      "If a runner gets away, the game simply switches you to the other character, so don't stress.",
+      "It needs two specific earlier jobs done first. If it doesn't start when you get home, keep playing other story jobs and try the apartment door again."
+    ],
+    "hints": [
+      "You don't have to outrun them for long.",
+      "Use focus aim to slow things down and target their legs.",
+      "Draw a gun, use focus aim on the runner's legs, then search the bag they drop. Do the same again as the second character."
+    ],
+    "missable": null,
+    "restrictedNotes": "Requires Boobie Time and First Impressions. Auto-starts when entering the Bayside apartment. Burglars: Jason chases one through the neighboring construction site, Lucia chases the other; they were only stealing the former tenant's underwear; the hard drive is safe. They move the Visitor Center bag to a unit Jason bought at Big House Storage (south). No reward. Unverified web summaries: one says the stash is locker A726 on the seventh floor; one says it sometimes fails to trigger; one says staying on their tail catches them without shooting; bag contents described inconsistently. GTABASE UPDATE (read 2026-11-30): Starts with the apartment door jammed; break it open to surprise two thieves. If you lose your target the game switches to the other character; Lucia's thief runs to a parked car, threaten him and he drops the bag. GB now numbers it #58 and First Impressions #57."
+  }
+]

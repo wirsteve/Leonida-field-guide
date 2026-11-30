@@ -1,0 +1,922 @@
+[
+  {
+    "id": "story-415",
+    "title": "Cash Injections",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Cash Injections (Hang Out With Nate) Walkthrough",
+        "supports": "Full objective list, unlock, reward (none), every step"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/cash-injections",
+        "publisher": "GTABase",
+        "title": "Cash Injections | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Lucia mission, mission #85, step outline"
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-cash-injections-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Cash Injections Walkthrough: Nate's Deal",
+        "supports": "Same step sequence (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Bring body armor and a rifle or SMG: there are two gunfights, one in an alley and one at a second location."
+    ],
+    "tips": [
+      "Lucia only. A short drive, then combat with little warning, so stay close to cover once you arrive.",
+      "A car chase follows the first fight. You can't stop the other car by shooting the driver, so just keep up.",
+      "Once you're moving again, leave the area quickly or you'll have to lose the police too."
+    ],
+    "hints": [
+      "When the situation turns, watch for an on-screen prompt to knock the gun away from the man beside you.",
+      "After the first fight, jump straight into the car that was left in the alley and follow the stolen car.",
+      "At the motel, clear the enemies on the upper floor and at the side doors before you go for the car, or you'll take fire from behind."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (89th main mission) + GTABase agree. Unlock: finish Amateur Hour, then 'Call Nate' (or wait ~1 day for Nate to call). Start: Muscle Beach gym, Ocean Beach. Lucia backs Nate selling Synthol in an alley; buyers turn on them; one steals Nate's car; chase to a motel, clear enemies (upper floor and side doors), retrieve the car, lose cops, then ice cream on north Vice Beach. Nate promises to put in a good word with Kordell. Reward: none. Numbering differs between sites (PowerPyx 89th, GTABase #85).",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-416",
+    "title": "Dirty Work",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-dirty-work-deal-with-raina-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Dirty Work (Deal with Raina) Walkthrough",
+        "supports": "Full objectives, vantage point, photo and button-prompt steps"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/dirty-work",
+        "publisher": "GTABase",
+        "title": "Dirty Work | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Lucia and Jason, mission #87, step outline"
+      },
+      {
+        "url": "https://metaforge.app/gta-6/gta-6-dirty-work-walkthrough",
+        "publisher": "MetaForge",
+        "title": "GTA 6 Dirty Work Walkthrough",
+        "supports": "Container vantage point (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "No combat. This is about finding a good vantage point and using your phone camera.",
+      "You switch between Jason and Lucia several times; just follow whoever the game hands you.",
+      "The mission wraps up the next day with a short walk and a conversation."
+    ],
+    "hints": [
+      "As Lucia, look for high ground with a straight view into the building's windows.",
+      "The stacked shipping containers your partner pointed out line up perfectly with the right window.",
+      "As Jason, keep pressing the prompted button until a window opens. Then, as Lucia, take a few photos while Jason is visible in the window; she leaves on her own after that."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (90th) + GTABase (#87). Unlock: finish Too Much Baggage and Cash Injections; meet Andrea in the planning room (Stockyard). Plan: Jason poses as a client hiring Raina as a dominatrix at the Velvet Palm Motel (Tequesta); Lucia photographs them to compromise Raina's position in Kordell's crew. Ends with Lucia talking to Nate at the gym pool next day. Reward: none.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-417",
+    "title": "Adventures in Babysitting",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Adventures in Babysitting (Work Security for Andrés) Walkthrough",
+        "supports": "Full objectives, drug choice has no effect, helicopter defense, rocket launcher"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/adventures-in-babysitting",
+        "publisher": "GTABase",
+        "title": "Adventures in Babysitting | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Jason only, mission #88, Criminal Profile and tail-rotor tips"
+      },
+      {
+        "url": "https://metaforge.app/gta-6/gta-6-adventures-in-babysitting-walkthrough",
+        "publisher": "MetaForge",
+        "title": "GTA 6 Adventures in Babysitting Walkthrough",
+        "supports": "Club tasks and escape (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Top up armor. The second half is one of the biggest gunfights so far, and you'll take a lot of damage in the vehicle section."
+    ],
+    "tips": [
+      "Jason only. The first half is low-pressure errands in a club: drinks, photos, talking to people. Getting an order slightly wrong doesn't matter.",
+      "Any yes or no you give in the club has no lasting effect.",
+      "During the shootout, watch out for fleeing civilians if you care about your Criminal Profile.",
+      "Pick up rifles from fallen enemies so you're not stuck with a pistol, and watch Jason's health while he's shooting from the car."
+    ],
+    "hints": [
+      "If you lose track of your client, check the bathroom on the far side of the upper floor.",
+      "Your client is in the last stall of that bathroom.",
+      "In the final defense you have unlimited ammo: aim for the tail rotors of the enemy helicopters. When you switch to the rocket launcher, wait for the target box to turn red before firing."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (92nd) + GTABase (#88). Unlock: after Making Gainz, Andrés calls; start at his Starfish Island home. Jason works security for Andrés de León at The Vault nightclub. Andrés offers drugs: accept/decline doesn't matter, he doses Jason with molly anyway (altered vision). FAP attempt to kidnap Andrés; shootout through the club, knife QTE at the exit, LMG from the car roof, train-track crossing, helipad, helicopter defense (unlimited-ammo rifle, then lock-on rocket launcher). They return home to learn his son Rafa has been kidnapped. Reward: none.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-418",
+    "title": "Fresh Evidence",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-fresh-evidence-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Fresh Evidence Walkthrough",
+        "supports": "Full objectives, puzzle solution, distraction items, $10,000 reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/fresh-evidence",
+        "publisher": "GTABase",
+        "title": "Fresh Evidence | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Jason with Dre'Quan, mission #89, $10,000"
+      },
+      {
+        "url": "https://www.gtaboom.com/gta-6-fresh-evidence-walkthrough-3489",
+        "publisher": "GTABoom",
+        "title": "GTA 6 Fresh Evidence Walkthrough With Key Card, Tiger and Mural Solutions",
+        "supports": "Puzzle elements (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Bring armor and a weapon you like. It starts as a quiet break-in but ends with a fight and a getaway by water."
+    ],
+    "tips": [
+      "Jason only. The first half is stealth and light puzzles inside a big house: knock guards out, don't shoot.",
+      "When the way is blocked, look for something nearby to throw as a distraction.",
+      "There are weapons on a wall later on; grab one before the fight. Pays $10,000."
+    ],
+    "hints": [
+      "Bottles on the poolside bar make good distractions for guards. Raw meat from the kitchen fridge moves the other obstacle out of your way.",
+      "If you lose the quick game to decide who opens the hidden door, you have to pick the right object from the wall: match the symbol missing from the hole to the symbols on the murals.",
+      "You want the one marked with a hand holding a microphone: the blue one in the middle on the far right. Take it off the wall, place it in the hole, then hold the prompt to open the door."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (94th) + GTABase (#89). Unlock: finish Watch It and Adventures in Babysitting; meet Dre'Quan at Jack of Hearts (Crosstown). Jason and Dre'Quan break into Dante Fresh's Starfish Island mansion at night: hide a guard in a closet, Snap Gun door, key card in bedroom, a pet tiger roams the house (raw meat lure), bottle distraction, basement hidden surveillance room opened by placing the correct dildo (blue, hand-holding-microphone symbol) after rock-paper-scissors. They copy the blackmail recordings on Royce Jones, fight out, escape on Dante's speedboat, lose cops. They then learn the Dimez will headline VYB's reopening. Reward $10,000.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-419",
+    "title": "Child's Play",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Child's Play (Rescue Rafa from Kidnappers) Walkthrough",
+        "supports": "Full objectives, stealth route, carry penalty, train-track rescue, $30,000"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/childs-play",
+        "publisher": "GTABase",
+        "title": "Child's Play | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #91, $30,000, fake-timer note, trophy"
+      },
+      {
+        "url": "https://www.vice.com/en/article/gta-6-should-you-kill-gustavo/",
+        "publisher": "VICE",
+        "title": "Should You Kill Gustavo in GTA 6?",
+        "supports": "Late decision has no lasting effect (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Ignore the timer on the map: it isn't a real deadline. You'll simply be made to play this before the chapter moves on."
+    ],
+    "tips": [
+      "The first half rewards stealth. Lucia gets a suppressed pistol automatically.",
+      "While carrying someone, Lucia's aim gets worse, so clear guards ahead before you pick them up.",
+      "There are several quick button prompts in the escape, then a chase on a bike where you can swap to the passenger to shoot.",
+      "Pays $30,000."
+    ],
+    "hints": [
+      "Use your binoculars from the starting point to find where the person you're rescuing is held. You can tag enemies while you look.",
+      "Look at the upper level of the building straight ahead, under the row of red lights. Keep right, take the stairwell and ladder in the middle of the metal structures, then the stairs on the right.",
+      "When the vehicle ends up on the tracks, interact with the door, mash to cut the seatbelt, then follow the prompts to pull them out before the train arrives."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (95th) + GTABase (#91). Unlock: after Fresh Evidence; start at Megamundo HQ, Downtown. Jason and Lucia help Andrés rescue his son Rafa from FAP at a cement factory/quarry south of VCIA. Gustavo, the family's head of security, is revealed as working with FAP; his SUV flips onto train tracks with Rafa; rescue, then chase Gustavo. Jason can shoot or spare Gustavo: he dies either way (Andrés shoots him), no effect on payout or Criminal Profile (VICE and others via search). Afterwards Abe tells them their new identities are ready. Reward $30,000 + Family Matters trophy.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-420",
+    "title": "Power Play",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Power Play (Help Kordell's Crew) Walkthrough",
+        "supports": "Full objectives, roof route, whiteboard flip, escape route, $40,000"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/power-play",
+        "publisher": "GTABase",
+        "title": "Power Play | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #90, $40,000"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Bad Driver! (Find Felipe) Walkthrough",
+        "supports": "Optional mission becomes permanently unavailable after Power Play"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Full Walkthrough - All Missions",
+        "supports": "Chapter order; optional missions marked missable/time-sensitive"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Finish your open optional side jobs from this chapter first. At least one becomes permanently unavailable once you start this mission.",
+      "Armor up: there's a roadside robbery, a running firefight and a police chase."
+    ],
+    "tips": [
+      "Starts as Lucia, switches to Jason for a quiet break-in, then back to Lucia for the action.",
+      "During the robbery, police arrive from every direction of the intersection, so keep turning to check.",
+      "Pays $40,000."
+    ],
+    "hints": [
+      "As Jason, the way in is from above: there's a ladder on the right side of the building.",
+      "Cross the roof and drop to the lower level on the far side, then use your snap gun on the planning room door. The plans are on the back of the whiteboard: aim at it, flip it with the interact prompt and photograph the other side.",
+      "When you're told to steal a car, ignore the ones facing you (that way is blocked) and run to the small car at the end facing down the road. Take the first right on the highway to dodge the roadblock."
+    ],
+    "missable": "An optional side job from earlier in this chapter becomes permanently unavailable once you start this mission, so clear your open side jobs first.",
+    "restrictedNotes": "PowerPyx (96th) + GTABase (#90). Unlock: after Child's Play; start at Kordell's crew base, Salton. Lucia joins Kordell's crew on an armored truck robbery while Jason photographs their VCIA heist plans (sneak into the airport vault with Lucia posing as a wine authenticator). Raul decides to secretly help Kordell's team, then steal the score. Reward $40,000. MISSABLE (confirmed by PowerPyx's Bad Driver! page): optional 'Bad Driver! (Find Felipe)' becomes permanently unavailable after Power Play (kill Felipe = $20,000; spare = 'Collect Felipe's Gift' vehicle). Also time-sensitive in Chapter 4: 'This is a Free Call From... (Pick up Shayna)' (Lucia only, limited time, exact cutoff not stated). Neither counts toward trophies or 100%.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-421",
+    "title": "Close Surveillance",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Close Surveillance (Spy on the Bodybuilders) Walkthrough",
+        "supports": "Full objectives, camera spots, drone retrieval bonus"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/close-surveillance",
+        "publisher": "GTABase",
+        "title": "Close Surveillance | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #93, drone tips, Professional bonus"
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-close-surveillance-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Close Surveillance Walkthrough: Apartment 405 Cameras",
+        "supports": "Camera placement (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "Jason only, and almost all drone flying. The drone holds its height; use the triggers to go up and down.",
+      "When tailing, stay high and close enough to keep the listening bar green. Don't drop to street level.",
+      "Getting the drone back to the van at the end earns a Professional bonus."
+    ],
+    "hints": [
+      "On the rooftop, fly close to the white boxes. The targets sit under the smaller white roof on the north side.",
+      "Inside the apartment, watch the awareness indicator and stay in a different room from the occupant. Two cameras go in the living room, three in the kitchen and by the front door, and the last one in the bedroom.",
+      "When the drone gets noticed, fly it straight out of the apartment and over to the van marked with a green square."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (97th) + GTABase (#93). Unlock: after Power Play; meet Karim at a parking garage van in Ocean Beach. Jason and Karim drone-spy on Nate and Cisco (Francisco), tracking them to Omar's apartment (head of baggage handling at VCIA) where they intimidate him for airport access. Karim accidentally broadcasts through the drone. Karim reveals decrypted hard-drive footage showing senator Camila Fuentes. Reward: none (Professional bonus for drone retrieval).",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-422",
+    "title": "Delivery Method",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-delivery-method-help-andrea-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Delivery Method (Help Andrea) Walkthrough",
+        "supports": "Full objectives, fire alarm, back-left office computer, Professional bonus"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/delivery-method",
+        "publisher": "GTABase",
+        "title": "Delivery Method | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #94, time pressure and Professional bonus tips"
+      },
+      {
+        "url": "https://gigantum.net/article/gaming/games/96780cfeb1b261",
+        "publisher": "Gigantum (IGN mirror)",
+        "title": "Delivery Method Walkthrough - GTA 6 Guide - IGN",
+        "supports": "Reception computer lacks the access needed (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "Jason only. A disguise job: walk, don't run, and don't draw attention.",
+      "Speed matters once the building empties. Take too long and someone comes back and reports you.",
+      "Getting in and out without being caught earns a Professional bonus."
+    ],
+    "hints": [
+      "The first computer isn't enough on its own; you'll need one with database access upstairs.",
+      "Clear the building by pulling the fire alarm behind the reception desk.",
+      "As soon as everyone is outside, go up to the second floor and into the office at the back left. Hack that computer, take the drive and ride straight out."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (98th) + GTABase (#94). Unlock: after Power Play; meet Andrea in the planning room. Jason poses as a food delivery rider to get into the Transport Security Services (TSS) office at the airport and load Lucia's data onto their system so she can pass security as the wine authenticator. PowerPyx: reception hack completes, then the objective moves to a database-access computer upstairs; IGN (via search) frames the first hack as failing. Same route either way. Reward: none.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-423",
+    "title": "Team Building",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-team-building-meet-kordell-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Team Building (Meet Kordell) Walkthrough",
+        "supports": "Full objectives, side entrance, cage fight"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/team-building",
+        "publisher": "GTABase",
+        "title": "Team Building | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Lucia only, mission #95, fight tip"
+      },
+      {
+        "url": "https://metaforge.app/gta-6/gta-6-team-building-walkthrough",
+        "publisher": "MetaForge",
+        "title": "GTA 6 Team Building Walkthrough",
+        "supports": "Gym, warehouse, cage fight (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Make sure Lucia's health is full: the main event is an unarmed fight against several opponents."
+    ],
+    "tips": [
+      "Lucia only. Mostly following your contact, then a fist fight.",
+      "In the fight, block and dodge with the on-screen prompt, then counter. Mashing attack gets you hit."
+    ],
+    "hints": [
+      "At the warehouse, walk around the left side of the building to find the doorway in.",
+      "Opponents come one at a time. Time your dodges and punish the opening each time.",
+      "When a third fighter joins, you'll get help. Keep blocking and focus one opponent at a time until it's over."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (99th) + GTABase (#95). Unlock: after Power Play; meet Kordell at Ajax gym (Washington Beach). Underground cage fight where Kordell recruits for the heist; he's suspicious of Lucia but jumps in to save her. Then Riverbank Waterside Bar: Kordell takes her to meet Raul (whom Cisco has been tailing); tense standoff, Raul walks away, Lucia's cover holds. Reward: none.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-424",
+    "title": "Fully Catered",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Fully Catered (Steal a Catering Truck) Walkthrough",
+        "supports": "Full objectives, roof route, slim jim entry"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/fully-catered",
+        "publisher": "GTABase",
+        "title": "Fully Catered | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #96, Jason or Lucia, timing"
+      },
+      {
+        "url": "https://www.sportskeeda.com/gta/gta-6-walkthrough-how-complete-fully-catered-mission",
+        "publisher": "Sportskeeda",
+        "title": "GTA 6 walkthrough: How to complete Fully Catered mission",
+        "supports": "Hot-wire entry (minority view) (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "Play as Jason or Lucia. Workers report you for trespassing if they see you, so go quietly.",
+      "The second half is just a drive to the drop-off and a short scene where you bag some cash."
+    ],
+    "hints": [
+      "Don't walk in past the trucks. Circle around the right side of the building, out of sight.",
+      "Climb the lower section of the building and walk across the roof to where the trucks are parked.",
+      "Drop down on the left of the middle truck, where nobody is working, and use your slim jim to take it. Then drive to the marked drop-off."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (100th) + GTABase (#96). Given by Raul after Power Play (usually shows up a little after Close Surveillance and Delivery Method). Steal a Plane & Simple catering truck from VCIA; drop-off in Rockridge; bag fake cash to swap with the bodybuilders' real cash. Raul tells Jason about his own son and suggests Tomás may be better off without a father like him. Reward: none.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-425",
+    "title": "Headliners",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Headliners (Help With The Launch Party) Walkthrough",
+        "supports": "Full objectives, VIP choices and payout, brawler fight, reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/headliners",
+        "publisher": "GTABase",
+        "title": "Headliners | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #92, up to ~$50,000, VIP lineup tips"
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-headliners-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Headliners Walkthrough: VIP Tables, DWNPLY Fight and Rewards",
+        "supports": "Fight steps (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Go in with full health. There are two unarmed fights, and one opponent is the toughest brawler in the game."
+    ],
+    "tips": [
+      "Your guest-list picks decide how much you earn (up to about $50,000). Each guest shows an up-front offer and a follower count; followers pay off as the night goes on.",
+      "Later you'll have to bump one of your guests. Pick the group that paid well up front but has few followers.",
+      "The big brawler wears knuckle-dusters and barely flinches. Dodge a lot, parry, then counter.",
+      "The choices at the very end (dance or watch, stay or leave) don't change anything."
+    ],
+    "hints": [
+      "Good picks are the guest with by far the most followers, the guest with the biggest up-front offer, and the guest with the next-biggest following.",
+      "If you let in the guest with the biggest up-front offer, they're the best one to bump later: you keep their money and they take the news easily.",
+      "Against the brawler, keep dodging until the game lets you grab a knife from the bar counter, then finish him."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (102nd) + GTABase (#92). Unlock: after all VCIA setup missions; Dre'Quan, Club VYB, Washington Beach. Suggested VIPs: Donatello Lambrini, the Game Developer ($50,000 up front), KD; bump the Game Developer to free a table for Sexxy Red's group. DWNPLY tries to take over the Dimez set and holds them in the green room; Lucia pulls him off stage; Jason fights 'Bush' (brass knuckles, strongest melee enemy). Dre'Quan says he's going on tour with the Dimez. Reward up to ~$50,000 + Brass Knuckles + DWNFALL trophy.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-426",
+    "title": "VCIA Takedown",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 VCIA Takedown Walkthrough",
+        "supports": "Full objectives, 5-minute roof timer, vault, plane chase, LMG-6, landing controls, $250,000"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/vcia-takedown",
+        "publisher": "GTABase",
+        "title": "VCIA Takedown | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #97, $250,000 + 1 unlock, timer, Omar bonus"
+      },
+      {
+        "url": "https://rarethief.com/gta-vi-vcia-takedown-walkthrough/",
+        "publisher": "Rare Thief",
+        "title": "GTA VI VCIA Takedown: Payout and Can You Save Karim or Nate?",
+        "supports": "Fixed payout, scripted deaths (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Make a manual save first. This is a long heist that switches between Jason and Lucia many times.",
+      "Wear full armor. You get a suppressed pistol for the quiet parts, but the second half is a big fight."
+    ],
+    "tips": [
+      "One section has a five-minute timer on a rooftop. Take guards out quietly with the suppressed pistol or a sneak-up knockout, and keep moving.",
+      "When you get the chance to deal with a downed enemy, wounding or knocking out rather than killing earns a Professional bonus.",
+      "Near the end, a heavy machine gun is lying on the ground while you defend a vehicle. Pick it up: it's yours to keep only if you grab it here.",
+      "Pays $250,000 however you play it."
+    ],
+    "hints": [
+      "On the roof, head for the caged area on the upper level in the middle and use the terminal. Guards stand on the higher platforms too.",
+      "In the vault, once the manager is down, run back down the hallway and press both buttons to open the gates. At the plane, carry the bags one at a time onto the loader ramp.",
+      "Catching the moving plane: drive up on its right side next to the landing gear and hold your speed alongside. For the landing, hold the prompted button and pull the left stick back to keep it steady."
+    ],
+    "missable": "A unique heavy machine gun can be picked up from the ground during the last fight of this mission. If you don't grab it here, you don't get it.",
+    "restrictedNotes": "PowerPyx (103rd) + GTABase (#97). Requires all setup missions + Headliners. Raul's crew double-crosses Kordell's bodybuilders and steals the take. The bodybuilders are all killed, as is Karim; Nate dies too (scripted, cannot be prevented per Rare Thief/Game Rant/games.gg via search). Lucia knocks out Janice, poses as wine sommelier; Jason on the roof with a 5-min timer; vault manager knockout; Omar hidden in a container; plane loading; Lucia fights Raina on the plane, then Kordell; Raul and Lucia crash-land a passenger jet in Vice City Bay; Jason and Andrea defend against NOOSE. Omar: shoot in leg or knock out for Professional bonus. Reward $250,000 + Francisco's LMG-6 (only if picked up during 'Defend Andrea') + Hi-Jacked trophy. Afterwards Raul says he, Valentina and Abe will auction the hard drive to Camila Fuentes or Giorgio Gallo.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-427",
+    "title": "Sunset",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Sunset (Stop by the Front Desk) Walkthrough",
+        "supports": "Chapter 4 point of no return, start conditions, houseboat, boat defense"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/sunset",
+        "publisher": "GTABase",
+        "title": "Sunset | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #99, point of no return, marina, helicopter tip"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Full Walkthrough - All Missions",
+        "supports": "Order: Tie Up Loose Ends, Call Valentina Back, Sunset, Starting From Zero"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Make a manual save in a separate slot and keep it. Starting this mission ends the chapter, and you won't get free roam back until well into the next one.",
+      "Finish any side jobs, shopping or chapter activities you care about first.",
+      "Carry some cash on you, not just in the bank. It comes in handy in the mission right after this one."
+    ],
+    "tips": [
+      "It starts with a note at the hotel front desk, not the concierge desk, so you can still use the concierge's services before you begin.",
+      "The fight starts with a high wanted level and enemies on several sides. Keep moving from cover to cover, and switch characters so they cover each other.",
+      "Ammo is limited when you defend the boat. When you run dry, the game swaps you to the other character."
+    ],
+    "hints": [
+      "Once aboard, check the second door on the left and the small bathroom inside.",
+      "Take down the police helicopter early; the rest of the docks get much easier after that.",
+      "Push to the far end of the dock and get in the boat. Then focus on the closest boats and helicopters while your partner drives."
+    ],
+    "missable": "This mission starts the end of the chapter, and you can't return to it afterwards. Finish anything you've been putting off first.",
+    "restrictedNotes": "PowerPyx (106th) + GTABase (#99), both flag it as the Chapter 4 point of no return; most Chapter 5 missions then run back to back before open world returns. Preceded by Tie Up Loose Ends and Call Valentina Back (Valentina brokering the hard drive sale to Camila Fuentes or Giorgio Gallo). A note at the Y Hotel front desk sends them to Raul's houseboat at Ocean Beach Marina; Raul has been tortured by dirty cop Méndez after Valentina betrayed him; he says Andrea still has the drive; Jason puts him out of his misery. Escape police/NOOSE, boat defense; leads straight into Starting From Zero. Chapter 4 also has a possibly chapter-limited Ultimate Edition boat (thegameswiki via search: reported both ways, unverified). The time-sensitive optional 'This is a Free Call From...' also expires at some point in Chapter 4 (PowerPyx).",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-428",
+    "title": "Starting From Zero",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Starting From Zero Walkthrough",
+        "supports": "Full objectives, police avoidance, clothing-store tip, the late prompt doesn't matter"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/starting-from-zero",
+        "publisher": "GTABase",
+        "title": "Starting From Zero | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #100, final Chapter 4 mission, clothing tip, Top Of The World, Ma trophy"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "This follows straight on from the previous mission, so do your prep before that one."
+    ],
+    "tips": [
+      "Police are searching for you all over the city. Drive carefully and stay out of sight.",
+      "Getting spotted doesn't fail the mission, it just makes the first stop more awkward.",
+      "If you have cash on you, a quick stop at a clothing store for new outfits makes you harder to recognize. It helps but isn't required.",
+      "If you're given a prompt near the end, it doesn't matter what you do."
+    ],
+    "hints": [
+      "At the stadium, head up into the stands. Your contact is toward the southwest end.",
+      "Police show up at the front of the stadium when you leave, so don't go back to your car. Head south to the boat storage area and take the car parked outside.",
+      "At the hotel, take the elevator as Lucia and follow the host. When the game switches to Jason, go in and take the elevator up to the terrace."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (107th) + GTABase (#100). Starts immediately after Sunset. Their bank accounts are frozen (hence cash on hand matters); they debate staying together or splitting up. Get the hard drive from Andrea (Aqua Stadium; if spotted she leaves the drive for you), the statue from Big House Storage (Crosstown); a message from Mattia leads to Giorgio Gallo, the shipping magnate who owned the bag. Giorgio hands Jason a gun to shoot Mattia: it's unloaded, a loyalty test, no effect either way (debunks early 'shoot-or-spare Mattia' choice claims). They are held at Giorgio's penthouse. Trophy: Top Of The World, Ma. Bird in the Hand starts automatically after.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-501",
+    "title": "Bird in the Hand",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Bird in the Hand Walkthrough",
+        "supports": "Full objectives, scouting targets, night vision, whistle, roof hatch bonus, jets"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/bird-in-the-hand",
+        "publisher": "GTABase",
+        "title": "Bird in the Hand | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #101, Professional bonus tip"
+      },
+      {
+        "url": "https://www.magicgameworld.com/gta-6-bird-in-the-hand-walkthrough-all-coast-guard-targets-and-the-hangar-roof-hatch/",
+        "publisher": "Magic Game World",
+        "title": "GTA 6 Bird in the Hand Walkthrough",
+        "supports": "Scouting targets, roof hatch (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "Starts automatically right after the previous mission. Take note of the layout of the place you start in; you'll be coming back to it a lot.",
+      "A scouting flight, a skydive, a boat ride, then a night infiltration. Toggle night vision to see in the dark.",
+      "Stay in the shadows and you can sneak past most guards. Whistling lures one toward you for an easy knockout.",
+      "Reaching the hangar's roof hatch undetected earns a Professional bonus. After that it turns into a big fight."
+    ],
+    "hints": [
+      "While scouting, look at the guards by the open garage door, the guards by the pallet near the water, and the guards sitting by the dog. From the second position, check the drawbridge on the right and the boat in the corner of the dock.",
+      "On the base, there are few enemies in the middle of the roads. Knock out the man crouched at the back of the truck on the left and hop in for a ride toward the hangar.",
+      "Climb the ladders on the side of the hangar to the roof hatch. In the final flight, switch to Jason when prompted and use the rocket launcher on both jets, waiting for the lock-on box to turn red."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (108th) + GTABase (#101). Giorgio explains he was blackmailing Senator Camila Fuentes with the hard drive to run a cocaine smuggling operation; he must recover his cocaine seized by the National Coast Guard or the Albanian mob will kill him. Crew: Navy veterans Vinny, Kevin, Liz. They scout the Coast Guard HQ, then steal a helicopter from Mile Zero Air Station (military base). Reward: none.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-502",
+    "title": "Taking Liberties",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-taking-liberties-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Taking Liberties Walkthrough",
+        "supports": "Single objective, short mission"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/taking-liberties",
+        "publisher": "GTABase",
+        "title": "Taking Liberties | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #102, tagline"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "A short story mission: one walk and a cutscene. Nothing to fail.",
+      "Your contact is in the room near the gym on the same floor; you don't need the elevator."
+    ],
+    "hints": [],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (109th) + GTABase (#102). Starts automatically after Bird in the Hand. Giorgio in the spa promises them a full Presidential pardon in exchange for their help. An Albanian mob hitman interrupts and gives Giorgio one last chance: intercept and destroy a rival Latin America to Europe coke shipment. PowerPyx doesn't name the hitman in this walkthrough, but its character index lists Niko Bellic and a search-summary source names him as the hitman: treat the identity as likely but not confirmed from a page I read. Afterwards Doggie Bag and VC Baby open, either order.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-503",
+    "title": "Doggie Bag",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Doggie Bag (Meet Vinny) Walkthrough",
+        "supports": "Full objectives, stealth route, non-lethal pistol"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/doggie-bag",
+        "publisher": "GTABase",
+        "title": "Doggie Bag | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #103, non-lethal pistol tip"
+      },
+      {
+        "url": "https://gtaculture.com/missions/gta-6-doggie-bag-mission",
+        "publisher": "GTA Culture",
+        "title": "GTA 6 Doggie Bag Walkthrough: Sneak Aboard the Cruise Ship",
+        "supports": "Route (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "Lucia stealth mission. Her suppressed pistol fires non-lethal rounds: a headshot knocks a guard out.",
+      "You can play this before or after the other mission that opens at the same time.",
+      "Be patient and wait for patrols to move instead of forcing your way past."
+    ],
+    "hints": [
+      "From the open garage, take the hallway on the left to avoid the worker by the shelves, then use your snap gun on the blue storage door.",
+      "Wait for every guard to leave the walkway into the ship before crossing, then take the elevator to the top deck.",
+      "Go southeast along the lower paths away from the guards. Wait for the dog to come near you before using the feed prompt, then carry it to the landing zone at the far southeast end."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (110th) + GTABase (#103). Start: talk to Vinny on the penthouse pool balcony. Vinny and Lucia dog-nap Rocco, the Coast Guard's top drug-sniffing dog, after tricking the Coast Guard into searching a docked cruise ship; escape by helicopter. Reward: none. MISSIONS.txt orders Doggie Bag before VC Baby; PowerPyx lists the same; GTABase numbers Doggie Bag #103 and VC Baby #104. Player can do either first.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-504",
+    "title": "VC Baby",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 VC Baby (Talk to Mattia) Walkthrough",
+        "supports": "Choice and its effect on a credits scene, 4-minute drive, bonus"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/vc-baby",
+        "publisher": "GTABase",
+        "title": "VC Baby | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #104, timer, top bonus"
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-vc-baby-mattia-choice/",
+        "publisher": "TheClick",
+        "title": "GTA 6 VC Baby Mattia Choice: Help or Refuse and What Changes",
+        "supports": "Choice consequences (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "There's a choice near the end that matters. Save before you start."
+    ],
+    "tips": [
+      "A short mission built around one decision and a timed drive.",
+      "You can play this before or after the other mission that opens at the same time."
+    ],
+    "hints": [
+      "Follow your contact to the elevator to get things moving.",
+      "If you go ahead, wait for Lucia's distraction, then grab the key fob from the couch where the guard was sitting.",
+      "Take the car elevator down, pick any car and drive carefully to the marked destination to the northeast. You have just under four minutes; arriving in time earns the top bonus."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (111th) + GTABase (#104). Kat goes into labor at Giorgio's penthouse; Mattia asks for help getting past Dardan. CHOICE at the elevator: refuse = mission ends immediately, Mattia jumps off the balcony and breaks his leg to force them to take him to hospital; accept = Lucia throws Dardan's phone in the pool, Jason steals the key fob, drive Mattia to the hospital (<4 min, top bonus). PowerPyx: the choice changes a scene during the credits; no reward difference. Lasting but cosmetic, so the standard warning is used even though the choice comes early, not 'near the end'.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-505",
+    "title": "Operation Savage Glory",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Operation Savage Glory Walkthrough",
+        "supports": "Full objectives, explosive placement, sniper sections, grenade launcher, reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/operation-savage-glory",
+        "publisher": "GTABase",
+        "title": "Operation Savage Glory | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #105, $50,000 + 3 unlocks, net-swing tip"
+      },
+      {
+        "url": "https://finalboss.io/gta-6-chapter-5-walkthrough",
+        "publisher": "FinalBoss",
+        "title": "GTA 6 Chapter 5 Walkthrough: Operation Savage Glory and the Ending",
+        "supports": "Two-team plan (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Make a manual save. This is a long, multi-part operation.",
+      "Full armor. There are several long firefights, though you get unlimited-ammo weapons in the air sections."
+    ],
+    "tips": [
+      "You alternate between Lucia (by boat, underwater and on foot) and Jason (sniping from a helicopter, then on a ship).",
+      "In the helicopter sniper sections, look for the lights on enemies' guns. The searchlight also points targets out for you.",
+      "Placing explosives on the pier is a small minigame: move the gadget until the light turns bright green.",
+      "Pays $50,000, and you get a lot back at the end."
+    ],
+    "hints": [
+      "On the ship, follow the dog: it stops at each container you need. Use the cutting tool on the first container's door and put the explosives in the crate at the back. Deal with the helicopter on the left side quickly.",
+      "Back with Lucia, knock out the person upstairs in the bridge control building, raise the bridge, then blow the controls. Underwater, follow your partner and use the drill on the grate's bolts.",
+      "In the final escape you're hanging on a cargo net. Use the grenade launcher on chasers, and move to the right side of the net when you're warned about the tower and again about the train."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (112th) + GTABase (#105). Unlocks after Doggie Bag and VC Baby. Destroy the rival cocaine shipment on a container ship (Rocco sniffs it out) and recover Giorgio's seized cocaine from the National Coast Guard offices. Vinny and Liz are killed; the operation succeeds. Giorgio calls Camila Fuentes to stop the police search for Jason and Lucia, then sends them to Abe to ready the pardon. Reward $50,000 + Pegassi Residences penthouse + all weapons/equipment/outfits returned + Snow Storm trophy. Leaving the penthouse starts Honest Abe.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-506",
+    "title": "Honest Abe",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Honest Abe (Negotiate a Deal with Abe) Walkthrough",
+        "supports": "Single cutscene mission, open world returns after"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/honest-abe",
+        "publisher": "GTABase",
+        "title": "Honest Abe | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #106, cutscene, followed by Unfinished Business"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Pay Abe's Fee Walkthrough (Chapter 5)",
+        "supports": "$150,000 BuckMe payment needed to continue"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/protective-custody",
+        "publisher": "GTABase",
+        "title": "Protective Custody | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Postpone prompt before the finale; manual save advice"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Have at least $150,000 in your BuckMe account soon after this. The next story step needs it.",
+      "Make a separate manual save and keep it."
+    ],
+    "tips": [
+      "Just a cutscene: no combat, no chase. The open world opens up fully again when you leave.",
+      "At one point the game asks if you're ready to go on. You can say no and keep playing as long as you like."
+    ],
+    "hints": [],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (113th) + GTABase (#106). Starts the first time you leave the penthouse after Operation Savage Glory; Abe's office, Downtown. Giorgio has arranged a deal for their legal problems (the pardon). Followed by 'Unfinished Business' (GTABase: the Postpone prompt appears before walking into Abe's office there) and 'Pay Abe's Fee' (Chapter 5: send $150,000 to Lucretia Law Group via BuckMe; PowerPyx suggests a Large Bank Vault robbery if short). Neither is in MISSIONS.txt; consider adding them. The search-only claim that checking-account money is lost here was NOT supported by PowerPyx or GTABase and was dropped. Ending-relevant (restricted): $2,000,000 Family Savings, Criminal Profile and relationship status shape the ending; can be topped up in post-game free roam and the finale replayed.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-507",
+    "title": "Protective Custody",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Protective Custody Walkthrough",
+        "supports": "Point of no return, full objectives, boss fight tips"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/protective-custody",
+        "publisher": "GTABase",
+        "title": "Protective Custody | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #108, Shoot / Take Deal choice, tower endings, save advice"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Endings Guide",
+        "supports": "Ending factors and both decision points"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "There's a choice near the end that matters. Save before you start.",
+      "Use a fresh manual slot and keep that save. Once this starts, you won't get a break to do other things for a long while.",
+      "Bring armor if you can, though you'll find more along the way."
+    ],
+    "tips": [
+      "The game asks whether you're ready before this starts. Say no if you still have things to do.",
+      "Long and combat-heavy, with both characters fighting separately. Several break-free prompts, so be ready to mash.",
+      "One section starts you with a single magazine; run over fallen enemies to pick up ammo."
+    ],
+    "hints": [
+      "Escaping the building as Jason: barricade the door with the lockers, then push east, grabbing ammo from every enemy you drop. Body armor is in the locker in the armory.",
+      "As Lucia crossing the yards, getting spotted isn't a failure. If it happens, just sprint for the marker and leave the pursuers behind.",
+      "Against the gunner on the armored vehicle, stay in cover while it fires and shoot over the top of the gun when it stops. Check the trunks of nearby cars for armor, weapons and healing."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (116th) + GTABase (#108). Chapter 5 point of no return (Proceed/Postpone prompt). Giorgio betrays them; they're taken into custody separately; prosecutor Danica Howard tells Lucia they'll never be free unless they get the hard drive from Giorgio; dirty cops try to kill both; Deputy Fitzroy helps Jason and is shot; final fight with Méndez on an armored truck. CHOICES: (1) Start of mission: with the worst relationship level they break up. (2) End: 'Shoot' Méndez immediately, or let him talk ~1 minute until 'Take Deal' appears. Shoot -> bridge ending path (or, if broken up, the tower endings: Defend Jason / Stay Down). Take Deal while together -> Méndez double-crosses them, they're executed in the swamp (bad ending). Take Deal while broken up + Professional profiles + >= $500,000 saved -> 'Jason Escapes with Rocco'. Ending count: PowerPyx says 13+, GTABase describes 8 numbered endings. Hints deliberately avoid the choice.",
+    "estimatedMinutes": null
+  },
+  {
+    "id": "story-508",
+    "title": "The End of the Road",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 The End of the Road Walkthrough",
+        "supports": "Full objectives, loadout, final bridge choice"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/the-end-of-the-road",
+        "publisher": "GTABase",
+        "title": "The End of the Road | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Mission #109, ~25 minutes before the final choice, ending requirements"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 All Endings Guide",
+        "supports": "All ending variants and requirements"
+      },
+      {
+        "url": "https://kotaku.com/yes-you-can-keep-playing-gta-6-after-the-credits-roll-and-dont-worry-thats-not-a-spoiler-2000756333",
+        "publisher": "Kotaku",
+        "title": "Yes, You Can Keep Playing GTA 6 After The Credits Roll",
+        "supports": "Post-credits return to before the finale (search-result summary only; page not opened)"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "There's a choice near the end that matters. Save before you start.",
+      "At the start you can take any of the weapons laid out. Grab body armor and explosives as well as your favorite guns.",
+      "It's long, about 25 minutes, with no chance to resupply."
+    ],
+    "tips": [
+      "Starts automatically right after the previous mission.",
+      "Expect a turret section, a long indoor fight, and a vehicle escape. Switch between characters when the game lets you.",
+      "Side content stays available afterwards, so there's no need to rush anything before this."
+    ],
+    "hints": [
+      "In the opening attack, use the turret to clear the balconies before you go in.",
+      "When the floor you need is blocked, climb up through the collapsed section, then go around by the elevators.",
+      "When the structure you're on starts to fall, run to the far end and jump. Later, in the car, just hold accelerate to get around the building, then shoot the two enemies in the helicopter."
+    ],
+    "missable": null,
+    "restrictedNotes": "PowerPyx (117th) + GTABase (#109). Assault on Giorgio's penthouse to recover the hard drive; start at Brian's hangar (Brian's Marina, Keys); Cal's equipment decrypts; drive to Cal's house, then toward Fleming Key / South Point airfield; roadblock on a bridge south of Key Lento. Final choice (bridge path): 'Swim for It' or 'No Surrender'. No Surrender: both are gunned down holding hands (with $2M saved, extra scene of Abe delivering money to Lorena). Swim for It: outcome depends on Criminal Profile/relationship/savings: Psycho/Irredeemable -> both shot; Hardened/clean + Hot Together -> Jason tricks Lucia into jumping, he goes to prison, she takes the plea deal ('Jason Takes the Fall'); Professional + Hot Together + $2,000,000 Family Savings -> Jason released two years later, family reunited ('best ending'). GTABase tip: if Jason's first line is 'Don't draw your weapon', the save qualifies for a good ending. Tower path (broken up): Defend Jason / Stay Down. PowerPyx's main walkthrough describes only two outcomes (simplified); its endings guide and GTABase give the fuller matrix. Reward: 100% Checklist and cheats unlocked + 'You Gotta Know When to Get Off' trophy. Nothing in Chapter 5 is reported missable.",
+    "estimatedMinutes": null
+  }
+]

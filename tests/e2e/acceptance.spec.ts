@@ -164,6 +164,27 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await expect(main(page).getByText(/\d+ of \d+ (story )?missions/)).toHaveCount(0);
   });
 
+  test("each mission has a spoiler-free guide with hints revealed one tap at a time", async ({ page }) => {
+    await setup(page);
+    // Jump to the start of Chapter 3: catch up through Chapter 2, then mark the move done.
+    await page.goto("/catch-up?to=cp-214");
+    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/missions");
+    // Wait for the caught-up progress before marking the move done.
+    await expect(main(page).getByText("Afternoon Delight").first()).toBeVisible();
+    await main(page).getByRole("button", { name: "Done" }).first().click();
+    await expect(page.getByText(/Chapter 03 · Missions/)).toBeVisible();
+    await main(page).getByRole("button", { name: "Mission guide" }).first().click();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet.getByText("How to approach it")).toBeVisible();
+    await expect(sheet.getByText(/^Hint 1/)).toHaveCount(0);
+    await sheet.getByRole("button", { name: "Show a hint" }).click();
+    await expect(sheet.getByText(/^Hint 1/)).toBeVisible();
+    await expect(sheet.getByText(/^Hint 2/)).toHaveCount(0);
+    await sheet.getByRole("button", { name: "Show hint 2" }).click();
+    await expect(sheet.getByText(/^Hint 2/)).toBeVisible();
+  });
+
   test("the old Strategy address lands on Missions", async ({ page }) => {
     await page.goto("/strategy");
     await expect(page).toHaveURL(/\/missions$/);

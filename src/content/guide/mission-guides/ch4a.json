@@ -1,0 +1,572 @@
+[
+  {
+    "id": "story-401",
+    "title": "Ocean Beach",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Ocean Beach Walkthrough",
+        "supports": "Start condition, full objective list, room location, wardrobe and champagne steps, reward (suite)."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-ocean-beach-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Ocean Beach Walkthrough: Y Hotel Room 701 and Valentina",
+        "supports": "Same flow independently; no enemies; no cash payment; flows straight into the next mission."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/ocean-beach",
+        "publisher": "GTABase",
+        "title": "Ocean Beach - GTA 6 Mission",
+        "supports": "Mission #74, reward is the hotel property."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "A short, story-focused mission with no enemies. It's all walking and a few interactions.",
+      "It starts the next time you return to your apartment, so you can explore first if you like.",
+      "The wardrobe has new outfits to browse, but you don't need to buy or change anything."
+    ],
+    "hints": [
+      "Find your contact on the right side of the lobby, then follow them to the elevator.",
+      "Take the elevator to the seventh floor, turn left and go to the room at the far end of the hall.",
+      "Follow Lucia through the rooms, use the wardrobe, then grab two glasses from the counter and take one out to her on the balcony."
+    ],
+    "missable": null,
+    "restrictedNotes": "Opens Chapter 4. After The Cartel Heist, Jason and Lucia clear out the Bayside apartment and move to Room 701 at the Y Hotel (Vice Beach side), arranged by Valentina as part of her money laundering. They meet concierge Santino; Valentina offers to introduce them to lawyer Abraham 'Abe' Gonzalez to get new lives. Reward: the Y Hotel suite (new base) and Chapter 4 wardrobe outfits; no cash. Leads directly into Another Life. GTABase also lists 'Race Against Yago' among missions linked from this page. Numbering: PowerPyx #75, GTABase #74."
+  },
+  {
+    "id": "story-402",
+    "title": "Another Life",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-another-life-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Another Life Walkthrough",
+        "supports": "Objective list (phone, check, pick up, comfort, radio, dance), reward."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-another-life-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Another Life Walkthrough: Lucia's Flashback With Tomás",
+        "supports": "Same flow; dance button is Triangle/Y; no score during the dance; account limit raised, trophy timing."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/another-life",
+        "publisher": "GTABase",
+        "title": "Another Life - GTA 6 Mission",
+        "supports": "Mission #75; BuckMe Black reward."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "A short, gentle mission that starts on its own. There's no marker to find and no score to chase.",
+      "Follow the prompts one at a time. If you get stuck, look around the room for another interaction."
+    ],
+    "hints": [
+      "Pick up the phone on the table, then head to the room at the end of the hallway.",
+      "Back in the living room, try the items there until the objective changes, then use the radio on the counter.",
+      "When the music starts, press Triangle (PS5) or Y (Xbox) to dance, and keep following prompts until the scene takes over."
+    ],
+    "missable": null,
+    "restrictedNotes": "Flashback as Lucia to her home on the last morning with her son Tomás, the hours before her arrest. Objectives: pick up phone, check on Tomás in his crib, pick him up, comfort him, turn up radio, dance. Reward: BuckMe Black account ($2,000,000 account limit; TheClick says the app labels it BuckMe Premium; it is a cap, not cash) and the 'Vice City, baby!' trophy/achievement after the first two Chapter 4 missions. Numbering: PowerPyx #76, GTABase #75."
+  },
+  {
+    "id": "story-403",
+    "title": "Pool Day",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-pool-day-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Pool Day Walkthrough",
+        "supports": "Start on the balcony, drink order, invitation encounter, the three people-watching targets, ending call."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-pool-day-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Pool Day Walkthrough: Tequila Sunrise, Eddie Acosta and Beach",
+        "supports": "Same flow; people-watching is where players wander; keep camera on targets; declining the invitation doesn't lock you out."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/pool-day",
+        "publisher": "GTABase",
+        "title": "Pool Day - GTA 6 Mission",
+        "supports": "Mission #76."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "It starts right after the previous mission. Go out to the balcony and agree to the outing; if you try to leave, you'll be called back.",
+      "Someone stops you on the way back from the bar. Accept or decline as you like, it makes no difference.",
+      "The people-watching part is where most players wander. Look at the people rather than walking up to them."
+    ],
+    "hints": [
+      "Get Lucia a cocktail from the bar past the pool on the right, then bring it back to her.",
+      "Once you sit down, look at each of the three people or groups Lucia mentions and answer her.",
+      "The three are the man on the inflatable flamingo, the men sitting to the left, and the woman in the large hat at the pool's right edge. Then follow Lucia toward the beach."
+    ],
+    "missable": null,
+    "restrictedNotes": "Jason fetches Lucia a Tequila Sunrise. Eddie Acosta stops Jason and invites him to a party; regardless of the answer, the optional 'Attend Eddie Acosta's Party' is added a few in-game days later (solo only; PowerPyx notes it does not count for Strangers & Freaks). One of the seated men 'looks like Cal'. Ends when Valentina calls, unlocking Company Cars and Lawyer Up. No reward. Numbering: PowerPyx #77, GTABase #76."
+  },
+  {
+    "id": "story-404",
+    "title": "Company Cars",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Company Cars (Speak to the Concierge) Walkthrough",
+        "supports": "Start at concierge even if locked, car choice for each character, cars owned afterward, race back."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-company-cars-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Company Cars Walkthrough: Best Car Choices and Hotel Race",
+        "supports": "Same flow; confirm button Cross/A; damage doesn't matter; free garage unlocked."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/company-cars",
+        "publisher": "GTABase",
+        "title": "Company Cars - GTA 6 Mission",
+        "supports": "Mission #77; same flow (copies PowerPyx); hotel car service is a free taxi."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": true,
+    "prep": [
+      "Save before you start.",
+      "The marker may show a lock right after the previous mission. Talk to the front desk anyway, it still works."
+    ],
+    "tips": [
+      "You can go now or come back later. The hotel's car service at the entrance works as a free taxi any time.",
+      "The showroom is full of high-end cars you can scan with WAiNK for your collection.",
+      "Whatever you pick is yours to keep, upgrade, customize or sell later. If you want speed, compare base stats before confirming.",
+      "Damage on the drive back costs you nothing."
+    ],
+    "hints": [
+      "Talk to the front desk at the hotel and choose to go now.",
+      "At the dealership, talk to the salesman arguing near the red car, then follow him to the cars on the far side.",
+      "Sit in the driver's seat of the car you want and press Cross (PS5) or A (Xbox) to confirm, once for each character, then race back to the hotel."
+    ],
+    "missable": "There's a choice in this mission that matters. Save before you start.",
+    "restrictedNotes": "Valentina buys Jason and Lucia a car each from Status Auto Imports. Concierge Santino sends you via the hotel car service; salesman Rob. You choose Jason's car first, then Lucia's (Pfister Comet S2 has the best base stats among Jason's options; truck or SUV suggested for Lucia as a balanced pair). Cars are owned afterward (upgrade, customise, sell). Then chase Lucia and race her back to the Y Hotel. Unlocks the free Thompson Court Garage in Ocean Beach (2 spaces) per TheClick. Choice is mid-mission, so the missable line uses 'in this mission' instead of the brief's 'near the end'. The choice is lasting but softened by being able to sell or swap cars later. Numbering: PowerPyx #78, GTABase #77."
+  },
+  {
+    "id": "story-405",
+    "title": "Lawyer Up",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Lawyer Up (Meet Abe Gonzalez) Walkthrough",
+        "supports": "Objectives (receptionist, assistant, office upstairs), no reward, story summary."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-lawyer-up-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Lawyer Up Walkthrough: Find Sandy and Abe Gonzalez",
+        "supports": "Same flow; no fee or choice on this visit; not locked behind Company Cars; later $75,000 fee is separate."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/lawyer-up",
+        "publisher": "GTABase",
+        "title": "Lawyer Up - GTA 6 Mission",
+        "supports": "Mission #78."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [],
+    "tips": [
+      "A short meeting mission. Talk to the front desk, find the assistant at the back, then go upstairs.",
+      "There's no choice or payment to make here, and you can do it before or after the car errand."
+    ],
+    "hints": [],
+    "missable": null,
+    "restrictedNotes": "Meet lawyer Abe Gonzalez in Downtown via receptionist and assistant Sandy. Abe will help with their legal problems in return for a favour (leads to Party Hard). While Jason is out of the room, Abe suggests Lucia could make things easier by giving Jason up; she refuses. This is a scripted scene, not a player choice (TheClick). No reward. The later $75,000 fee (story-408) is separate. Numbering: PowerPyx #79, GTABase #78."
+  },
+  {
+    "id": "story-406",
+    "title": "Heavy Lifting",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Heavy Lifting (Bring Raul the Hard Drive) Walkthrough",
+        "supports": "Full 24-step objective list from stash to rooftop; tailing meter colours; story summary."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-heavy-lifting-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Heavy Lifting Walkthrough: Raul's Hard Drive and Nate at Ajax Gym",
+        "supports": "Same flow independently; button inputs for treadmill (Cross/A) and leg extensions (L2+R2 / LT+RT); releasing the target is required; no cash."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/heavy-lifting",
+        "publisher": "GTABase",
+        "title": "Heavy Lifting - GTA 6 Mission",
+        "supports": "Mission #80; both protagonists playable."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Your contact calls shortly after the meeting with the lawyer. The item you need is in your storage unit, which is where it starts."
+    ],
+    "tips": [
+      "A long, varied mission: a boat ride, a gym visit with short workout prompts, some sneaking, then a long car tail at night.",
+      "On the treadmill, tap Cross (PS5) or A (Xbox). For leg extensions, hold L2 and R2 (LT and RT) together.",
+      "When tailing, keep the marker above the car white. It fills toward yellow if you get too close, and the tail lasts a while."
+    ],
+    "hints": [
+      "After changing at the locker, check the locker to the left before heading up to the gym.",
+      "When the employee is distracted, slip into the back rooms. Your target is in the second room on the right: pick up the strap on the floor and use it on the booth, then search the bag.",
+      "Read the messages on the phone, close it, then let the target out of the booth. Letting them out is a required objective, so don't walk away."
+    ],
+    "missable": null,
+    "restrictedNotes": "Raul wants the hard drive and has a new plan: rob a rival crew led by bodybuilder Kordell Grant, who is thought to be planning a heist of his own. Collect the drive from the Crosstown storage locker, meet Karim on Raul's houseboat in Leonard County, boat to Ajax Gym. Jason gets a tour from J-Wang; Lucia searches Raina's backpack, traps Nate in a tanning bed with a lifting strap, reads his WhatUp messages, then frees him. Night tail of the bodybuilders to the Grand Majestic Aparthotel and up to the roof. Reveals the crew's heist targets Vice City International Airport; Karim finds the drive belonged to Bilgeco heir Giorgio Gallo. No reward. Resolves the earlier 406/410 mix-up: this mission is the first scouting of Kordell's crew (Nate trapped, not befriended); story-410 is the follow-up where Lucia befriends Nate. Both pages are internally consistent. Numbering: PowerPyx #80, GTABase #80. Optional 'It's A Date!' sits between this and Party Hard in PowerPyx's list."
+  },
+  {
+    "id": "story-407",
+    "title": "Party Hard",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Party Hard (Work Personal Security) Walkthrough",
+        "supports": "Objective list, stairwell struggle, vent route, no spare ammo, helicopter, helipad landing."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-party-hard-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Party Hard Walkthrough: Save Andrés and Escape by Helicopter",
+        "supports": "Same flow with explicit buttons for each prompt; Focus is L3+R3; hardest sections named."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/party-hard",
+        "publisher": "GTABase",
+        "title": "Party Hard - GTA 6 Mission",
+        "supports": "Mission #79."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Start building up cash. The story asks for a large payment soon after this."
+    ],
+    "tips": [
+      "Control switches between Jason and Lucia several times. Follow the prompts for whoever you're playing.",
+      "Grab struggles are scripted button prompts, so react to the on-screen buttons rather than relying on your weapon.",
+      "On one floor, enemies are mixed in with hostages and you have no spare ammo. Press L3 and R3 together when not aiming to use Focus and highlight enemies.",
+      "It ends with flying a helicopter to a rooftop pad. Take the landing slowly."
+    ],
+    "hints": [
+      "As Lucia, crouch and keep to the left side of the room as you head for the stairwell.",
+      "If you're grabbed, mash Square (PS5) or X (Xbox), repeat it to kick the gun away, then hold R2/RT and keep pressing Square/X. Press Triangle/Y at the last prompt.",
+      "At the helicopter, press Cross/A to jump on, mash Square/X to fight and Cross/A to dodge. Then hold R2/RT and mash Cross/A to pull the passenger back in."
+    ],
+    "missable": null,
+    "restrictedNotes": "Abe's favour: work security for telenovela star Andrés de León. Start at VCIA with Valentina, drive Andrés (detour to Little Cuba for drinks), Megamundo Network HQ opening in Downtown. Revolutionaries (FAP) attack; Andrés is kidnapped. Jason melees the gunman, clears the floor, grabs a radio; Lucia's stairwell QTE (shoe strike), shoots the man in the elevator, climbs into a vent, drops to the party floor with a suppressed pistol and no spare ammo; untie Valentina; rescue César Navarro (CEO) and Petra Navarro (COO, Andrés' wife). Jason jumps onto the departing helicopter, fights the kidnappers, pulls Andrés back in, lands on the Megamundo HQ helipad. No reward. Immediately afterward a text demands Abe's $75,000 fee (story-408). Numbering: PowerPyx #81, GTABase #79."
+  },
+  {
+    "id": "story-408",
+    "title": "Pay Abe's Fee",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Pay Abe's Fee Walkthrough (Chapter 4)",
+        "supports": "$75,000 payment through BuckMe, no map marker, listed in the map's story list, mandatory, completes instantly."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-lawyer-up-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Lawyer Up Walkthrough",
+        "supports": "Independently confirms the later fee is $75,000 and is its own objective."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Have $75,000 available in your BuckMe account. The story won't move on until you pay."
+    ],
+    "tips": [
+      "There's no map marker. Find it in the map's story list and pay through the BuckMe app on your phone. It completes instantly.",
+      "If you're short, robberies and other money-making activities will get you there."
+    ],
+    "hints": [],
+    "missable": null,
+    "restrictedNotes": "Text from the Lucretia (PowerPyx also spells it 'Lureatia') Law Group right after Party Hard. $75,000 buys new identities as Mr. and Mrs. Walker. Mandatory; net -$75,000, no reward. estimatedMinutes left null: PowerPyx says it completes instantly on payment, but no page states a length. A separate 'Pay Abe's Fee' exists in Chapter 5 (powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/, not read). GTABase's Chapter 4 page now returns 404. PowerPyx #82."
+  },
+  {
+    "id": "story-409",
+    "title": "Photo/Shoot",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Photo/Shoot (Shoot a Promo) Walkthrough",
+        "supports": "Objectives, camera controls, can't shoot target car, ambush points in the alley, reward."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-photo-shoot-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Photo Shoot Walkthrough: Real Dimez Photos and Dre'Quan Rescue",
+        "supports": "Same flow; D-pad Up camera, R2/RT photo, hold D-pad Right to switch; biggest trap is shooting the target car; same reward."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/photo-shoot",
+        "publisher": "GTABase",
+        "title": "Photo/Shoot - GTA 6 Mission",
+        "supports": "Mission #81; same reward."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Top up armor and ammo. It ends with a firefight on foot.",
+      "You can start it as either Jason or Lucia."
+    ],
+    "tips": [
+      "To take photos, press Up on the D-pad for the camera and R2 (PS5) or RT (Xbox) to snap.",
+      "There's a helicopter chase followed by a chase on a bike. Focus on keeping the target in sight.",
+      "You can't shoot the car you're chasing. The other vehicles that join later are free to shoot.",
+      "Pays $6,000."
+    ],
+    "hints": [
+      "From the air, stay above the target car and keep it in view.",
+      "When the car drives into a building, hold Right on the D-pad to switch to the chaser on the ground, and just follow the car without shooting it.",
+      "In the alley at the end, watch for cars pulling up on your right and enemies coming out of the garage doors on your left. Clear them and reach the last car."
+    ],
+    "missable": null,
+    "restrictedNotes": "Dre'Quan hires the couple for a Real Dimez promo shoot from a helicopter atop a Tequesta skyscraper (Lucia photographs Roxy and Bae-Luxe). Afterward Dre'Quan meets promoter KD in the lobby and is kidnapped by Cash City. Jason chases in the helicopter, Lucia on a motorbike; rescue under the highway with the Dimez. KD promises a meeting with Royce Jones. Reward: $6,000 + Roxy's W-10 SMG variant + Bae-Luxe's W-10 variant. Photos are objectives, not collectibles. PowerPyx lists optional Bad Driver!, Attend Eddie Acosta's Party and Dre'Quan's Gift between this and Making Gainz. Numbering: PowerPyx #83, GTABase #81."
+  },
+  {
+    "id": "story-410",
+    "title": "Making Gainz",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Making Gainz Walkthrough",
+        "supports": "Lucia-only start, objectives, steroids choice with lasting effect, public-together restriction until a later story mission."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-making-gainz-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Making Gainz Walkthrough: Ajax Gym, Nate and the Steroids Choice",
+        "supports": "Same flow and choice independently; unlocks about two in-game days after the previous mission; restriction confirmed."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/making-gainz",
+        "publisher": "GTABase",
+        "title": "Making Gainz - GTA 6 Mission",
+        "supports": "Mission #82; choice laid out as Decline (default) vs Accept; restriction tip. Merges story-411 into this page."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": true,
+    "prep": [
+      "Save before you start.",
+      "If you enjoy doing activities with Jason and Lucia together, do them before this mission. For a long stretch afterward they can only spend time together at home.",
+      "Start it as Lucia, on her own. It becomes available a couple of in-game days after the previous mission."
+    ],
+    "tips": [
+      "A workout-heavy mission as Lucia, with a long montage. Use the equipment you're pointed to rather than random machines.",
+      "If your contact ignores you at first, keep talking to them until they respond.",
+      "No gym membership or purchases needed."
+    ],
+    "hints": [
+      "Go upstairs and find your contact by the weight benches. Talk to them again until the objective changes.",
+      "Do the bench press, follow them to the squat rack, then the deadlifts outside. When they leave, use the free exercise bike on the other side of the pool.",
+      "After the montage, leave the gym, meet Jason just north of the building, then drive to the planning room and use the intercom."
+    ],
+    "missable": "There's a choice in this mission that matters. Save before you start.",
+    "restrictedNotes": "Raul contacts Lucia alone; she goes undercover at Ajax Gym to befriend Nate (Kordell's crew), training with him over several weeks (montage intercut with Jason and Dre'Quan). LASTING CHOICE: Nate offers Lucia steroids during the montage. Decline is the default; Accept changes Lucia's physique for the rest of the game. Neither blocks completion. LOCKOUT: after this mission Jason and Lucia cannot be together in public until VCIA Takedown (story-426); they can only hang out in the Y Hotel room, which makes the relationship level harder to maintain. Ends with Nate showing Lucia the Trauma Floor, then Jason drives to Raul's planning room in Stockyard. No reward. PowerPyx subtitle 'Meet Raul / Raul's Plan' refers to Raul's briefing, not a first meeting; this resolves the earlier 406/410 ordering concern. GTABase folds the Trauma Floor workout (story-411) into this page. PowerPyx number blank on the page; GTABase #82."
+  },
+  {
+    "id": "story-411",
+    "title": "Blood Sweat and Gear",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-blood-sweat-and-gear-work-out-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Blood Sweat and Gear (Work Out) Walkthrough",
+        "supports": "Objectives: private floor, locker, talk, three workout areas in order, rest, leave."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-blood-sweat-and-gear-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Blood Sweat and Gear Walkthrough: Trauma Floor Gym Objectives",
+        "supports": "Same flow; locker and talk must come first; any marked machine counts; dialogue answers don't matter; no cash."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/making-gainz",
+        "publisher": "GTABase",
+        "title": "Making Gainz - GTA 6 Mission",
+        "supports": "Covers this mission's steps as the last section of Making Gainz (the standalone GTABase URL now 404s)."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Start it as Lucia."
+    ],
+    "tips": [
+      "A short, calm gym mission. No fighting and nothing to buy.",
+      "Change at the locker and talk to your contact first, or the workout markers won't start.",
+      "Any marked machine in each area counts. When someone chats with you afterward, answer however you like."
+    ],
+    "hints": [
+      "Head to the private workout floor and use the locker on the right to change.",
+      "Train at three marked areas in order: by the first group, then by the second group, then the deadlift on the stage.",
+      "If leaving doesn't finish it, check you used a machine in all three areas, ending with the deadlift on the stage, then talk to everyone and leave."
+    ],
+    "missable": null,
+    "restrictedNotes": "Lucia's first session on the Trauma Floor (Kordell's private area at Ajax Gym, Washington Beach / Oldby Island) to earn the crew's trust: train near Raina, then Nate and Francisco, then Kordell's stage deadlift; Kordell chats (free dialogue answers, no consequence reported). No reward. PowerPyx #84; GTABase merges it into Making Gainz."
+  },
+  {
+    "id": "story-412",
+    "title": "Too Much Baggage",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Too Much Baggage (Scope Out the Airport) Walkthrough",
+        "supports": "Objectives, scanning, trailer hookup, throw timing, route to the device spot, final conversation."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-too-much-baggage-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Too Much Baggage Walkthrough: Airport Cloner and Baggage Shift",
+        "supports": "Same flow; throw is hold R2/RT; focus is L2/LT; device goes behind the toilet; mission ends on the conversation, not the device."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/too-much-baggage",
+        "publisher": "GTABase",
+        "title": "Too Much Baggage - GTA 6 Mission",
+        "supports": "Mission #83; Jason only."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Start it as Jason."
+    ],
+    "tips": [
+      "A low-pressure job: driving a baggage tug, a throwing mini-game and a little sneaking. No combat reported.",
+      "On the ride in, look at the white highlighted boxes until they turn green.",
+      "At the end, hold L2 (PS5) or LT (Xbox) to focus on the person talking and say you want the job. That's what finishes it."
+    ],
+    "hints": [
+      "Reverse the tug into both trailers and check they're both attached before driving off.",
+      "To throw bags, hold R2/RT and let go just before the meter reaches halfway. It keeps moving a little after you release.",
+      "For the device: leave the bay, go south along the wall to the last double doors on the left, follow the left wall to the blue office door on the right, and plant it behind the toilet in the restroom just inside."
+    ],
+    "missable": null,
+    "restrictedNotes": "Jason takes a baggage-handler job at Vice City International Airport under head handler Omar (via Andrea) as cover; scans points of interest for Karim and plants Andrea's cloner/bug in the security-office restroom so Karim can access airport security. No reward. Dirty Work opens once Lucia also finishes Cash Injections (TheClick). Numbering: PowerPyx #85, GTABase #83."
+  },
+  {
+    "id": "story-413",
+    "title": "Watch It",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-watch-it-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Watch It Walkthrough",
+        "supports": "Objectives, garage fight then ambush, escape before police, outfit pick, final meeting."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-watch-it-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Watch It Walkthrough: Crowex Fight, Nola Outfits and Royce",
+        "supports": "Same flow; meeting only triggers on the top level; watch the stairs; outfit choice is free and doesn't change the outcome."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/watch-it",
+        "publisher": "GTABase",
+        "title": "Watch It - GTA 6 Mission",
+        "supports": "Mission #84; Jason only."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Start it as Jason, and bring armor and ammo. A fistfight turns into a gunfight."
+    ],
+    "tips": [
+      "The meeting only starts on the top level of the parking garage. Drive all the way up and park near the marked car.",
+      "When told to leave, get in the car and go right away, before the police arrive.",
+      "Later you pick between two outfits. Either is free and neither changes anything."
+    ],
+    "hints": [
+      "Drive to the top floor of the parking garage and park beside the marked car.",
+      "It starts as a fistfight. Once a second car arrives shooting, watch the stairs as well.",
+      "Use parked cars and walls as cover, clear the shooters from the car and the stairwell, then drive out before the police show up."
+    ],
+    "missable": null,
+    "restrictedNotes": "Jason and Dre'Quan buy a watch, then meet the Crowex dealers in Cruda's parking garage; the meet goes wrong (fistfight, then armed ambush). Pick an outfit at Nola (Dre'Quan takes the other). Meet Royce Jones, owner of VYB nightclub, at Doight d'Or; Royce needs Dante Fresh's blackmail over him dealt with before VYB can open (leads to Fresh Evidence, which also needs Adventures in Babysitting). No reward. Numbering: PowerPyx #86, GTABase #84."
+  },
+  {
+    "id": "story-414",
+    "title": "Amateur Hour",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Amateur Hour Walkthrough",
+        "supports": "Objectives, bench wait, shooting tires stops the camper, return car to spot, $1,000 reward."
+      },
+      {
+        "url": "https://www.theclick.gg/gta-6-amateur-hour-walkthrough/",
+        "publisher": "TheClick",
+        "title": "GTA 6 Amateur Hour Walkthrough: Cisco, DMs and the Director",
+        "supports": "Same flow; mission only ends when the car is parked; $1,000; next mission trigger."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/amateur-hour",
+        "publisher": "GTABase",
+        "title": "Amateur Hour - GTA 6 Mission",
+        "supports": "Mission #86; $1,000 reward."
+      }
+    ],
+    "estimatedMinutes": null,
+    "saveBefore": false,
+    "prep": [
+      "Start it as Lucia, at the gym."
+    ],
+    "tips": [
+      "A short job with one chase, where you're allowed to shoot.",
+      "Shooting the fleeing vehicle's tires stops it much faster.",
+      "It isn't over until you return the car to its own parking spot. Pays $1,000."
+    ],
+    "hints": [
+      "Talk to your contact on the stage, change at the locker, then leave by the back door to their car.",
+      "Park in the marked spot and sit on the nearby bench to wait.",
+      "When the camper shows up and flees, jump back in the car, chase it and shoot its tires. Afterward drive back to the gym's rear lot and park in the marked space."
+    ],
+    "missable": null,
+    "restrictedNotes": "Francisco 'Cisco' asks Lucia to help confront a porn director (Judd, of the Los Coochie Cousins crew) who owes him $1,000. Chase down the Coochie Camper on Washington Island, Cisco collects his money, return his car to Ajax Gym. Reward $1,000. Afterward Nate texts Lucia; calling him unlocks Cash Injections. Numbering: PowerPyx #87, GTABase #86."
+  }
+]

@@ -10,6 +10,7 @@ import { completionRecords } from "./completion";
 import { laterPrep, laterStages, laterStory } from "./chapters345";
 import { side345 } from "./side345";
 import { side12 } from "./side12";
+import { withMissionGuide } from "./mission-guides";
 
 /**
  * Authored guide dataset — SERVER-ONLY (owner: Claude).
@@ -18,13 +19,13 @@ import { side12 } from "./side12";
  * Importing this module from a client component fails the build by design.
  * Validate with `npm run content:validate`.
  */
-const allStory = [...storyRecords, ...laterStory];
+const allStory = [...storyRecords, ...laterStory].map(withMissionGuide);
 const storyByName = new Map(
   allStory.filter((r) => r.kind === "story-mission").map((r) => [r.public.name.toLowerCase(), r.id] as const),
 );
 
 const dataset: GuideDataset = {
-  contentVersion: "2026.11.23-full.4",
+  contentVersion: "2026.11.30-guides.1",
   generatedOn: "2026-11-21",
   coverageNote:
     "Researched from guide pages checked on Nov 21, 2026, two days after launch. The whole story is covered, but sources still disagree on a few points, so the guide won't call anything fully safe yet.",
