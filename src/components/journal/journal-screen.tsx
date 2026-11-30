@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { Check, Download, FileUp, RotateCcw, Trash2, Undo2 } from "lucide-react";
-import type { ImportPreview, PublicGuideRecord } from "@/contracts";
+import { Download, FileUp, RotateCcw, Trash2, Undo2 } from "lucide-react";
+import type { ImportPreview } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { useActions } from "@/components/shell/actions-provider";
 import { PageHeader } from "@/components/shell/masthead";
@@ -18,7 +18,7 @@ export function JournalScreen() {
 
   return (
     <main className="page">
-      <PageHeader eyebrow="Journal" title="Your journal" lede="Missions, milestones, notes and backups. Saved on this device." />
+      <PageHeader eyebrow="Journal" title="Your journal" lede="Milestones, notes and backups. Saved on this device." />
 
       <div className="grid grid-cols-3 gap-2">
         <Stat value={story.filter((r) => r.status === "completed").length} label="Story missions" />
@@ -26,8 +26,12 @@ export function JournalScreen() {
         <Stat value={evaluation?.progress.uniqueExperienced ?? 0} label="Unique moments" />
       </div>
 
-      <MissionList title="Story" records={story} />
-      <MissionList title="Optional missions" records={optional} />
+      <Link
+        href="/missions"
+        className="tap mt-4 flex min-h-12 items-center justify-between rounded-2xl border border-rule bg-panel/60 px-4 text-[0.95rem] text-ivory hover:bg-panel-2"
+      >
+        Tick off missions in the Missions tab <span aria-hidden className="text-ivory-3">→</span>
+      </Link>
       <Timeline />
       <Notes />
       <Backup />
@@ -51,57 +55,6 @@ function Stat({ value, label }: { value: number; label: string }) {
     </div>
   );
 }
-
-function MissionList({ title, records }: { title: string; records: PublicGuideRecord[] }) {
-  const { mark, openRecord } = useActions();
-  const [showAll, setShowAll] = useState(false);
-  if (records.length === 0) return null;
-  // Open items first, then the most recently finished. Older finished ones fold away.
-  const open = records.filter((r) => r.status !== "completed");
-  const done = records.filter((r) => r.status === "completed").reverse();
-  const hidden = showAll ? 0 : Math.max(0, done.length - RECENT_DONE);
-  const sorted = [...open, ...done.slice(0, done.length - hidden)];
-  return (
-    <section className="mt-8">
-      <SectionLabel>{title}</SectionLabel>
-      <ul className="divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
-        {sorted.map((r) => {
-          const done = r.status === "completed";
-          return (
-            <li key={r.id} className="flex items-center bg-panel/50">
-              <button
-                type="button"
-                aria-label={done ? `${r.name}: completed. Mark not done` : `Mark ${r.name} complete`}
-                aria-pressed={done}
-                onClick={() => mark(r, done ? null : "complete")}
-                className="tap grid size-14 shrink-0 place-items-center"
-              >
-                <span className={cx("grid size-7 place-items-center rounded-full border-2", done ? "border-sea bg-sea text-ink" : "border-ivory-3/60")}>
-                  {done && <Check size={15} strokeWidth={3} aria-hidden />}
-                </span>
-              </button>
-              <button type="button" onClick={() => openRecord(r.id)} className="min-h-14 min-w-0 flex-1 py-2 pr-4 text-left">
-                <span className={cx("block truncate text-[0.975rem]", done ? "text-ivory-2" : "text-ivory")}>{r.name}</span>
-                {r.status === "unsure" && <span className="text-[0.75rem] text-gold">Not sure</span>}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {hidden > 0 && (
-        <button
-          type="button"
-          onClick={() => setShowAll(true)}
-          className="tap mt-2 flex min-h-11 w-full items-center justify-center rounded-xl text-[0.875rem] font-medium text-sea hover:bg-panel/60"
-        >
-          Show {hidden} earlier completed
-        </button>
-      )}
-    </section>
-  );
-}
-
-const RECENT_DONE = 3;
 
 function Timeline() {
   const { state, undo } = useGuide();

@@ -186,7 +186,7 @@ function missableAnswer(e: GuideEvaluation): AskAnswer {
       topic: "missable",
       headline: "Nothing you can reach right now is missable.",
       body: "The guide only warns when sources confirm something can be lost. The 100% checklist has nothing missable either.",
-      actions: [{ kind: "link", href: "/strategy", label: "See the plan" }],
+      actions: [{ kind: "link", href: "/missions", label: "See your missions" }],
     };
   }
   return {

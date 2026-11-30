@@ -7,6 +7,7 @@ import { useActions } from "@/components/shell/actions-provider";
 import { Button, formatCash, formatMinutes } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/sheet";
 import { CashPlan, cashGoalOf } from "@/components/money/cash-plan";
+import { MissionGuide } from "./mission-guide";
 
 export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose: () => void }) {
   const record = useRecord(recordId);
@@ -88,6 +89,8 @@ export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose:
         <p className="eyebrow text-gold">Field note</p>
         <p className="mt-1.5 text-[1rem] leading-relaxed text-ivory">{queued?.body ?? record.guidance}</p>
       </div>
+
+      {record.status !== "completed" && <MissionGuide record={record} />}
 
       <dl className="mt-5 grid grid-cols-2 gap-2">
         {minutes && <Fact icon={<Clock size={15} />} label="Time" value={minutes} />}

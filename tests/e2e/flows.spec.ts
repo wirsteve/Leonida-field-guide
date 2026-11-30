@@ -65,7 +65,7 @@ test("check before starting shows a verdict without naming the next story missio
 
 test("no withheld or future titles appear anywhere in the UI", async ({ page }) => {
   await seed(page);
-  for (const route of ["/", "/strategy", "/money", "/explore", "/journal"]) {
+  for (const route of ["/", "/missions", "/money", "/explore", "/journal"]) {
     await page.goto(route);
     await page.waitForLoadState("networkidle");
     const text = (await page.locator("body").innerText()).toLowerCase();
@@ -84,11 +84,16 @@ test("a rollback while offline withholds the previously unlocked view", async ({
   const sheet = page.getByRole("dialog");
   await sheet.getByRole("button", { name: "Done" }).first().click(); // "Continue the story" is listed first
   await sheet.getByRole("button", { name: "Close" }).click();
-  await page.goto("/journal");
+  await page.goto("/missions");
+  const more = page.getByRole("main").getByRole("button", { name: /^Show \d+ more/ });
+  if (await more.count()) await more.first().click();
   await expect(page.getByText("Hit Avery Pawn").first()).toBeVisible();
-  // Go offline, then undo: the unlocked content must disappear at once.
+  // Open the Journal (both tabs stay mounted), go offline, then undo: the unlocked content must disappear at once.
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  await nav.getByRole("link", { name: "Journal" }).click();
   await context.setOffline(true);
   await page.getByRole("button", { name: "Undo last" }).click();
+  await nav.getByRole("link", { name: "Missions" }).click();
   await expect(page.getByText("Hit Avery Pawn")).toHaveCount(0);
   await context.setOffline(false);
 });
