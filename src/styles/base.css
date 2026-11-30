@@ -147,3 +147,57 @@ dialog.sheet[open]::backdrop {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* ── Mission board ─────────────────────────────────────────────────────── */
+
+/* Sunset gradient border (coral → gold → sea) around a panel. */
+.sunset-ring {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--color-panel), var(--color-panel)) padding-box,
+    linear-gradient(125deg, var(--color-coral), var(--color-gold) 45%, var(--color-sea)) border-box;
+}
+
+/* Big outlined chapter numerals. */
+.numeral {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(242 238 229 / 0.28);
+}
+.numeral-lit {
+  color: transparent;
+  background: linear-gradient(160deg, var(--color-gold), var(--color-coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0;
+}
+
+/* Check "stamp" when a mission is ticked. */
+@keyframes stamp-in {
+  0% { transform: scale(0.3) rotate(-25deg); opacity: 0; }
+  60% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+  100% { transform: none; }
+}
+.stamp-in {
+  animation: stamp-in 420ms var(--ease-spring) both;
+}
+
+/* Soft pulse for "you're here" / "available now". */
+@keyframes beacon {
+  0% { box-shadow: 0 0 0 0 rgb(240 141 112 / 0.55); }
+  70% { box-shadow: 0 0 0 9px rgb(240 141 112 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(240 141 112 / 0); }
+}
+.beacon {
+  animation: beacon 2.2s ease-out infinite;
+}
+
+/* Horizon glow behind hero panels. */
+.horizon {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(240 141 112 / 0.18), transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgb(118 188 175 / 0.14), transparent 60%);
+}
