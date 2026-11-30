@@ -138,6 +138,9 @@ export const publicContentSchema: z.ZodType<PublicContent> = z.object({
   timing: z.enum(["now", "before-advancing", "anytime", "later-better", "unknown"]),
   guidance: z.string().min(1).max(300),
   tips: z.array(z.string().max(400)).optional(),
+  prep: z.array(z.string().max(300)).max(6).optional(),
+  approach: z.array(z.string().max(300)).max(6).optional(),
+  hints: z.array(z.string().max(300)).max(4).optional(),
   lastChanceCopy: z.string().max(300).optional(),
   saveBeforeStarting: z.boolean().optional(),
   money: z

@@ -55,6 +55,12 @@ Input is a record id from suggestions, or free text. Output verdicts:
 
 `matched: null` with verdict `unverified` is the only response for unknown **and** ineligible text, and it is byte-for-byte identical apart from echoing nothing of the query.
 
+### Mission guides
+- `PublicContent.prep`, `.approach` and `.hints` (all optional) carry a mission's spoiler-free guide: what to prepare, how to approach it, and escalating hints.
+- They're authored to be safe to read before starting, so the projection includes them even while a story mission's name is withheld. `tips` and `summary` stay withheld, as before.
+- Authoring rule, enforced by the content validator: no proper nouns beyond Jason, Lucia, Vice City, Leonida and game systems; no plot; no rewards that reveal later content.
+- `PublicGuideRecord.prep/approach/hints` are optional, so cached evaluations from older builds still parse. Additive change: `CONTRACT_VERSION` stays 1.
+
 ### Player marks
 `complete | incomplete | unsure`, or absent. `unsure` is never treated as complete. Onboarding never infers optional completions; it may imply **story** predecessors of an identified story mission (`/api/guide/identify` → `impliedComplete`), and the UI asks the player to confirm before writing them.
 

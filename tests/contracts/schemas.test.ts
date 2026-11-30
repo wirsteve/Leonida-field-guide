@@ -44,6 +44,12 @@ describe("contract schemas", () => {
       lastReviewed: "2026-11-21",
     };
     expect(guideRecordSchema.safeParse(record).success).toBe(true);
+
+    // Mission guide fields are optional and bounded.
+    const guided = { ...record, public: { ...record.public, prep: ["Save first."], approach: ["Stealth is optional."], hints: ["Look up.", "Check the roof.", "Climb the ladder."] } };
+    expect(guideRecordSchema.safeParse(guided).success).toBe(true);
+    const tooMany = { ...record, public: { ...record.public, hints: ["1", "2", "3", "4", "5"] } };
+    expect(guideRecordSchema.safeParse(tooMany).success).toBe(false);
   });
 
   it("rejects a backup with the wrong format marker", () => {
