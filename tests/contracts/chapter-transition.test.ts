@@ -69,11 +69,13 @@ describe("moving to a new chapter", () => {
 describe("finding missions you've already played", () => {
   const titles = loadSpoilerTitles();
 
-  it("lists every story mission of the current chapter, and none from the next", () => {
+  it("lists every story mission in the game, in order, with titles withheld until reached", () => {
     const e = evaluateGuide(dataset, snap(afterMove));
     const ids = (e.roster ?? []).map((r) => r.recordId);
-    expect(ids).toEqual(chapter(3).map((r) => r.id));
-    expect(e.roster!.filter((r) => r.status === "upcoming").every((r) => r.nameWithheld)).toBe(true);
+    expect(ids).toEqual([1, 2, 3, 4, 5].flatMap((n) => chapter(n).map((r) => r.id)));
+    const upcoming = e.roster!.filter((r) => r.status === "upcoming");
+    expect(upcoming.every((r) => r.nameWithheld)).toBe(true);
+    for (const r of upcoming) expect(r.label).not.toBe(dataset.records.find((x) => x.id === r.recordId)!.public.name);
   });
 
   it("ticking a later mission also ticks the story missions it requires", () => {
@@ -84,10 +86,10 @@ describe("finding missions you've already played", () => {
     expect(e.roster!.find((r) => r.recordId === target.id)?.status).toBe("completed");
   });
 
-  it("reveals a title only for the current chapter or a visible 'Spoiler' record", () => {
+  it("reveals a story title on request, and a 'Spoiler' title only once it's visible", () => {
     const now = snap(afterMove);
     expect(revealTitle(dataset, now, chapter(3)[12].id, titles).name).toBe(chapter(3)[12].public.name);
-    expect(revealTitle(dataset, now, chapter(4)[0].id, titles).name).toBeNull();
+    expect(revealTitle(dataset, now, chapter(4)[0].id, titles).name).toBe(chapter(4)[0].public.name);
     expect(revealTitle(dataset, now, "not-a-record", titles).name).toBeNull();
     // A Chapter 2 "Spoiler" side job: visible after the move, so its real title can be revealed.
     expect(revealTitle(dataset, now, "side-veteran-hunted", titles).name).toBe(titles["side-veteran-hunted"]);

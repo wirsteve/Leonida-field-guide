@@ -8,8 +8,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const FUTURE = [
   "coffee break", "afternoon delight", "checking out", "welcome to vice city", "the cartel heist", "vcia takedown",
-  "the end of the road", "operation savage glory", "twist wrist", "veteran hunted", "chapter 03", "chapter 3", "chapter 4", "chapter 5",
+  "the end of the road", "operation savage glory", "twist wrist", "veteran hunted",
 ];
+// Chapter numbers may appear: the owner asked for every chapter's missions to be listed (titles stay hidden).
 const ROUTES = ["/", "/missions", "/money", "/explore", "/journal"];
 
 /** Real onboarding: one-tap starting point, reconcile two errands, enter cash. */
@@ -156,7 +157,9 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await expect(page.getByText("Save advice")).toBeVisible();
     await expect(main(page).getByText("Up next in the story")).toBeVisible();
     await expect(main(page).getByText("Side missions", { exact: true })).toBeVisible();
-    await expect(main(page).getByRole("button", { name: /Chapter 01 · \d+ done/ })).toBeVisible();
+    await expect(main(page).getByRole("button", { name: /Chapter 01.*22 of 22 done/ })).toBeVisible();
+    // Every chapter is listed, later ones folded with titles withheld.
+    await expect(main(page).getByRole("button", { name: /Chapter 05.*0 of \d+ done/ })).toBeVisible();
     // Ticking a side mission off works from the tracker.
     await main(page).getByRole("button", { name: "Mark Check Out McKittrick Farm complete" }).click();
     await expect(page.getByText(/Marked complete|Check Out McKittrick Farm/).first()).toBeVisible();
@@ -196,10 +199,10 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     const chapterList = main(page).getByRole("region", { name: /Chapter 03 story/ });
     await expect(chapterList.getByText(/^0 of \d+ done$/)).toBeVisible();
     // Reveal one hidden title.
-    await chapterList.getByRole("button", { name: "Reveal the title of story mission 3" }).click();
-    await expect(chapterList.getByRole("button", { name: "Reveal the title of story mission 3" })).toHaveCount(0);
+    await chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 3" }).click();
+    await expect(chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 3" })).toHaveCount(0);
     // Tick mission 5: the missions it depends on (1 and 2 in this branching chapter) tick too.
-    await chapterList.getByRole("button", { name: "Mark story mission 5 complete" }).click();
+    await chapterList.getByRole("button", { name: "Mark chapter 3 story mission 5 complete" }).click();
     await expect(chapterList.getByText(/^3 of \d+ done$/)).toBeVisible();
     await expect(chapterList.getByRole("button", { name: /: done\. Mark not done/ })).toHaveCount(3);
   });

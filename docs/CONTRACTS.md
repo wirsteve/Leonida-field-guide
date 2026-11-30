@@ -61,9 +61,9 @@ Input is a record id from suggestions, or free text. Output verdicts:
 - Authoring rule, enforced by the content validator: no proper nouns beyond Jason, Lucia, Vice City, Leonida and game systems; no plot; no rewards that reveal later content.
 - `PublicGuideRecord.prep/approach/hints` are optional, so cached evaluations from older builds still parse. Additive change: `CONTRACT_VERSION` stays 1.
 
-### Chapter roster and title reveal
-- `GuideEvaluation.roster` lists every story mission in the player's **current** chapter, in story order. Each entry is completed, available or upcoming. Upcoming entries carry only neutral labels. The player asked to see their whole current chapter, so this deliberately reveals the current chapter's length, never a later one's.
-- `POST /api/guide/reveal { snapshot, recordId }` returns one withheld title on an explicit tap. It answers only for a story mission in the current chapter, or a visible record shown as "Spoiler". Anything else returns `{ name: null }`, which looks the same as an unknown id.
+### Story roster and title reveal
+- `GuideEvaluation.roster` lists **every** story mission in the game in story order, each with its chapter and a status: completed, available or upcoming. Upcoming entries carry neutral labels only. The owner asked to see every mission, so the roster deliberately reveals how many chapters and missions there are. It never reveals titles.
+- `POST /api/guide/reveal { snapshot, recordId }` returns one withheld title on an explicit tap. It answers for any story mission, or for a visible record shown as "Spoiler". Anything else returns `{ name: null }`, the same as an unknown id.
 - Marking a story mission complete implies its story prerequisites (see `withImpliedProgress`).
 
 ### Player marks

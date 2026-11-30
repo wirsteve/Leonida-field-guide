@@ -41,12 +41,7 @@ export function MissionsScreen() {
   const story = records.filter((r) => r.kind === "story-mission");
   const upNext = story.filter(open);
   const roster = evaluation?.roster ?? [];
-  const rosterDone = roster.filter((r) => r.status === "completed").length;
-  const earlier = new Map<number, PublicGuideRecord[]>();
-  for (const r of story) {
-    const c = storyChapter(r);
-    if (c !== null && chapter !== null && c < chapter && r.status === "completed") earlier.set(c, [...(earlier.get(c) ?? []), r]);
-  }
+  const chapters = [...new Set(roster.map((r) => r.chapter))].sort((a, b) => a - b);
   // Side missions in the engine's order: current chapter first, earlier leftovers after.
   const order = new Map((evaluation?.queue ?? []).map((q, i) => [q.recordId, i]));
   const side = records
@@ -90,18 +85,24 @@ export function MissionsScreen() {
       )}
 
       {roster.length > 0 && (
-        <section aria-labelledby="this-chapter" className="mt-8">
-          <SectionLabel aside={<span className="text-[0.8125rem] text-ivory-3">{rosterDone} of {roster.length} done</span>}>
-            <span id="this-chapter">{stage ? `${stage.chapterLabel} story` : "This chapter"}</span>
+        <section aria-labelledby="story-missions" className="mt-8">
+          <SectionLabel>
+            <span id="story-missions">Story missions</span>
           </SectionLabel>
           <p className="-mt-1 mb-3 text-[0.8125rem] leading-snug text-ivory-3">
-            Every story mission in this chapter, in order. Tick any you&apos;ve played, and the missions it depends on tick too. Hidden titles stay hidden until you tap Reveal.
+            Every story mission in the game, by chapter. Tick any you&apos;ve played, and the missions it depends on tick too. Titles you haven&apos;t reached stay hidden until you tap Reveal.
           </p>
-          <ul className="divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
-            {roster.map((entry, i) => (
-              <RosterRow key={entry.recordId} entry={entry} index={i + 1} revealed={revealed} />
+          <div className="space-y-2">
+            {chapters.map((c) => (
+              <ChapterGroup
+                key={c}
+                chapter={c}
+                entries={roster.filter((r) => r.chapter === c)}
+                current={c === chapter}
+                revealed={revealed}
+              />
             ))}
-          </ul>
+          </div>
         </section>
       )}
 
@@ -118,21 +119,6 @@ export function MissionsScreen() {
         )}
         {sideDone.length > 0 && <Folded title={`${sideDone.length} side mission${sideDone.length === 1 ? "" : "s"} done`} records={sideDone} revealed={revealed} />}
       </section>
-
-      {earlier.size > 0 && (
-        <section aria-labelledby="earlier" className="mt-8">
-          <SectionLabel>
-            <span id="earlier">Earlier chapters</span>
-          </SectionLabel>
-          <div className="space-y-2">
-            {[...earlier.entries()]
-              .sort((a, b) => b[0] - a[0])
-              .map(([c, list]) => (
-                <Folded key={c} title={`Chapter ${String(c).padStart(2, "0")} · ${list.length} done`} records={list} revealed={revealed} />
-              ))}
-          </div>
-        </section>
-      )}
 
       {evaluation && <LongHaul evaluation={evaluation} />}
 
@@ -269,7 +255,46 @@ function Folded({ title, records, revealed }: { title: string; records: PublicGu
   );
 }
 
-function RosterRow({ entry, index, revealed }: { entry: RosterEntry; index: number; revealed: RevealedTitles }) {
+function ChapterGroup({
+  chapter, entries, current, revealed,
+}: { chapter: number; entries: RosterEntry[]; current: boolean; revealed: RevealedTitles }) {
+  // Follows "you're here" until the player opens or closes it themselves.
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const open = toggled ?? current;
+  const done = entries.filter((e) => e.status === "completed").length;
+  const label = `Chapter ${String(chapter).padStart(2, "0")}`;
+  return (
+    <section aria-label={`${label} story`}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setToggled(!open)}
+        className={cx(
+          "tap flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border px-4 text-left hover:bg-panel/70",
+          current ? "border-sea/40 bg-sea/8" : "border-rule bg-panel/40",
+        )}
+      >
+        <span className="text-[0.95rem] font-medium text-ivory">
+          {label}
+          {current && <span className="ml-2 text-[0.75rem] font-normal text-sea">You&apos;re here</span>}
+        </span>
+        <span className="flex items-center gap-2 text-[0.8125rem] text-ivory-3">
+          <span>{`${done} of ${entries.length} done`}</span>
+          <ChevronDown size={18} className={cx("transition-transform", open && "rotate-180")} aria-hidden />
+        </span>
+      </button>
+      {open && (
+        <ul className="mt-2 divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
+          {entries.map((entry, i) => (
+            <RosterRow key={entry.recordId} entry={entry} index={i + 1} chapter={chapter} revealed={revealed} />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function RosterRow({ entry, index, chapter, revealed }: { entry: RosterEntry; index: number; chapter: number; revealed: RevealedTitles }) {
   const { mark, openRecord } = useActions();
   const done = entry.status === "completed";
   const title = revealed.titles[entry.recordId];
@@ -279,7 +304,7 @@ function RosterRow({ entry, index, revealed }: { entry: RosterEntry; index: numb
     <li className={cx("flex items-center", entry.status === "upcoming" ? "bg-panel/25" : "bg-panel/50")}>
       <button
         type="button"
-        aria-label={done ? `${name}: done. Mark not done` : `Mark story mission ${index} complete`}
+        aria-label={done ? `${name}: done. Mark not done` : `Mark chapter ${chapter} story mission ${index} complete`}
         aria-pressed={done}
         onClick={() => mark({ id: entry.recordId, name }, done ? null : "complete")}
         className="tap grid size-14 shrink-0 place-items-center"
@@ -300,7 +325,7 @@ function RosterRow({ entry, index, revealed }: { entry: RosterEntry; index: numb
           {sub && <span className="block text-[0.75rem] text-ivory-3">{sub}</span>}
         </span>
       </button>
-      {entry.nameWithheld && !title && <RevealButton recordId={entry.recordId} label={`story mission ${index}`} revealed={revealed} />}
+      {entry.nameWithheld && !title && <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />}
     </li>
   );
 }

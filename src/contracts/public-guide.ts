@@ -179,9 +179,11 @@ export interface StrategyPlan {
 }
 
 /** The full, filtered view returned by POST /api/guide/evaluate. */
-/** One story mission in the player's current chapter, in story order. */
+/** One story mission, in story order. */
 export interface RosterEntry {
   recordId: RecordId;
+  /** Chapter number the mission belongs to. */
+  chapter: number;
   /** The real name once completed (or when it's safe before starting); otherwise a neutral label. */
   label: string;
   nameWithheld: boolean;
@@ -204,8 +206,9 @@ export interface GuideEvaluation {
   /** Visible areas only. */
   areas: { id: AreaId; label: string }[];
   /**
-   * Every story mission in the CURRENT chapter (never a later one), so the player
-   * can find and tick missions they've played. Optional for older cached responses.
+   * Every story mission in the game, in order, so the player can find and tick
+   * missions they've played (owner's request). Unreached entries carry neutral
+   * labels only. Optional for older cached responses.
    */
   roster?: RosterEntry[];
   /** Honest research-coverage disclaimer. */
