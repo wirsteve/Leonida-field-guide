@@ -48,6 +48,10 @@ export interface PublicGuideRecord {
   timing: Timing;
   guidance: string;
   tips: string[];
+  /** Mission guide (see PublicContent). Optional so cached evaluations from older builds stay valid. */
+  prep?: string[];
+  approach?: string[];
+  hints?: string[];
   saveBeforeStarting: boolean;
   /** True while the record is in a verified last-chance window. */
   lastChance: boolean;

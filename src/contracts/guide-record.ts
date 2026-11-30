@@ -98,6 +98,17 @@ export interface PublicContent {
   guidance: string;
   /** Optional extra tips — preparation, efficient approach. Spoiler-safe. */
   tips?: string[];
+  /**
+   * Mission guide (story & side missions). Unlike `tips`, these are written to be
+   * read BEFORE the mission starts, so they're projected even while the name is
+   * withheld. Authoring rule: no proper nouns beyond the player characters, the
+   * city and game systems, no plot, no rewards that reveal later content.
+   * `prep`: do or bring before starting. `approach`: how to play it.
+   * `hints`: escalating, revealed one tap at a time (vague, then specific, then exact).
+   */
+  prep?: string[];
+  approach?: string[];
+  hints?: string[];
   /** Shown only while the record is in a last-chance window. Must not explain why. */
   lastChanceCopy?: string;
   /** Recommend a separate manual save before starting (story missions mostly). */
