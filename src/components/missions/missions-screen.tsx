@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpenCheck, Check, ChevronDown, ChevronRight, Lightbulb, Save, Trophy } from "lucide-react";
-import type { GuideEvaluation, PublicGuideRecord } from "@/contracts";
+import { BookOpenCheck, Check, ChevronDown, ChevronRight, Eye, Lightbulb, Save, Trophy } from "lucide-react";
+import type { GuideEvaluation, PublicGuideRecord, RosterEntry } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { isFun } from "@/components/guide/labels";
 import { ReadinessPanel } from "@/components/home/readiness-panel";
@@ -11,6 +11,7 @@ import { useActions } from "@/components/shell/actions-provider";
 import { StatusBanner } from "@/components/shell/status-banner";
 import { SectionLabel, VerificationNote, formatMinutes } from "@/components/ui/primitives";
 import { cx } from "@/components/ui/cx";
+import { useRevealedTitles, type RevealedTitles } from "./reveal";
 
 /** Story ids are opaque but chapter-prefixed (story-3xx = Chapter 3). Client only ever sees reached ones. */
 export function storyChapter(record: Pick<PublicGuideRecord, "id" | "kind">): number | null {
@@ -36,9 +37,11 @@ export function MissionsScreen() {
   const chapter = stage?.chapter ?? null;
   const records = evaluation?.records ?? [];
 
+  const revealed = useRevealedTitles();
   const story = records.filter((r) => r.kind === "story-mission");
   const upNext = story.filter(open);
-  const thisChapter = story.filter((r) => storyChapter(r) === chapter && r.status === "completed").reverse();
+  const roster = evaluation?.roster ?? [];
+  const rosterDone = roster.filter((r) => r.status === "completed").length;
   const earlier = new Map<number, PublicGuideRecord[]>();
   for (const r of story) {
     const c = storyChapter(r);
@@ -86,18 +89,21 @@ export function MissionsScreen() {
         </section>
       )}
 
-      <section aria-labelledby="this-chapter" className="mt-8">
-        <SectionLabel aside={<span className="text-[0.8125rem] text-ivory-3">{thisChapter.length} done</span>}>
-          <span id="this-chapter">{stage ? `${stage.chapterLabel} story` : "Story so far"}</span>
-        </SectionLabel>
-        {thisChapter.length === 0 ? (
-          <p className="rounded-[var(--radius-card)] border border-dashed border-rule-strong p-4 text-[0.9rem] text-ivory-3">
-            Nothing ticked off in this chapter yet. Mark missions done as you finish them.
+      {roster.length > 0 && (
+        <section aria-labelledby="this-chapter" className="mt-8">
+          <SectionLabel aside={<span className="text-[0.8125rem] text-ivory-3">{rosterDone} of {roster.length} done</span>}>
+            <span id="this-chapter">{stage ? `${stage.chapterLabel} story` : "This chapter"}</span>
+          </SectionLabel>
+          <p className="-mt-1 mb-3 text-[0.8125rem] leading-snug text-ivory-3">
+            Every story mission in this chapter, in order. Tick any you&apos;ve played, and the missions it depends on tick too. Hidden titles stay hidden until you tap Reveal.
           </p>
-        ) : (
-          <MissionList records={thisChapter} limit={5} />
-        )}
-      </section>
+          <ul className="divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
+            {roster.map((entry, i) => (
+              <RosterRow key={entry.recordId} entry={entry} index={i + 1} revealed={revealed} />
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="side-missions" className="mt-8">
         <SectionLabel aside={<span className="text-[0.8125rem] text-ivory-3">{sideDone.length} done</span>}>
@@ -108,9 +114,9 @@ export function MissionsScreen() {
             No side missions open right now.
           </p>
         ) : (
-          <MissionList records={sideOpen} limit={6} />
+          <MissionList records={sideOpen} limit={6} revealed={revealed} />
         )}
-        {sideDone.length > 0 && <Folded title={`${sideDone.length} side mission${sideDone.length === 1 ? "" : "s"} done`} records={sideDone} />}
+        {sideDone.length > 0 && <Folded title={`${sideDone.length} side mission${sideDone.length === 1 ? "" : "s"} done`} records={sideDone} revealed={revealed} />}
       </section>
 
       {earlier.size > 0 && (
@@ -122,7 +128,7 @@ export function MissionsScreen() {
             {[...earlier.entries()]
               .sort((a, b) => b[0] - a[0])
               .map(([c, list]) => (
-                <Folded key={c} title={`Chapter ${String(c).padStart(2, "0")} · ${list.length} done`} records={list} />
+                <Folded key={c} title={`Chapter ${String(c).padStart(2, "0")} · ${list.length} done`} records={list} revealed={revealed} />
               ))}
           </div>
         </section>
@@ -184,14 +190,14 @@ function UpNextCard({ record }: { record: PublicGuideRecord }) {
   );
 }
 
-function MissionList({ records, limit }: { records: PublicGuideRecord[]; limit: number }) {
+function MissionList({ records, limit, revealed }: { records: PublicGuideRecord[]; limit: number; revealed: RevealedTitles }) {
   const [all, setAll] = useState(false);
   const shown = all || records.length <= limit + 2 ? records : records.slice(0, limit);
   return (
     <>
       <ul className="divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
         {shown.map((r) => (
-          <MissionRow key={r.id} record={r} />
+          <MissionRow key={r.id} record={r} revealed={revealed} />
         ))}
       </ul>
       {shown.length < records.length && (
@@ -207,11 +213,13 @@ function MissionList({ records, limit }: { records: PublicGuideRecord[]; limit: 
   );
 }
 
-function MissionRow({ record }: { record: PublicGuideRecord }) {
+function MissionRow({ record, revealed }: { record: PublicGuideRecord; revealed: RevealedTitles }) {
   const { mark, openRecord } = useActions();
   const done = record.status === "completed";
   const minutes = formatMinutes(record.estimatedMinutes);
-  const meta = [record.area?.label, minutes, hasGuide(record) && !done ? "Guide" : null].filter(Boolean);
+  const hidden = record.name === "Spoiler" || record.nameWithheld;
+  const title = revealed.titles[record.id];
+  const meta = [title ? "Title revealed" : null, record.area?.label, minutes, hasGuide(record) && !done ? "Guide" : null].filter(Boolean);
   return (
     <li className="flex items-center bg-panel/50">
       <button
@@ -227,16 +235,17 @@ function MissionRow({ record }: { record: PublicGuideRecord }) {
       </button>
       <button type="button" onClick={() => openRecord(record.id)} className="tap flex min-h-14 min-w-0 flex-1 items-center gap-2 py-2 pr-3 text-left">
         <span className="min-w-0 flex-1">
-          <span className={cx("block truncate text-[0.975rem]", done ? "text-ivory-2" : "text-ivory")}>{record.name}</span>
+          <span className={cx("block truncate text-[0.975rem]", done ? "text-ivory-2" : "text-ivory")}>{title ?? record.name}</span>
           {meta.length > 0 && <span className="block text-[0.75rem] text-ivory-3">{meta.join(" · ")}</span>}
         </span>
-        <ChevronRight size={18} className="shrink-0 text-ivory-3" aria-hidden />
+        {!(hidden && !title) && <ChevronRight size={18} className="shrink-0 text-ivory-3" aria-hidden />}
       </button>
+      {hidden && !title && <RevealButton recordId={record.id} label={record.name} revealed={revealed} />}
     </li>
   );
 }
 
-function Folded({ title, records }: { title: string; records: PublicGuideRecord[] }) {
+function Folded({ title, records, revealed }: { title: string; records: PublicGuideRecord[]; revealed: RevealedTitles }) {
   const [openList, setOpen] = useState(false);
   return (
     <div className="mt-2">
@@ -252,11 +261,63 @@ function Folded({ title, records }: { title: string; records: PublicGuideRecord[
       {openList && (
         <ul className="mt-2 divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
           {records.map((r) => (
-            <MissionRow key={r.id} record={r} />
+            <MissionRow key={r.id} record={r} revealed={revealed} />
           ))}
         </ul>
       )}
     </div>
+  );
+}
+
+function RosterRow({ entry, index, revealed }: { entry: RosterEntry; index: number; revealed: RevealedTitles }) {
+  const { mark, openRecord } = useActions();
+  const done = entry.status === "completed";
+  const title = revealed.titles[entry.recordId];
+  const name = title ?? entry.label;
+  const sub = done ? null : entry.status === "available" ? "Available now" : "Not reached in the guide yet";
+  return (
+    <li className={cx("flex items-center", entry.status === "upcoming" ? "bg-panel/25" : "bg-panel/50")}>
+      <button
+        type="button"
+        aria-label={done ? `${name}: done. Mark not done` : `Mark story mission ${index} complete`}
+        aria-pressed={done}
+        onClick={() => mark({ id: entry.recordId, name }, done ? null : "complete")}
+        className="tap grid size-14 shrink-0 place-items-center"
+      >
+        <span className={cx("grid size-7 place-items-center rounded-full border-2", done ? "border-sea bg-sea text-ink" : "border-ivory-3/60")}>
+          {done && <Check size={15} strokeWidth={3} aria-hidden />}
+        </span>
+      </button>
+      <button
+        type="button"
+        disabled={entry.status === "upcoming"}
+        onClick={() => openRecord(entry.recordId)}
+        className="tap flex min-h-14 min-w-0 flex-1 items-center gap-2 py-2 pr-2 text-left disabled:cursor-default"
+      >
+        <span className="w-6 shrink-0 text-[0.8125rem] tabular-nums text-ivory-3">{String(index).padStart(2, "0")}</span>
+        <span className="min-w-0 flex-1">
+          <span className={cx("block truncate text-[0.975rem]", done ? "text-ivory-2" : entry.status === "upcoming" ? "text-ivory-3" : "text-ivory")}>{name}</span>
+          {sub && <span className="block text-[0.75rem] text-ivory-3">{sub}</span>}
+        </span>
+      </button>
+      {entry.nameWithheld && !title && <RevealButton recordId={entry.recordId} label={`story mission ${index}`} revealed={revealed} />}
+    </li>
+  );
+}
+
+function RevealButton({ recordId, label, revealed }: { recordId: string; label: string; revealed: RevealedTitles }) {
+  const busy = revealed.pending === recordId;
+  const failed = revealed.failed === recordId;
+  return (
+    <button
+      type="button"
+      onClick={() => revealed.reveal(recordId)}
+      disabled={busy}
+      aria-label={`Reveal the title of ${label}`}
+      className="tap mr-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-ivory/8 px-3 text-[0.8125rem] text-ivory-2 hover:bg-ivory/12"
+    >
+      <Eye size={14} aria-hidden /> {busy ? "…" : failed ? "Unavailable" : "Reveal"}
+    </button>
   );
 }
 

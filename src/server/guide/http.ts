@@ -1,9 +1,9 @@
 import "server-only";
 import { z } from "zod";
-import { loadGuideDataset } from "@/content/guide";
+import { loadGuideDataset, loadSpoilerTitles } from "@/content/guide";
 import type { GuideApiError, GuideDataset } from "@/contracts";
 import { progressSnapshotSchema } from "@/contracts/schemas";
-import { evaluateGuide } from "./evaluate";
+import { evaluateGuide, revealTitle } from "./evaluate";
 import { validateDataset } from "./validate";
 import { checkMission, identifyMission, suggestMissions } from "./missions";
 
@@ -74,3 +74,5 @@ export const checkPost = endpoint(z.object({
   snapshot, query: query.optional(), recordId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).max(120).optional(),
 }).refine(input => Boolean(input.query?.trim() || input.recordId)),
 (data, input) => checkMission(data, input.snapshot, input));
+export const revealPost = endpoint(z.object({ snapshot, recordId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).max(120) }),
+  (data, input) => revealTitle(data, input.snapshot, input.recordId, loadSpoilerTitles()));

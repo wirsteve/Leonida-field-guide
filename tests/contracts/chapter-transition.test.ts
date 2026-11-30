@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PLAYER_STATE_SCHEMA_VERSION, type ProgressSnapshot } from "@/contracts";
-import { loadGuideDataset } from "@/content/guide";
-import { evaluateGuide, withImpliedProgress } from "@/server/guide/evaluate";
+import { loadGuideDataset, loadSpoilerTitles } from "@/content/guide";
+import { evaluateGuide, revealTitle, withImpliedProgress } from "@/server/guide/evaluate";
 import { checkMission } from "@/server/guide/missions";
 import { LINK_CHECKPOINTS } from "@/components/onboarding/checkpoints";
 
@@ -63,5 +63,35 @@ describe("moving to a new chapter", () => {
     const result = checkMission(dataset, snap(afterMove), { recordId: chapter(3)[0].id });
     expect(result.matched?.recordId).toBe(chapter(3)[0].id);
     expect(result.tasks.map((t) => t.recordId)).not.toContain("money-cash-goal");
+  });
+});
+
+describe("finding missions you've already played", () => {
+  const titles = loadSpoilerTitles();
+
+  it("lists every story mission of the current chapter, and none from the next", () => {
+    const e = evaluateGuide(dataset, snap(afterMove));
+    const ids = (e.roster ?? []).map((r) => r.recordId);
+    expect(ids).toEqual(chapter(3).map((r) => r.id));
+    expect(e.roster!.filter((r) => r.status === "upcoming").every((r) => r.nameWithheld)).toBe(true);
+  });
+
+  it("ticking a later mission also ticks the story missions it requires", () => {
+    const target = chapter(3)[9];
+    const implied = new Set(withImpliedProgress(dataset, snap([...afterMove, target.id])).completed);
+    expect(implied.has(chapter(3)[0].id)).toBe(true);
+    const e = evaluateGuide(dataset, snap([...afterMove, target.id]));
+    expect(e.roster!.find((r) => r.recordId === target.id)?.status).toBe("completed");
+  });
+
+  it("reveals a title only for the current chapter or a visible 'Spoiler' record", () => {
+    const now = snap(afterMove);
+    expect(revealTitle(dataset, now, chapter(3)[12].id, titles).name).toBe(chapter(3)[12].public.name);
+    expect(revealTitle(dataset, now, chapter(4)[0].id, titles).name).toBeNull();
+    expect(revealTitle(dataset, now, "not-a-record", titles).name).toBeNull();
+    // A Chapter 2 "Spoiler" side job: visible after the move, so its real title can be revealed.
+    expect(revealTitle(dataset, now, "side-veteran-hunted", titles).name).toBe(titles["side-veteran-hunted"]);
+    // Before it's reachable, nothing.
+    expect(revealTitle(dataset, snap(LINK_CHECKPOINTS[0].storyIds.slice(0, 22)), "side-veteran-hunted", titles).name).toBeNull();
   });
 });

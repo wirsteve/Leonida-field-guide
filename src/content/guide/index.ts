@@ -1,6 +1,6 @@
 import "server-only";
 import type { GuideDataset } from "@/contracts";
-import { chapter2Records } from "./chapter2";
+import { chapter2Records, TITLE_NOTES } from "./chapter2";
 import { CH1_LAST, stages, storyRecords } from "./story";
 import { tryThisRecords } from "./try-this";
 import { challengeIdeas } from "./challenges";
@@ -8,7 +8,7 @@ import { tryThisRecords2 } from "./try-this-2";
 import { pastimes } from "./pastimes";
 import { completionRecords } from "./completion";
 import { laterPrep, laterStages, laterStory } from "./chapters345";
-import { side345 } from "./side345";
+import { LATER_TITLE_NOTES, side345 } from "./side345";
 import { side12 } from "./side12";
 import { withMissionGuide } from "./mission-guides";
 
@@ -38,4 +38,9 @@ const dataset: GuideDataset = {
 
 export function loadGuideDataset(): GuideDataset {
   return dataset;
+}
+
+/** Real titles of records shown as "Spoiler" (server-only; revealed one at a time on request). */
+export function loadSpoilerTitles(): Record<string, string> {
+  return { ...TITLE_NOTES, ...LATER_TITLE_NOTES };
 }
