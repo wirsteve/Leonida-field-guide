@@ -81,7 +81,7 @@ function forbidden(snapshot: ProgressSnapshot): { needle: string; why: string }[
 function assertNoLeak(payload: unknown, snapshot: ProgressSnapshot, label: string, allowIds: Set<string> = new Set()) {
   const text = JSON.stringify(payload).toLowerCase();
   const leaks = forbidden(snapshot)
-    // The player asked to see every mission of their CURRENT chapter (roster), so those opaque ids may appear.
+    // The player asked to see every story mission (roster), so those opaque ids may appear; titles may not.
     .filter(({ needle }) => !allowIds.has(needle.replace(/"/g, "")))
     .filter(({ needle }) => text.includes(needle));
   expect(leaks.map((l) => `${label}: ${l.why}`)).toEqual([]);
@@ -97,10 +97,10 @@ describe("spoiler boundary over the authored dataset", () => {
   it.each(points)("evaluate/suggest/check leak nothing after %i story missions", (i) => {
     const snapshot = snapshotAfter(i);
     const evaluation = evaluateGuide(dataset, snapshot);
-    // The roster covers the current chapter only, and unreached entries stay neutral.
-    const chapter = evaluation.stage?.chapter;
+    // The roster lists every story mission (owner's request), and unreached entries stay neutral.
+    expect((evaluation.roster ?? []).length, `roster@${i}`).toBe(story.length);
     for (const entry of evaluation.roster ?? []) {
-      expect(dataset.records.find((r) => r.id === entry.recordId)?.chapter, `roster@${i}`).toBe(chapter);
+      expect(entry.chapter, `roster@${i}`).toBe(dataset.records.find((r) => r.id === entry.recordId)?.chapter);
       if (entry.status === "upcoming") {
         expect(entry.nameWithheld).toBe(true);
         expect(entry.label).toBe(dataset.records.find((r) => r.id === entry.recordId)!.public.neutralLabel ?? "Story mission");

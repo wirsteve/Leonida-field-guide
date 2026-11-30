@@ -75,9 +75,9 @@ export interface GuideApiError {
 
 /**
  * POST /api/guide/reveal: shows ONE withheld title, only when the player taps
- * "Reveal title". Answers for a story mission in the player's CURRENT chapter,
- * or for a visible record shown as "Spoiler". Anything else (a later chapter, an
- * unknown id) gets `{ name: null }`, indistinguishable from an unknown record.
+ * "Reveal title". Answers for any story mission (the roster lists them all) or a
+ * visible record shown as "Spoiler". Anything else gets `{ name: null }`,
+ * indistinguishable from an unknown record.
  */
 export interface RevealRequest {
   snapshot: ProgressSnapshot;
