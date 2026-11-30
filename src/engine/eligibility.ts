@@ -62,6 +62,10 @@ export function eligibleGuide(dataset: GuideDataset, snapshot: ProgressSnapshot)
       guidance: nameWithheld ? "Review readiness before starting."
         : postponable ? "You can leave this for later." : content.guidance,
       tips: nameWithheld || postponable ? [] : content.tips ?? [],
+      // Mission guides are authored to be read before starting (see docs/CONTRACTS.md).
+      prep: content.prep ?? [],
+      approach: content.approach ?? [],
+      hints: content.hints ?? [],
       saveBeforeStarting: verified && !!content.saveBeforeStarting,
       lastChance: false,
       missable: verified ? record.missable : "unknown",

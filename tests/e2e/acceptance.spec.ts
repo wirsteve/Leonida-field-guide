@@ -10,7 +10,7 @@ const FUTURE = [
   "coffee break", "afternoon delight", "checking out", "welcome to vice city", "the cartel heist", "vcia takedown",
   "the end of the road", "operation savage glory", "twist wrist", "veteran hunted", "chapter 03", "chapter 3", "chapter 4", "chapter 5",
 ];
-const ROUTES = ["/", "/strategy", "/money", "/explore", "/journal"];
+const ROUTES = ["/", "/missions", "/money", "/explore", "/journal"];
 
 /** Real onboarding: one-tap starting point, reconcile two errands, enter cash. */
 async function setup(page: Page) {
@@ -34,7 +34,7 @@ test.describe("§2 player profile & onboarding reconciliation", () => {
   test("one-tap starting point sets Chapter 2 progress without marking optional content", async ({ page }) => {
     await setup(page);
     await expect(page.getByText("Chapter 02 · Current progress")).toBeVisible();
-    await page.goto("/journal");
+    await page.goto("/missions");
     // Optional missions were not auto-completed.
     await expect(main(page).getByRole("button", { name: /Mark Check Out McKittrick Farm complete/ })).toBeVisible();
   });
@@ -71,20 +71,20 @@ test.describe("§7–8 navigation & Home", () => {
   test("five tabs, editorial masthead, chapter indicator without totals", async ({ page }) => {
     await setup(page);
     const nav = page.getByRole("navigation", { name: "Primary" });
-    for (const tab of ["Home", "Strategy", "Money", "Explore", "Journal"]) await expect(nav.getByRole("link", { name: tab })).toBeVisible();
+    for (const tab of ["Home", "Missions", "Money", "Explore", "Journal"]) await expect(nav.getByRole("link", { name: tab })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1, name: /Leonida\s*Field Guide/ })).toBeVisible();
     await expect(page.getByText("Your personal playthrough")).toBeVisible();
     await expect(page.getByText(/Chapter 02 · Current progress/)).toBeVisible();
     await expect(page.getByText(/of \d+ chapters|\d+\s*\/\s*\d+ chapters/i)).toHaveCount(0);
   });
 
-  test("hero next best move with priority, View Strategy and Mark Complete", async ({ page }) => {
+  test("hero next best move with priority, All missions and Mark Complete", async ({ page }) => {
     await setup(page);
     const hero = page.locator('section[aria-labelledby="next-move-title"]');
     await expect(hero.getByText("Your next best move")).toBeVisible();
     await expect(hero.getByText(/Do now|Recommended|Last chance|Optional|Wait/)).toBeVisible();
     await expect(hero.getByRole("button", { name: /Mark complete/ })).toBeVisible();
-    await expect(hero.getByRole("link", { name: "View strategy" })).toBeVisible();
+    await expect(hero.getByRole("link", { name: "All missions" })).toBeVisible();
   });
 
   test("route queue, readiness, money snapshot and explore suggestion", async ({ page }) => {
@@ -148,15 +148,25 @@ test.describe("§9 Check Before Starting", () => {
   });
 });
 
-test.describe("§10 chapter strategy", () => {
-  test("chapter plan with readiness, save advice and numbered sections", async ({ page }) => {
+test.describe("§10 missions: tracker and spoiler-free guide", () => {
+  test("chapter plan, up-next story card, side-mission checklist and folded earlier chapters", async ({ page }) => {
     await setup(page);
-    await page.goto("/strategy");
-    await expect(page.getByText(/Chapter 02 · Strategy/)).toBeVisible();
+    await page.goto("/missions");
+    await expect(page.getByText(/Chapter 02 · Missions/)).toBeVisible();
     await expect(page.getByText("Save advice")).toBeVisible();
-    await expect(page.getByText("§1")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Recommended order" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Money" })).toBeVisible();
+    await expect(main(page).getByText("Up next in the story")).toBeVisible();
+    await expect(main(page).getByText("Side missions", { exact: true })).toBeVisible();
+    await expect(main(page).getByRole("button", { name: /Chapter 01 · \d+ done/ })).toBeVisible();
+    // Ticking a side mission off works from the tracker.
+    await main(page).getByRole("button", { name: "Mark Check Out McKittrick Farm complete" }).click();
+    await expect(page.getByText(/Marked complete|Check Out McKittrick Farm/).first()).toBeVisible();
+    // No chapter totals: counts read "N done", never "N of M".
+    await expect(main(page).getByText(/\d+ of \d+ (story )?missions/)).toHaveCount(0);
+  });
+
+  test("the old Strategy address lands on Missions", async ({ page }) => {
+    await page.goto("/strategy");
+    await expect(page).toHaveURL(/\/missions$/);
   });
 });
 
@@ -205,7 +215,7 @@ test.describe("§12 exploration", () => {
 });
 
 test.describe("§14 journal", () => {
-  test("notes, timeline with undo, mission toggles and backup export", async ({ page }) => {
+  test("notes, timeline with undo and backup export", async ({ page }) => {
     await setup(page);
     await page.goto("/journal");
     await page.getByLabel("New note").fill("Stash spot: behind the motel");

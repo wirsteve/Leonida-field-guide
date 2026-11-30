@@ -56,10 +56,10 @@ export function NextMoveHero({ move }: { move: Recommendation }) {
             )
           )}
           <Link
-            href="/strategy"
+            href="/missions"
             className="tap inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ivory/8 px-4 text-[0.95rem] text-ivory ring-1 ring-inset ring-rule-strong hover:bg-ivory/12"
           >
-            View strategy
+            All missions
           </Link>
         </div>
         {canComplete && move.recordId && (

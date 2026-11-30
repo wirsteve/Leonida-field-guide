@@ -74,6 +74,34 @@ function positiveIds(req: Requirement, out: Set<string> = new Set()): Set<string
   return out;
 }
 
+/** Mission-guide copy: shown BEFORE a mission starts, even while its name is withheld. */
+function guideStrings(record: GuideRecord): string[] {
+  const p = record.public;
+  return [...(p.prep ?? []), ...(p.approach ?? []), ...(p.hints ?? [])];
+}
+
+/**
+ * Proper nouns a mission guide may use: the player characters, the setting and
+ * game systems. Anything else (a person, place or business) could spoil.
+ */
+export const GUIDE_ALLOWED_NAMES = new Set([
+  "Jason", "Lucia", "Vice", "City", "Leonida", "BuckMe", "WAiNK", "Pay", "Spray", "Ammu-Nation", "GPS", "ATM", "SUV", "AI", "OK",
+]);
+
+/** Capitalised words that aren't sentence starts and aren't on the allow list. */
+export function guideProperNouns(text: string): string[] {
+  const found: string[] = [];
+  for (const sentence of text.split(/(?<=[.!?:;])\s+|\s+[–-]\s+|\(|\)/)) {
+    const words = sentence.trim().split(/\s+/);
+    words.forEach((raw, i) => {
+      const w = raw.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, "").replace(/'s$/, "");
+      if (i === 0 || !/^[A-Z]/.test(w) || w === "I") return;
+      if (!GUIDE_ALLOWED_NAMES.has(w)) found.push(w);
+    });
+  }
+  return found;
+}
+
 function publicStrings(record: GuideRecord): string[] {
   const p = record.public;
   const editorial = "editorial" in record && record.editorial ? Object.values(record.editorial as object) : [];
@@ -83,6 +111,7 @@ function publicStrings(record: GuideRecord): string[] {
     p.lastChanceCopy ?? "",
     p.neutralLabel ?? "",
     ...(p.tips ?? []),
+    ...guideStrings(record),
     p.money?.payout?.note ?? "",
     p.money?.cooldownNote ?? "",
     ...editorial.filter((v): v is string => typeof v === "string"),
@@ -162,6 +191,12 @@ export function validateDataset(input: unknown): { dataset: GuideDataset | null;
       if (!SPOILER_GUIDANCE.has(record.public.guidance)) at(`'Spoiler' guidance must be neutral, got "${record.public.guidance}"`);
       if (!SPOILER_SUMMARY.test(record.public.summary)) at(`'Spoiler' summary must be neutral, got "${record.public.summary}"`);
       if (record.public.lastChanceCopy && !/^Last chance: do this before your next story mission\.$/.test(record.public.lastChanceCopy)) at("'Spoiler' last-chance copy must be neutral");
+    }
+
+    if (record.public.name === "Spoiler" && guideStrings(record).length) at("'Spoiler' records may not have a mission guide");
+    for (const text of guideStrings(record)) {
+      const names = guideProperNouns(text);
+      if (names.length) at(`mission guide names ${names.map((n) => `"${n}"`).join(", ")} in "${text}"`);
     }
 
     // Spoiler lint.

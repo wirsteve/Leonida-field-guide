@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Compass, Home, NotebookPen, Wallet } from "lucide-react";
+import { Compass, Home, ListChecks, NotebookPen, Wallet } from "lucide-react";
 import { cx } from "@/components/ui/cx";
 
 const TABS = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/strategy", label: "Strategy", icon: BookOpen },
+  { href: "/missions", label: "Missions", icon: ListChecks },
   { href: "/money", label: "Money", icon: Wallet },
   { href: "/explore", label: "Explore", icon: Compass },
   { href: "/journal", label: "Journal", icon: NotebookPen },

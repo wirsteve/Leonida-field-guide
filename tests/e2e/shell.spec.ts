@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const TABS = ["Home", "Strategy", "Money", "Explore", "Journal"];
+const TABS = ["Home", "Missions", "Money", "Explore", "Journal"];
 
 test("app shell renders five tabs without horizontal scroll", async ({ page }) => {
   await page.goto("/");
