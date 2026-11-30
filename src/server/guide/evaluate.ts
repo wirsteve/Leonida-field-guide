@@ -2,12 +2,13 @@ import "server-only";
 import { CONTRACT_VERSION } from "@/contracts";
 import type {
   GuideDataset, GuideEvaluation, ProgressSnapshot, PublicGuideRecord, Recommendation,
-  StageRecord, StrategySection,
+  RosterEntry, StageRecord, StrategySection,
 } from "@/contracts";
 import { eligibleGuide, isOutstanding } from "../../engine/eligibility";
 import { adviseMoney } from "../../engine/money-advice";
 import { rankRecommendations } from "../../engine/recommendation-priority";
 import { assessReadiness } from "../../engine/readiness-policy";
+import { requiredCompletions } from "../../engine/requirements";
 
 /** Chapter a record belongs to: authored `chapter`, else derived from its sequence (2xx = Chapter 2). */
 function chapterOf(record: GuideDataset["records"][number]): number | null {
@@ -26,6 +27,18 @@ function chapterOf(record: GuideDataset["records"][number]): number | null {
 export function withImpliedProgress(dataset: GuideDataset, snapshot: ProgressSnapshot): ProgressSnapshot {
   const story = dataset.records.filter((r) => r.kind === "story-mission" && chapterOf(r) !== null);
   const done = new Set(snapshot.completed);
+  // A story mission can't be done before the story missions it requires: imply them too.
+  const storyById = new Map(story.map((r) => [r.id, r]));
+  const queue = [...done].filter((id) => storyById.has(id));
+  while (queue.length) {
+    const r = storyById.get(queue.pop()!)!;
+    for (const id of requiredCompletions(r.availableWhen ?? r.visibleWhen)) {
+      if (storyById.has(id) && !done.has(id)) {
+        done.add(id);
+        queue.push(id);
+      }
+    }
+  }
   const lastOf = new Map<number, { id: string; sequence: number }>();
   for (const r of story) {
     const c = chapterOf(r)!;
@@ -35,9 +48,11 @@ export function withImpliedProgress(dataset: GuideDataset, snapshot: ProgressSna
   let finished = 0;
   for (const r of story) if (done.has(r.id)) finished = Math.max(finished, chapterOf(r)! - 1);
   for (const [c, last] of lastOf) if (done.has(last.id)) finished = Math.max(finished, c);
-  if (finished === 0) return snapshot;
+  const prereqs = [...done].filter((id) => !snapshot.completed.includes(id));
+  if (finished === 0) return prereqs.length ? { ...snapshot, completed: [...snapshot.completed, ...prereqs] } : snapshot;
   const implied = dataset.records.filter((r) => {
     const c = chapterOf(r);
+    if (prereqs.includes(r.id)) return true;
     if (c === null || c > finished || done.has(r.id)) return false;
     if (r.kind === "story-mission") return true;
     const gate = r.public.timing === "before-advancing" &&
@@ -174,9 +189,10 @@ export function evaluateGuide(dataset: GuideDataset, reported: ProgressSnapshot)
   section("postpone", "Save for later", "No verified reasons to postpone an activity.",
     queue.filter(item => item.priority === "wait"));
   const explore = queue.find(item => item.kind === "explore" && item.priority !== "wait");
+  const roster = chapterRoster(dataset, entries, stage?.chapter ?? null);
   return {
     contractVersion: CONTRACT_VERSION, contentVersion: dataset.contentVersion, generatedAt: new Date().toISOString(),
-    stage, records, areas, queue, nextBestMove: queue.find(item => item.priority !== "wait") ?? null,
+    stage, records, areas, queue, roster, nextBestMove: queue.find(item => item.priority !== "wait") ?? null,
     readiness: { status, headline, blocking, verification, detail: dataset.coverageNote },
     money: adviseMoney(entries.filter(entry => entry.available).map(entry => entry.projected), snapshot), strategy: { stage, sections },
     explore: explore?.recordId ? { recordId: explore.recordId, title: explore.title, body: explore.body } : null,
@@ -186,4 +202,44 @@ export function evaluateGuide(dataset: GuideDataset, reported: ProgressSnapshot)
       uniqueExperienced: records.filter(record => record.status === "completed" && record.uniqueExperience).length,
     },
   };
+}
+
+/** Every story mission in the current chapter, in order. Unreached ones carry neutral labels only. */
+function chapterRoster(
+  dataset: GuideDataset, entries: ReturnType<typeof eligibleGuide>["entries"], chapter: number | null,
+): RosterEntry[] {
+  if (chapter === null) return [];
+  const projected = new Map(entries.map(({ record, projected }) => [record.id, projected]));
+  return dataset.records
+    .filter((r) => r.kind === "story-mission" && chapterOf(r) === chapter)
+    .sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0))
+    .map((r) => {
+      const p = projected.get(r.id);
+      if (!p) return { recordId: r.id, label: r.public.neutralLabel ?? "Story mission", nameWithheld: true, status: "upcoming" as const };
+      return {
+        recordId: r.id, label: p.name, nameWithheld: p.nameWithheld,
+        status: p.status === "completed" ? "completed" as const : isOutstanding(p) ? "available" as const : "upcoming" as const,
+      };
+    });
+}
+
+/**
+ * One withheld title, on an explicit tap. Only for a story mission in the
+ * player's current chapter, or a visible record shown as "Spoiler" (whose real
+ * title lives in the server-only `spoilerTitles`). Otherwise null.
+ */
+export function revealTitle(
+  dataset: GuideDataset, reported: ProgressSnapshot, recordId: string, spoilerTitles: Record<string, string>,
+): { name: string | null } {
+  const snapshot = withImpliedProgress(dataset, reported);
+  const { entries } = eligibleGuide(dataset, snapshot);
+  const chapter = currentStage(entries)?.chapter ?? null;
+  const record = dataset.records.find((r) => r.id === recordId);
+  if (!record) return { name: null };
+  if (record.kind === "story-mission" && chapter !== null && chapterOf(record) === chapter) {
+    return { name: record.public.name };
+  }
+  const visible = entries.find((e) => e.record.id === recordId);
+  if (visible && record.public.name === "Spoiler" && spoilerTitles[recordId]) return { name: spoilerTitles[recordId] };
+  return { name: null };
 }

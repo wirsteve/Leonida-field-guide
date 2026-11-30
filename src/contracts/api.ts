@@ -18,6 +18,7 @@ export const GUIDE_API = {
   check: "/api/guide/check",
   suggest: "/api/guide/suggest",
   identify: "/api/guide/identify",
+  reveal: "/api/guide/reveal",
 } as const;
 
 /** POST /api/guide/evaluate */
@@ -70,4 +71,18 @@ export interface IdentifyResponse {
 /** Error envelope for 4xx/5xx responses. Messages must be spoiler-safe. */
 export interface GuideApiError {
   error: { code: "invalid-request" | "unsupported-version" | "internal"; message: string };
+}
+
+/**
+ * POST /api/guide/reveal: shows ONE withheld title, only when the player taps
+ * "Reveal title". Answers for a story mission in the player's CURRENT chapter,
+ * or for a visible record shown as "Spoiler". Anything else (a later chapter, an
+ * unknown id) gets `{ name: null }`, indistinguishable from an unknown record.
+ */
+export interface RevealRequest {
+  snapshot: ProgressSnapshot;
+  recordId: string;
+}
+export interface RevealResponse {
+  name: string | null;
 }

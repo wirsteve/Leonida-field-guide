@@ -5,6 +5,7 @@ import {
   type EvaluateResponse,
   type IdentifyResponse,
   type ProgressSnapshot,
+  type RevealResponse,
   type SuggestResponse,
 } from "@/contracts";
 
@@ -29,6 +30,8 @@ export const guideClient = {
     post<SuggestResponse>(GUIDE_API.suggest, { snapshot, query, limit: 8 }, signal),
   identify: (snapshot: ProgressSnapshot, query: string, signal?: AbortSignal) =>
     post<IdentifyResponse>(GUIDE_API.identify, { snapshot, query }, signal),
+  reveal: (snapshot: ProgressSnapshot, recordId: string, signal?: AbortSignal) =>
+    post<RevealResponse>(GUIDE_API.reveal, { snapshot, recordId }, signal),
 };
 
 /** Stable key for a snapshot, used to tell whether a cached evaluation still matches progress. */

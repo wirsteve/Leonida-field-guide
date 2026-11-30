@@ -1,0 +1,540 @@
+[
+  {
+    "id": "story-315",
+    "title": "Crosstown Traffic",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Crosstown Traffic (Meet Raul) Walkthrough",
+        "supports": "Start points for each character, full objective list, unlimited ammo and rifles/armor in the boat seats, shoot the helicopter pilot, $3,000 reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/crosstown-traffic",
+        "publisher": "GTABase",
+        "title": "Crosstown Traffic | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds that you can grab a scooter or bike past the turnstiles instead of sprinting after the train; $3,000"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "It can be started from two places, one for Lucia and one for Jason. Either one starts it for both.",
+      "No special gear needed: you're handed a rifle and armor when the big fight starts."
+    ],
+    "tips": [
+      "It swaps between Jason and Lucia several times: a bike chase along a river, a sprint after a train, then a fight on the water.",
+      "If the train leaves without you, grab a scooter or bike just past the turnstiles, or sprint under the elevated tracks shown on the minimap to the next station.",
+      "In the water fight, ammo is unlimited. Open the rear seats of the boat for a rifle and body armor.",
+      "Shoot the drivers of chasing jet skis and boats and they crash. For a helicopter, aim at the pilot through the front window."
+    ],
+    "hints": [
+      "Keep moving. Most of this mission is a chase, and stopping lets the target get away.",
+      "On the train, walk to the front of the car and use the intimidate prompt on the man there. Later, look for the stop button at the back of the train.",
+      "In the final boat fight, take the rifle and armor from the rear seats, then shoot drivers rather than vehicles and take the helicopter down by hitting its pilot. The chase ends on its own after a while."
+    ],
+    "missable": null,
+    "restrictedNotes": "Raul's job: steal a valuable shipment belonging to the Guardia Brothers from a boat convoy on the Vice River. Unlocks after Car Service plus a call from Raul. Start as Lucia at the Courtyard Bar (Stockyard) or as Jason at the La Perle boatyard (meeting Karim). Jason tails the boats on a dirt bike; Lucia misses the metro, catches it at the next station, intimidates a Guardia brother into making a phone call that gives Jason control of the boats, but he is rumbled. Jason hijacks the boat via a bike jump; Lucia fights gang members on the train, hits the emergency stop and jumps onto the boat. Defend against Seasharks, boats, then the Coast Guard (boats and a helicopter). Ends when Karim drops containers off a bridge to block pursuers. Reward $3,000. No choices. Numbering: PPX calls it the 58th main mission; GTABase changed its number from #58 (Nov 18 copy) to #59 (Nov 30 copy). No estimated duration in any source."
+  },
+  {
+    "id": "story-316",
+    "title": "Credit Check",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Credit Check (Meet Raul's Crew) Walkthrough",
+        "supports": "Both characters at the intercom, mask choice, dye pack jammer and stick bombs, three bank robberies, partner-wait and split-up mechanics, $6,000 reward and robbery unlocks"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/credit-check",
+        "publisher": "GTABase",
+        "title": "Credit Check | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds that killing civilians or lingering can bring a police response big enough for Raul to call off the job, and that the mission ends by meeting a new money-handling character at the door"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Bring Jason and Lucia together. Both need to be at the start point.",
+      "If you're low on explosives, you can top up at the start.",
+      "Know where the mask slot is in your inventory: you'll put a mask on before each robbery."
+    ],
+    "tips": [
+      "Three robberies in a row. Mask up, threaten the guards first, then empty every marked drawer.",
+      "Work clean: don't hurt bystanders and don't hang around, or the police response can grow big enough to end the job.",
+      "If a guard draws, shoot the gun out of his hand or knock it away instead of killing him to keep a professional rating.",
+      "If one character's bag is full, switch to the other. Looting is faster with a single bag."
+    ],
+    "hints": [
+      "If you're being shot at as soon as you walk in, you waited too long to threaten the guards.",
+      "At the second stop, have your partner wait in the car, get the safe code from the teller, blow the inner door, then open the small safe with the code or another charge.",
+      "At the last stop the alarm goes off anyway. Grab the four drawers, skip the safe, get out, and use the split-up prompt so you and your partner divide the police. Then head home to finish."
+    ],
+    "missable": null,
+    "restrictedNotes": "Unlocks after Crosstown Traffic: Raul calls; go as both to the intercom near the Vice Vinyl mod shop (Stockyard/Crosstown). Meet Raul's crew in the planning room: Felipe (driver), Karim (tech), Andrea (comms/disguises). Choose one of two mask sets (cosmetic, no reported effect). Pick up the Dye Pack Jammer (lets you steal marked bills). Rob Fleeca Washington Beach (4 marked drawers), Fleeca Ocean Beach (small branch: tell partner to wait, Snap Gun or force the back door, teller gives safe code, blow inner door, small safe), then the larger Fleeca Ocean Beach to the south (alarm, security from the back, skip the safe). Split up to lose cops, regroup at the Bayside apartment, answer the door: GTABase says a new character who handles the stolen money is introduced (not named on the page). Reward $6,000, Dye Pack Jammer, banks/Big Banks/Payday Loans marked as robbery targets. A search-snippet summary of TheClick described the banks slightly differently (two Ocean Beach banks); not used. Leads to Raul's Next Job (waiting task, about a day) and Ride or Die (Dre'Quan texts about a day later)."
+  },
+  {
+    "id": "story-317",
+    "title": "Steal the Zorrusso for Randy",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Clonin' Keys, Makin' Gs (Steal the Zorrusso for Randy) Walkthrough",
+        "supports": "Walled garage, key cloner install, car location (ground level, east side), advanced tracker meter, $21,250 + $10,000 condition bonus, Wish List unlock"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/steal-the-zorrusso-for-randy",
+        "publisher": "GTABase",
+        "title": "Clonin' Keys, Makin' Gs | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds that a triggered tracker gives a 2-star wanted level centred where it fired, cleared by moving to another district with nobody chasing"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "No gear needed. Either character can take it."
+    ],
+    "tips": [
+      "The car is inside a walled garage. Climb over the wall to get in.",
+      "You'll install a new tool on the phone when asked. It works like the slim jim: push the stick the right way when the indicator turns pink.",
+      "The car has a tracker. Driving too slowly fills a meter above the minimap and alerts the police, so keep your speed up.",
+      "Deliver it with no damage for a $10,000 bonus."
+    ],
+    "hints": [
+      "The car is on the ground level of the garage.",
+      "Look on the east side of the ground floor.",
+      "If the tracker goes off, you get a two-star wanted level centred where it triggered. Drive into another district with nobody chasing you to clear it, then carry on to the drop-off and drive into the garage there."
+    ],
+    "missable": null,
+    "restrictedNotes": "PPX title: Clonin' Keys, Makin' Gs; GTABase renamed its page to the same title by Nov 30 (URL slug unchanged). PCG spells the car 'Zorruso'. Unlocks after Crosstown Traffic when Randy calls. Steal a Zorrusso from the Hathaway Apartments garage in Ocean Beach; Randy sends key_cloner_v1.6.9 (installed for both). Deliver to Randy's showroom; tracker switches off near it. Reward $21,250, +$10,000 if delivered in very good condition, Key Cloner (steal high-end cars), Randy buys key-cloned cars, unlocks Randy's Wish List (optional; needed for the Supply & Demand trophy; Y Hotel driveway is a common Wish List spawn and becomes unusable in Ch4). No choices."
+  },
+  {
+    "id": "story-318",
+    "title": "Ride or Die",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Ride Or Die (Meet Dre'Quan) Walkthrough",
+        "supports": "Jason only, unlock a day after Credit Check, sneakers for $1,580 or free via basketball, Show Shoes at the bouncer, key lift, car horn, hood rider, lose pursuers via the red zone, no reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/ride-or-die",
+        "publisher": "GTABase",
+        "title": "Ride or Die | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds alternative sneakers from a couple (shame them), a $250 bouncer bribe fallback, the 'For Me' answer shortening the key window with two more chances, and a collectible card in the first-floor staff room"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Go as Jason, alone.",
+      "You'll be offered an item for about $1,580. You don't need to pay: there are free ways to get it."
+    ],
+    "tips": [
+      "A light social-stealth job: get an item, get past a doorman, lift something off a target, then a car escape.",
+      "Free options for the item: follow the seller outside and hit him with a basketball from the stand, or find the couple in the store who have a pair and shame them.",
+      "Show the item to the doorman to get in free. If you end up with nothing, a $250 bribe works.",
+      "There's a collectible card in the staff room on the first floor."
+    ],
+    "hints": [
+      "The item you need is upstairs in the store. Someone is carrying it in a bag.",
+      "When asked who the signature is for, don't say it's for you: that makes the window too short. If you miss, you get two more chances, so keep holding the button.",
+      "In the parking lot, use the car horn button and follow the sound to the east side. When you pull out, swerve hard to throw off the man on your hood, then leave the red zone on the map before driving to the drop-off."
+    ],
+    "missable": null,
+    "restrictedNotes": "Dre'Quan texts Jason about a day after Credit Check; meet at the Jack of Hearts (Crosstown), sit on the ledge. Plan: revenge on DWNPLY by stealing his car. Get DWNPLY sneakers at the Eris flagship store (Downtown waterfront), show them to the VIP bouncer, Jason hands DWNPLY the shoes to sign and lifts his keys. Escape DWNPLY's bodyguard Bush and the Cash City gang, deliver the car to the Stockyard Speedshop. Reward: none. Collectible: a Vice City Narcos card in the staff room (GTABase). Cooties unlocks a couple of in-game days later. Game8 lists it as #20, after Security Expert; GTABase #65 (was #64)."
+  },
+  {
+    "id": "story-319",
+    "title": "Sinfrontera National Bank",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Sinfrontera National Bank (Scope Out the Bank) Walkthrough",
+        "supports": "Unlock after Credit Check, play as Lucia, four security features to inspect with Focus, sit with Raul to finish, no reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/sinfrontera-national-bank",
+        "publisher": "GTABase",
+        "title": "Sinfrontera National Bank | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds that wandering to the elevators or secure areas gets you stopped by a guard; Security Expert starts straight after"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "The next job starts as soon as this one ends, with no free roam in between. Restock ammo, armor and health before you go.",
+      "Arrive in a four-door car if you can."
+    ],
+    "tips": [
+      "A short, quiet scouting visit. Stay calm and don't wander toward the elevators or staff areas, or a guard will stop you.",
+      "Use focus mode to highlight things worth checking, then hold the inspect button on each one."
+    ],
+    "hints": [
+      "Turn on focus mode and look around the lobby.",
+      "There are four things to inspect: the cameras over the counter, a man in a pink suit near Jason, the guards by the elevators and the panel between the elevators.",
+      "After all four, go upstairs when you're called and sit in the chair to finish."
+    ],
+    "missable": null,
+    "restrictedNotes": "First mission of the [The Cartel Heist] strand. Unlocks after Credit Check (PPX lists a 'Raul's Next Job' waiting task, about 1 day). Raul reveals the plan: the Colombian cartel La Polilla Negra launders money through Sinfrontera National Bank in Tequesta. Lucia and Jason case the lobby, then meet Raul and Andrea, who task them with finding the bank's security expert Nicole Park. No reward. Security Expert begins immediately afterwards (hence the prep advice). The 'four-door car' prep is my generalisation of GTABase's Security Expert tip to 'leave in a car with room for three'."
+  },
+  {
+    "id": "story-320",
+    "title": "Security Expert",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-security-expert-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Security Expert Walkthrough",
+        "supports": "Starts automatically after Sinfrontera National Bank, Waning Sands house, stealth route behind Jason, northeast bedroom, trunk, drive to the planning room, no reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/security-expert",
+        "publisher": "GTABase",
+        "title": "Security Expert | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds the loud option (two front guards, one back, at least one arriving by car, gunfire brings police), a collectible watch in the bedroom, and leaving in a car with room for three"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "It starts straight after the previous mission, so do your restocking before that one."
+    ],
+    "tips": [
+      "Stealth is the intended route. Stay right behind Jason, who leads you around the back of the house.",
+      "Going loud works too, but there are several guards, at least one more arrives by car, and the gunfire brings the police.",
+      "Grab the collectible watch in the bedroom before you leave.",
+      "Once you have what you came for, leave the area quickly."
+    ],
+    "hints": [
+      "Drive past the marked house slowly as instructed, then park nearby and go on foot.",
+      "Wait at the back for the guard to come out and walk off, then slip in while Jason keeps watch.",
+      "The room you want is the bedroom in the northeast corner with the closed door. On the way out, stay on Jason's heels out the back and down the side of the house, then use the car's trunk."
+    ],
+    "missable": null,
+    "restrictedNotes": "Jason and Lucia snatch Nicole Park from her La Polilla Negra protection detail in Waning Sands (Leonard County); she is knocked out and put in the trunk. At the Stockyard planning room Raul reveals he knows she has been stealing from the cartel and that they planned to kill her after this assignment; she joins the crew. No reward. Adds 'Heist Planning' (tracker, no objectives) to the mission list. Collectible watch in the bedroom (GTABase only; whether watches can be missed is not stated)."
+  },
+  {
+    "id": "story-321",
+    "title": "Company Property",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-company-property-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Company Property Walkthrough",
+        "supports": "Meet at Skeeter's, airfield, hangar rifle and health, takeoff, LMG cargo defense with unlimited ammo, lost cargo reduces explosives in Hidden Charges, Professional bonus for keeping all cargo, crash-land in the colorful field"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/company-property",
+        "publisher": "GTABase",
+        "title": "Company Property | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds that leaving Pete behind during the escape permanently locks you out of some optional content later; up to 3 charges for Hidden Charges"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/640724",
+        "publisher": "Game8",
+        "title": "How to Save Nicole Park",
+        "supports": "Keeping all cargo gives 3 charges and is the first step toward a perfect Cartel Heist; cargo is lost when cops bump the truck, so shoot tires or engines"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Make a manual save first. How this one goes affects later jobs, and missions can't be replayed.",
+      "Bring armor and health items: there's a long firefight on foot."
+    ],
+    "tips": [
+      "Two halves: a running firefight that ends in a takeoff, then a defense section from the back of a moving truck.",
+      "Stay with the pilot during the escape. Leaving him behind locks you out of some optional content later.",
+      "In the truck you have unlimited ammo. Stop vehicles before they ram you: every hit can knock cargo off, and lost cargo can't be recovered. Reload only when nothing is right behind you.",
+      "On the runway, pull up as early as you can to get away from the cars pouring in."
+    ],
+    "hints": [
+      "Keep up with your guide. He knows the way out.",
+      "In the hangar, grab the rifle and health items opposite the door, then follow him out the back, onto a rooftop and across the runway to the second hangar.",
+      "In the truck, shoot the tires or engines of vehicles closing in and reload only when the road behind is clear. At the end, crash-land in the colorful field to the right of the river."
+    ],
+    "missable": "Cargo lost during the truck section is gone for good and leaves you worse off in a later job. Leaving the pilot behind also closes off some optional content.",
+    "restrictedNotes": "Brian Heder repays Raul by arranging a weapons/explosives drop from his old smuggling contact Pilot Pete at the airfield south of Hamlet. IAA agents and cops raid it; Lucia leaves with Brian in the truck, Jason escapes with Pete in the plane, which is too damaged and crash-lands. Outcome sets the number of charges (up to 3) for Hidden Charges; each lost cargo box = one fewer charge (GTABase). Keeping all cargo = Professional bonus. Per Game8 and GTABase (Nov 25-30), this feeds the Cartel Heist 'perfect heist' branch (see story-327). GTABase also says losing cargo can leave the crew's guns in the heist unmodded and swaps the bus-defense grenade launcher for an LMG. Pete abandonment lock-out (GTABase only) presumably affects Pete's optional 'The Last Mile' line (Game8 lists four Pilot Pete optional missions); exact content not stated. No reward cash."
+  },
+  {
+    "id": "story-322",
+    "title": "The Missing Link",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 The Missing Link (Meet Andrea) Walkthrough",
+        "supports": "Lucia alone at Sloppy Molly's, photo section, melee fight, Monty's 1992 Pistol in the photo room, loader interrogation, Professional bonus, final fate choice"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/the-missing-link",
+        "publisher": "GTABase",
+        "title": "The Missing Link | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; pistol is a variant you can only get this way (GTABase writes '1922')"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638542",
+        "publisher": "Game8",
+        "title": "List of All Choices and Consequences",
+        "supports": "Feed Monty to the alligator or spare him: he dies either way"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/640724",
+        "publisher": "Game8",
+        "title": "How to Save Nicole Park",
+        "supports": "Getting all of Monty's information gives more vault time in the Cartel Heist"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Go as Lucia, alone.",
+      "Bring armor: a fistfight is followed by a shootout."
+    ],
+    "tips": [
+      "It starts calm with a photo minigame, then turns into a fistfight and a shootout out of the building.",
+      "In the big open room, watch the garage on the right: more enemies drive in.",
+      "On the drive away, focus on the road. The pursuers drop off soon after you leave town.",
+      "Later, as Jason, you control a lifting machine. Raise and lower exactly as instructed and never all the way down: finishing the whole sequence earns a professional bonus and helps a later job."
+    ],
+    "hints": [
+      "During the photos, push left or right to change pose and use the shutter button to take each shot.",
+      "When the shooting starts, kill the first enemy, then step back into the photo room before moving on.",
+      "With the lifting machine, lower only as far as asked, wait for the answer, then raise when told. Don't drop the load fully into the water before the questions are done."
+    ],
+    "missable": "A unique pistol lies on the floor of the back room right after the shooting starts. Pick it up before you move on; it can't be found anywhere else.",
+    "restrictedNotes": "Andrea sets up a meet with Monty, a senior La Polilla Negra enforcer, at an illegal cockfight in Watson Bay (Mariana County). He makes Lucia and Andrea pose for cartel social media, then they knock him out and escape to Vice City. Jason and the crew interrogate him by hanging him from a loader over an alligator pool. Final choice: put him on land or drop him to the gator; Game8 says he dies either way (Andrea shoots him if spared), so no lasting choice is reported. Reward: Monty's 1992 Pistol (PPX; GTABase says 1922) only if picked up during the mission. Game8 (Nov 26) says getting all his lockbox information gives more vault time in The Cartel Heist (single source for that link). Unlocks after Company Property; GTABase lists both protagonists but the unlock says Lucia alone."
+  },
+  {
+    "id": "story-323",
+    "title": "Safe Word",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Safe Word (Steal the Practice Safe) Walkthrough",
+        "supports": "Unlock at Raul's compound, sneak route, film-set prompts, Participate choice, safe remote in desk drawer, winch, safe-swing chase, cyclists/gravestones Psycho rating, practice minigame steps, Gil's Kalinga .50 + $1,500"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/safe-word",
+        "publisher": "GTABase",
+        "title": "Safe Word | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough and choice; adds you can postpone the practice until before the heist, failed steps reset, and the Simplified Mini Games setting"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638542",
+        "publisher": "Game8",
+        "title": "List of All Choices and Consequences",
+        "supports": "Participate lowers the relationship; Don't Participate raises it; the following cutscene is the same"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/639173",
+        "publisher": "Game8",
+        "title": "Chapter 3 Walkthrough and All Missions",
+        "supports": "Calls the shoot the next major choice in Chapter 3 and links it to relationship points"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "There's a choice partway through that matters. Save before you start.",
+      "Leave time at the end for the practice minigame. It teaches something you'll need later."
+    ],
+    "tips": [
+      "Starts with a sneak in as Jason: crouch, go through the front gate and along the right side of the house through the archway.",
+      "You'll have to play along for a while. Follow the on-screen prompts, and when a fight starts, land a few hits, let yourself take a few, then finish it.",
+      "On the drive out, swing the heavy load to smash chasers, but avoid cyclists and gravestones: hitting them pushes your criminal profile toward violent.",
+      "Practice at the end until it's flawless. It pays $1,500 and a pistol, and there's a simplified minigames option in the settings if it's too fiddly."
+    ],
+    "hints": [
+      "In the office, search the desk for something that opens the hidden safe.",
+      "It's in the drawer on the left side of the desk. Then open the window so the winch can reach.",
+      "Practice minigame: hold the drill in the sweet spot, keep the right gauge still while adjusting the left, and never let the drill light go red. Guide the cable without touching it or the walls, hook the gold ring, then hold the triggers and mash to hold the door."
+    ],
+    "missable": null,
+    "restrictedNotes": "Nicole knows the bank's safe model and wants Lucia to practice on a smaller one owned by pornographer Gil in Peacock Estates. Jason sneaks in, gets roped into a porn shoot (skim the pool, look at Samantha, lotion on Sasha, fight Rodney). LASTING CHOICE: 'Participate further?' Participate = Lucia unhappy, relationship down; Don't participate = relationship up (Game8, PPX, GTABase). GTABase's endings article lists refusing the director in Safe Word among inputs to the ending (relationship tier feeds endings 4 and 5). Then find the safe remote in Gil's desk, winch the safe out with the truck, drag it through Vice City to Felipe's garage. Reward if practice completed: Gil's Kalinga .50 variant pistol + $1,500 from the safe. Practice can be repeated, and can be done later by talking to Nicole before the heist (GTABase, Game8). Game8 (Nov 26): stop practising once Nicole says 'That was perfect'; a flawless crack matters for the perfect heist. The player-facing save line says 'partway through' instead of 'near the end' because the choice is mid-mission."
+  },
+  {
+    "id": "story-324",
+    "title": "Cooties",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Cooties (Shoot the Music Video) Walkthrough",
+        "supports": "Unlock a couple of days after Ride or Die, scripted driving, brawl, spray can, escape via the red zone, Bae-Luxe's Bat reward"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/cooties",
+        "publisher": "GTABase",
+        "title": "Cooties | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; Lucia only; adds that the car breaks down in a cutscene on the way to the studio"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "Nothing special to bring. Expect to play as Lucia."
+    ],
+    "tips": [
+      "Mostly scripted. In the driving parts, hold the accelerator and steer to drift around the circle.",
+      "A short brawl breaks out: pull the man off, then fight the second one who comes at you.",
+      "When the chase starts, keep driving until every pursuer is gone and you're out of the red zone on the map.",
+      "Don't worry about the car's condition on the way to the drop-off."
+    ],
+    "hints": [
+      "Hold the accelerator to keep the car moving during the shoot.",
+      "For the paint, shake the can with the prompted button first, then spray.",
+      "When the chase starts, keep breaking line of sight until you're outside the red zone, then head for the marker."
+    ],
+    "missable": null,
+    "restrictedNotes": "Dre'Quan calls a couple of in-game days after Ride or Die. Lucia helps the Real Dimez shoot the 'Cooties' music video, trashing DWNPLY's stolen car; DWNPLY's crew turns up and you escape. Car breaks down near the studio in a cutscene (GTABase Nov 30). Reward: Bae-Luxe's Bat variant weapon (granted automatically). Character conflict: PPX says either, GTABase and Game8 say Lucia. The song's lyric hook was chosen earlier in Dealer's Choice (Game8), not here. Cooties is a prerequisite for Hidden Charges."
+  },
+  {
+    "id": "story-325",
+    "title": "Hidden Charges",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Hidden Charges Walkthrough",
+        "supports": "Unlock after Company Property and Cooties, up to 3 charges, East/South/West tower routes, construction-site trespass, parachute box, more heist time per charge, relationship increase when using both"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/hidden-charges",
+        "publisher": "GTABase",
+        "title": "Hidden Charges | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds that a charge carried when you die or are arrested is gone for good"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/639182",
+        "publisher": "Game8",
+        "title": "What to Do Before The Cartel Heist",
+        "supports": "Only 1 bomb needed to proceed, but plant all 3 for the full heist timer (Game8 says 12 minutes)"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/640724",
+        "publisher": "Game8",
+        "title": "How to Save Nicole Park",
+        "supports": "All three towers gives an 11-minute heist timer; fewer charges make the crew blow the vault instead of using the safecracking minigame"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Make a manual save first. If you die or are arrested while carrying a charge, that charge is gone for good.",
+      "Bring a parachute. There's one on a rooftop if you forget, but having your own is easier."
+    ],
+    "tips": [
+      "Plant every charge you have. Each one adds time to a later job.",
+      "Split the work between Jason and Lucia: it's faster and raises your relationship.",
+      "The towers can be done in any order. The one right above the van is the easiest start.",
+      "The last site is a construction zone where workers report you on sight, so move fast to the elevator on the left."
+    ],
+    "hints": [
+      "Each tower is on a rooftop. Look for an elevator in each building.",
+      "East: enter the building to the west with the helipad, ride up, cross the walkway and climb to the tower. South: walk past the pool to the elevator, then climb the rooftop ladder.",
+      "West: enter the construction building on the north side, take the elevator on the left, then go around the far side of the grey tower to find the ladder. Afterwards, jump off with a parachute and get out of the search area."
+    ],
+    "missable": "Any charge you lose, by dying or being arrested while carrying it or by not planting it, is gone for good. Plant every one.",
+    "restrictedNotes": "Shows on the map as 'Prepping the Explosives' after Company Property; Karim calls once Cooties and most other main missions are done. Plant charges on downtown cell towers to cut the bank's emergency communications and distract police during the Cartel Heist. Raul also hears about Tomas and the hard drive and promises to help after the bank job. Charges available = 3 minus cargo boxes lost in Company Property. Heist timer with all 3: 'just under 11 minutes' (PPX), 'almost 11 minutes' (GTABase), '11 minutes' (Game8 Nicole page) vs '12 minutes' (Game8 prep page, older). Fewer charges: shorter timer, and per Game8 the vault team may blow the vault instead of the safecracking minigame. Order conflict: Game8's list puts Bricked Up (#25) before Hidden Charges (#26); PPX/GTABase say Bricked Up unlocks after Hidden Charges."
+  },
+  {
+    "id": "story-326",
+    "title": "Bricked Up",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 Bricked Up (Return to the Apartment) Walkthrough",
+        "supports": "Unlock after Hidden Charges and all other remaining main missions, park outside the red zone, red bag for $3,500 + Professional bonus, pistols only, flashlight guns, elevator mash, window escape, helicopter, Jack of Hearts finish"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/bricked-up",
+        "publisher": "GTABase",
+        "title": "Bricked Up | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Same walkthrough; adds that leaving your partner behind hurts the relationship and an optional roof route where you can steal a landed police helicopter"
+      }
+    ],
+    "saveBefore": false,
+    "prep": [
+      "When you get near the building, park outside the red zone on the map or your car gets impounded.",
+      "Bring armor and health items. You'll start the fight with only your pistols."
+    ],
+    "tips": [
+      "Before leaving the first room, grab the bag near the end of the table: it's worth $3,500 and a professional bonus.",
+      "Pick up long guns that enemies drop. Ones with a flashlight help a lot on the dark floor.",
+      "Don't leave your partner behind: it hurts your relationship.",
+      "The escape is long and there's a helicopter overhead from the start. Get far away and lose the wanted level before heading to the meeting point."
+    ],
+    "hints": [
+      "In the lobby, talk to the man by the elevator, then knock on the red door with the slot upstairs.",
+      "If the elevator stops between floors, mash the prompt to force the doors open. Otherwise take the stairs at the end of the hallway.",
+      "At the end of the second-floor hallway, go into the apartment on the left. Help your partner down from the window, then as Lucia run to the lot to the south, grab a car and drive back under the window to pick up Jason."
+    ],
+    "missable": "The bag in the first room can only be grabbed there and then. Leave without it and the $3,500 is gone.",
+    "restrictedNotes": "Boobie is asleep in the Bayside apartment and says as long as they live there they work for him. He sends them to Venture Apartments (Rockridge) to collect cocaine bricks San4San owes him; asking for Raymond, they get caught in a raid by Captain Mendez and his dirty cops. Fight out, Raymond points to an apartment, out of the window, lose the cops (helicopter, roadblocks), meet Boobie in his car outside the Jack of Hearts. They agree to leave Boobie's apartment ASAP. Reward $3,500 only if you take the red bag (plus Professional bonus). Alternate: roof route to steal a landed police helicopter (GTABase, harder, no extra reward). Character conflict: Game8 icon Lucia, others both. Order conflict with Hidden Charges noted in story-325."
+  },
+  {
+    "id": "story-327",
+    "title": "The Cartel Heist",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/",
+        "publisher": "PowerPyx",
+        "title": "GTA 6 The Cartel Heist Walkthrough",
+        "supports": "Requires Hidden Charges and all other Ch3 main missions, full objective list for the combat-escape path, just under 11 minutes with 3 towers, vault drill/cable/door steps, $120,000 and Break the Bank trophy, option to hang out before Chapter 4"
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/missions/the-cartel-heist",
+        "publisher": "GTABase",
+        "title": "The Cartel Heist | GTA 6 Mission Guide & Walkthrough",
+        "supports": "Updated Nov 30: Perfect Heist branch (bag all 10 big stacks before the alarm, Felipe brings the truck, no police fight, $150,000) vs emergency escape ($100,000); bring modded weapons; don't knock out Lex before he disables security; Nicole survives only in the perfect heist"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/640724",
+        "publisher": "Game8",
+        "title": "How to Save Nicole Park",
+        "supports": "Perfect heist checklist (all cargo, all Monty info, mastered safe, all three towers, all hostages secured, rooftop alarm disabled, no-mistake safe gives 55 s of looting instead of 40, $10M+ looted); Nicole survives in the perfect heist"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/639182",
+        "publisher": "Game8",
+        "title": "What to Do Before The Cartel Heist",
+        "supports": "Plant all 3 bombs, unlock the apartment laptop before Chapter 4, take Y Hotel cars for Randy first, raise stamina and focus, practice the safe"
+      },
+      {
+        "url": "https://game8.co/games/GTA-6/archives/638531",
+        "publisher": "Game8",
+        "title": "Missables and Points of No Return",
+        "supports": "Leaving the apartment at the start of Chapter 4 loses the laptop garage and the Y Hotel driveway car spawns"
+      }
+    ],
+    "saveBefore": true,
+    "prep": [
+      "Make a manual save. This is the chapter finale, it can't be replayed, and every other main mission in the chapter must be done first.",
+      "Practice the safe minigame at the planning room until you can do it flawlessly. There's also a simplified minigames option in the settings.",
+      "Bring your own modded weapons, armor and health items. Raising stamina and focus beforehand also helps."
+    ],
+    "tips": [
+      "A timed job: the clock starts when you set off the charges, so don't stop to explore.",
+      "Clear the lobby fast. Deal first with anyone heading for the door, get everyone into the middle of the room, and shoot guns out of hands rather than killing.",
+      "On the vault floor, keep the pressure on the man in the security room and don't knock him out until he has done what you need, or the alarm goes off.",
+      "Crack the safe cleanly and bag the big stacks first. A fast, flawless run changes how the job plays out and pays more."
+    ],
+    "hints": [
+      "Speed matters most. Move between objectives without stopping and keep every hostage in the middle of the room.",
+      "On the roof, open fire while the guards are still watching the helicopter, then climb the ladder and secure the terminal quickly.",
+      "At the safe, both drill bars move, so adjust both. With the cable camera, the line is behind a very sharp turn to the right: follow it to the gold hook. Then bag the big stacks before anything else."
+    ],
+    "missable": "How cleanly you run this job has a lasting effect. Finish any extras at your current home first, including the laptop puzzle there.",
+    "restrictedNotes": "Chapter 3 finale. Crew blows the cell towers, takes the Sinfrontera lobby, Lucia/Raul/Nicole go to the vault floor (threaten Lex until he opens the truck door), Jason clears La Polilla Negra security and the roof (backup terminal), Lucia cracks the vault with Nicole. OUTCOME BRANCH (GTABase Nov 30 + Game8 Nov 26; PowerPyx, last modified Nov 18, does not mention it): PERFECT HEIST = Felipe backs the getaway truck into the loading bay, clean getaway, mission skips to the final scene, Nicole survives, Raul not shot, Malik doesn't appear. GTABase trigger: bag all 10 big stacks ($1M each) before the alarm. Game8 trigger: keep all cargo (Company Property), get all Monty info (Missing Link), master the safe (Safe Word), all 3 towers (Hidden Charges), secure all hostages (4 heading for the exit, a gang member reaching for the alarm, a teller under her desk), stop the rooftop gang members triggering the alarm ('Alarm Disabled'), crack the safe with no mistakes (audible chime before the rope-hold step; 55 s looting instead of 40), loot $10M+. Otherwise: Felipe never shows, emergency escape: hold off cops and SWAT, smoke launcher, Nicole is shot and dies, Jason steals a Brigade SWAT truck, Lucia defends Malik's bus (grenade launcher, or an LMG if cargo was lost per GTABase), helicopter, Jason jumps to the bus, freeway escape. Cash conflict: PPX $120,000; GTABase $150,000 (perfect) or $100,000 (first payment). Trophy: Break the Bank (Bronze). Afterwards Raul promises an advance and a Y Hotel suite; you can hang out before Ocean Beach (Ch4). Felipe's absence ties to the Ch4 optional Bad Driver! (who bailed); whether the perfect heist changes that is not stated. GTABase: if the heist goes wrong you can restart the mission or reload a save; Game8: restart from checkpoint to retry the safecracking. Ocean Beach (start of Ch4) loses Boobie's apartment laptop puzzle (Del Rio Boulevard Garage + Vanessa's Growler) and the Y Hotel driveway as a Randy Wish List spawn (Game8). Timer: about 11 minutes with 3 towers (PPX, GTABase, Game8 Nicole page) vs 12 (Game8 prep page)."
+  }
+]

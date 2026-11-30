@@ -78,9 +78,12 @@ function forbidden(snapshot: ProgressSnapshot): { needle: string; why: string }[
   return out;
 }
 
-function assertNoLeak(payload: unknown, snapshot: ProgressSnapshot, label: string) {
+function assertNoLeak(payload: unknown, snapshot: ProgressSnapshot, label: string, allowIds: Set<string> = new Set()) {
   const text = JSON.stringify(payload).toLowerCase();
-  const leaks = forbidden(snapshot).filter(({ needle }) => text.includes(needle));
+  const leaks = forbidden(snapshot)
+    // The player asked to see every mission of their CURRENT chapter (roster), so those opaque ids may appear.
+    .filter(({ needle }) => !allowIds.has(needle.replace(/"/g, "")))
+    .filter(({ needle }) => text.includes(needle));
   expect(leaks.map((l) => `${label}: ${l.why}`)).toEqual([]);
   // Structural: no server-only fields cross the boundary.
   for (const key of ['"visiblewhen"', '"expireswhen"', '"availablewhen"', '"restricted"', '"evidence"', '"sequence"', '"internalexplanation"']) {
@@ -94,7 +97,17 @@ describe("spoiler boundary over the authored dataset", () => {
   it.each(points)("evaluate/suggest/check leak nothing after %i story missions", (i) => {
     const snapshot = snapshotAfter(i);
     const evaluation = evaluateGuide(dataset, snapshot);
-    assertNoLeak(evaluation, snapshot, `evaluate@${i}`);
+    // The roster covers the current chapter only, and unreached entries stay neutral.
+    const chapter = evaluation.stage?.chapter;
+    for (const entry of evaluation.roster ?? []) {
+      expect(dataset.records.find((r) => r.id === entry.recordId)?.chapter, `roster@${i}`).toBe(chapter);
+      if (entry.status === "upcoming") {
+        expect(entry.nameWithheld).toBe(true);
+        expect(entry.label).toBe(dataset.records.find((r) => r.id === entry.recordId)!.public.neutralLabel ?? "Story mission");
+      }
+    }
+    const rosterIds = new Set((evaluation.roster ?? []).map((e) => e.recordId));
+    assertNoLeak(evaluation, snapshot, `evaluate@${i}`, rosterIds);
     assertNoLeak(suggestMissions(dataset, { snapshot, query: "" }), snapshot, `suggest@${i}`);
     for (const r of evaluation.records.filter((r) => r.kind === "story-mission" || r.kind === "side-mission")) {
       assertNoLeak(checkMission(dataset, snapshot, { recordId: r.id }), snapshot, `check:${r.id}@${i}`);

@@ -8,6 +8,7 @@ import { Button, formatCash, formatMinutes } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/sheet";
 import { CashPlan, cashGoalOf } from "@/components/money/cash-plan";
 import { MissionGuide } from "./mission-guide";
+import { useRevealedTitles } from "@/components/missions/reveal";
 
 export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose: () => void }) {
   const record = useRecord(recordId);
@@ -21,6 +22,7 @@ export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose:
   const queued = evaluation?.queue.find((q) => q.recordId === record.id);
   const minutes = formatMinutes(record.estimatedMinutes);
   const cashGoal = cashGoalOf(record);
+  const hiddenTitle = record.name === "Spoiler" || record.nameWithheld;
 
   return (
     <Sheet
@@ -82,6 +84,8 @@ export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose:
       {record.status === "closed" && (
         <p className="mb-3 rounded-xl bg-panel-2 px-3 py-2 text-[0.875rem] text-ivory-2">No longer available.</p>
       )}
+
+      {hiddenTitle && <RevealTitle recordId={record.id} />}
 
       <p className="text-[1rem] leading-relaxed text-ivory-2">{record.summary}</p>
 
@@ -153,6 +157,32 @@ function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; va
         {label}
       </dt>
       <dd className="mt-1 text-[0.9rem] text-ivory">{value}</dd>
+    </div>
+  );
+}
+
+function RevealTitle({ recordId }: { recordId: string }) {
+  const { titles, reveal, pending, failed } = useRevealedTitles();
+  const title = titles[recordId];
+  if (title) {
+    return (
+      <p className="mb-3 rounded-xl bg-panel-2 px-3 py-2 text-[0.875rem] text-ivory">
+        <span className="text-ivory-3">Real title: </span>
+        {title}
+      </p>
+    );
+  }
+  return (
+    <div className="mb-3 flex items-center justify-between gap-3 rounded-xl bg-panel-2 px-3 py-1.5">
+      <span className="text-[0.8125rem] text-ivory-3">Title hidden in case it gives something away.</span>
+      <button
+        type="button"
+        onClick={() => reveal(recordId)}
+        disabled={pending === recordId}
+        className="tap inline-flex min-h-11 shrink-0 items-center rounded-full px-2 text-[0.8125rem] font-medium text-sea"
+      >
+        {pending === recordId ? "…" : failed === recordId ? "Not available" : "Reveal title"}
+      </button>
     </div>
   );
 }

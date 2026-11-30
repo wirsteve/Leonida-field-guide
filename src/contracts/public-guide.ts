@@ -179,6 +179,16 @@ export interface StrategyPlan {
 }
 
 /** The full, filtered view returned by POST /api/guide/evaluate. */
+/** One story mission in the player's current chapter, in story order. */
+export interface RosterEntry {
+  recordId: RecordId;
+  /** The real name once completed (or when it's safe before starting); otherwise a neutral label. */
+  label: string;
+  nameWithheld: boolean;
+  /** "upcoming": in this chapter but not reachable yet. */
+  status: "completed" | "available" | "upcoming";
+}
+
 export interface GuideEvaluation {
   contractVersion: number;
   contentVersion: string;
@@ -193,6 +203,11 @@ export interface GuideEvaluation {
   strategy: StrategyPlan;
   /** Visible areas only. */
   areas: { id: AreaId; label: string }[];
+  /**
+   * Every story mission in the CURRENT chapter (never a later one), so the player
+   * can find and tick missions they've played. Optional for older cached responses.
+   */
+  roster?: RosterEntry[];
   /** Honest research-coverage disclaimer. */
   coverageNote: string;
   /** Counters computed over VISIBLE records only — never over the full dataset. */

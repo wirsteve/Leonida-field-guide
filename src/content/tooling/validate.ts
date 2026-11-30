@@ -86,7 +86,11 @@ function guideStrings(record: GuideRecord): string[] {
  */
 export const GUIDE_ALLOWED_NAMES = new Set([
   "Jason", "Lucia", "Vice", "City", "Leonida", "BuckMe", "WAiNK", "Pay", "Spray", "Ammu-Nation", "GPS", "ATM", "SUV", "AI", "OK",
+  // Controls and platforms: these name buttons, not story content.
+  "SMG", "Professional", "Criminal", "Profile",
+  "PS5", "Xbox", "Triangle", "Cross", "Square", "Circle", "A", "B", "X", "Y", "D-pad", "Up", "Down", "Left", "Right", "Focus",
 ]);
+const CONTROL = /^(?:[LR][123]|LT|RT|LB|RB)$/;
 
 /** Capitalised words that aren't sentence starts and aren't on the allow list. */
 export function guideProperNouns(text: string): string[] {
@@ -94,9 +98,12 @@ export function guideProperNouns(text: string): string[] {
   for (const sentence of text.split(/(?<=[.!?:;])\s+|\s+[–-]\s+|\(|\)/)) {
     const words = sentence.trim().split(/\s+/);
     words.forEach((raw, i) => {
-      const w = raw.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, "").replace(/'s$/, "");
-      if (i === 0 || !/^[A-Z]/.test(w) || w === "I") return;
-      if (!GUIDE_ALLOWED_NAMES.has(w)) found.push(w);
+      for (const part of raw.split("/")) {
+        const w = part.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9'-]+$/g, "").replace(/'s$/, "");
+        if (!/^[A-Z]/.test(w) || w === "I" || CONTROL.test(w)) continue;
+        if (i === 0 && part === raw.split("/")[0]) continue;
+        if (!GUIDE_ALLOWED_NAMES.has(w)) found.push(w);
+      }
     });
   }
   return found;
