@@ -10,22 +10,16 @@ import { PageHeader } from "@/components/shell/masthead";
 import { Button, Card, SectionLabel } from "@/components/ui/primitives";
 import { cx } from "@/components/ui/cx";
 import { useRevealedTitles } from "@/components/missions/reveal";
+import { StatsCard } from "./stats-card";
 
 export function JournalScreen() {
   const { evaluation, state } = useGuide();
-  const records = evaluation?.records ?? [];
-  const story = records.filter((r) => r.kind === "story-mission");
-  const optional = records.filter((r) => r.kind === "side-mission");
 
   return (
     <main className="page">
       <PageHeader eyebrow="Journal" title="Your journal" lede="Milestones, notes and backups. Saved on this device." />
 
-      <div className="grid grid-cols-3 gap-2">
-        <Stat value={story.filter((r) => r.status === "completed").length} label="Story missions" />
-        <Stat value={optional.filter((r) => r.status === "completed").length} label="Optional missions" />
-        <Stat value={evaluation?.progress.uniqueExperienced ?? 0} label="Unique moments" />
-      </div>
+      {evaluation && <StatsCard evaluation={evaluation} state={state} />}
 
       <Link
         href="/missions"
@@ -49,14 +43,6 @@ export function JournalScreen() {
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="rounded-2xl border border-rule bg-panel/60 p-3">
-      <p className="headline text-[1.8rem] leading-none text-ivory">{value}</p>
-      <p className="mt-1.5 text-[0.75rem] leading-tight text-ivory-3">{label}</p>
-    </div>
-  );
-}
 
 function Timeline() {
   const { state, undo } = useGuide();

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpenCheck, Check, ChevronDown, ChevronRight, Eye, EyeOff, Lightbulb, Lock, Save, Trophy } from "lucide-react";
+import { BookOpenCheck, Check, ChevronDown, Gamepad2, ChevronRight, Eye, EyeOff, Lightbulb, Lock, Save, Trophy } from "lucide-react";
 import type { GuideEvaluation, PlayAs, PublicGuideRecord, RosterEntry } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { isFun } from "@/components/guide/labels";
@@ -382,6 +382,12 @@ function UpNextCard({ record }: { record: PublicGuideRecord }) {
           >
             <Lightbulb size={16} aria-hidden /> {guide ? "Mission guide" : "Details"}
           </button>
+          <Link
+            href="/play"
+            className="tap inline-flex min-h-11 items-center gap-1.5 rounded-full bg-coral px-4 text-[0.875rem] font-medium text-ink hover:bg-coral-deep"
+          >
+            <Gamepad2 size={16} aria-hidden /> Play mode
+          </Link>
           <button
             type="button"
             onClick={() => openCheck(record.id)}

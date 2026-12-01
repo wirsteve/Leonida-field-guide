@@ -6,7 +6,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 
-const ROUTES = ["/", "/missions", "/explore", "/money", "/journal"];
+const ROUTES = ["/", "/missions", "/explore", "/money", "/journal", "/play"];
 const main = (page: Page) => page.getByRole("main");
 
 async function onboard(page: Page) {

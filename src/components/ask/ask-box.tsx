@@ -1,20 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MessageCircleQuestion, X } from "lucide-react";
+import { ArrowRight, MessageCircleQuestion, Mic, X } from "lucide-react";
 import { useGuide } from "@/components/guide/guide-provider";
 import { useActions } from "@/components/shell/actions-provider";
 import { answer, SUGGESTIONS, type AskAction, type AskAnswer } from "./answer";
+import { cx } from "@/components/ui/cx";
 
 /** Offline "Ask the guide": answers from what the player has already reached. */
+interface SpeechResultEvent {
+  results: ArrayLike<ArrayLike<{ transcript: string }>>;
+}
+interface Recognizer {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((e: SpeechResultEvent) => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+type RecognizerCtor = new () => Recognizer;
+
+/** The browser's built-in speech recognition, when it has one (free, no network service of ours). */
+function speechRecognizer(): RecognizerCtor | null {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: RecognizerCtor; webkitSpeechRecognition?: RecognizerCtor };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
 export function AskBox() {
   const { evaluation } = useGuide();
   const { openRecord, openCheck, openCash } = useActions();
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<{ q: string; a: AskAnswer } | null>(null);
 
+  const [Speech] = useState(speechRecognizer);
+  const [listening, setListening] = useState(false);
+  const recognizer = useRef<Recognizer | null>(null);
+
   if (!evaluation) return null;
+
+  const listen = () => {
+    if (!Speech) return;
+    if (listening) {
+      recognizer.current?.stop();
+      return;
+    }
+    const rec = new Speech();
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (e) => {
+      const text = e.results[0]?.[0]?.transcript?.trim();
+      if (text) ask(text);
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recognizer.current = rec;
+    setListening(true);
+    rec.start();
+  };
 
   const ask = (q: string) => {
     setQuery(q);
@@ -51,6 +99,17 @@ export function AskBox() {
           placeholder="Ask the guide…"
           className="min-h-12 min-w-0 flex-1 bg-transparent text-[1rem] text-ivory placeholder:text-ivory-3 focus:outline-none"
         />
+        {Speech && !result && (
+          <button
+            type="button"
+            aria-label={listening ? "Stop listening" : "Ask out loud"}
+            aria-pressed={listening}
+            onClick={listen}
+            className={cx("tap grid size-12 shrink-0 place-items-center", listening ? "text-coral" : "text-ivory-3")}
+          >
+            <Mic size={18} aria-hidden className={listening ? "animate-pulse" : undefined} />
+          </button>
+        )}
         {result ? (
           <button
             type="button"
