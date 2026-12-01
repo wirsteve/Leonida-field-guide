@@ -1,5 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
-import { backupFileSchema, playerStateSchema, progressUpdateSchema } from "@/contracts/schemas";
+import { playerStateSchema, progressUpdateSchema } from "@/contracts/schemas";
+import { parseBackup } from "./backup";
 import type { BackupFile, ImportResult, PlayerState, ProgressStore } from "@/contracts";
 import { applyUpdate, emptyProgress, restorePrevious, type StoredProgress } from "./progress";
 
@@ -7,22 +8,6 @@ export { toProgressSnapshot } from "./progress";
 
 interface ProgressDatabase extends DBSchema {
   progress: { key: "player"; value: StoredProgress };
-}
-
-function parseBackup(file: unknown) {
-  if (typeof file === "string") {
-    try {
-      file = JSON.parse(file) as unknown;
-    } catch {
-      return null;
-    }
-  }
-  const parsed = backupFileSchema.safeParse(file);
-  if (!parsed.success) return null;
-  const { notes, timeline } = parsed.data.state;
-  if (new Set(notes.map(note => note.id)).size !== notes.length ||
-    new Set(timeline.map(event => event.id)).size !== timeline.length) return null;
-  return parsed.data;
 }
 
 const invalidBackup = "The backup is corrupted or uses an unsupported format.";
@@ -154,25 +139,30 @@ export function createProgressStore(databaseName = "leonida-field-guide"): Progr
     return write(current => {
       const local = current.state;
       const localNotes = new Set(local.notes.map(note => note.id));
-      const removedMarks = new Set<string>();
-      const removedDiscoveries = new Set<string>();
+      // When this device last removed a mark or discovery (by record id). An
+      // incoming tick only loses to a removal made after it.
+      const removedMarks = new Map<string, string>();
+      const removedDiscoveries = new Map<string, string>();
+      const later = (map: Map<string, string>, id: string, at: string) => {
+        if ((map.get(id) ?? "") < at) map.set(id, at);
+      };
       let hasLocalTarget = local.cash.target !== null;
       let hasLocalSavings = local.cash.familySavings !== undefined && local.cash.familySavings !== null;
-      for (const { update, undone } of local.timeline) {
+      for (const { update, undone, at } of local.timeline) {
         if (undone) continue;
-        if (update.type === "mark-record" && update.mark === null) removedMarks.add(update.recordId);
+        if (update.type === "mark-record" && update.mark === null) later(removedMarks, update.recordId, at);
         if (update.type === "mark-records" && update.mark === null) {
-          update.recordIds.forEach(id => removedMarks.add(id));
+          update.recordIds.forEach(id => later(removedMarks, id, at));
         }
-        if (update.type === "set-discovered" && !update.discovered) removedDiscoveries.add(update.recordId);
+        if (update.type === "set-discovered" && !update.discovered) later(removedDiscoveries, update.recordId, at);
         if (update.type === "delete-note") localNotes.add(update.noteId);
         if (update.type === "set-cash-target") hasLocalTarget = true;
         if (update.type === "set-family-savings") hasLocalSavings = true;
       }
       const marks = { ...incoming.marks };
-      removedMarks.forEach(id => { delete marks[id]; });
+      removedMarks.forEach((at, id) => { if (marks[id] && marks[id].at <= at) delete marks[id]; });
       const discovered = { ...incoming.discovered };
-      removedDiscoveries.forEach(id => { delete discovered[id]; });
+      removedDiscoveries.forEach((at, id) => { if (discovered[id] && discovered[id] <= at) delete discovered[id]; });
       const hasLocalCash = local.cash.amount !== null || local.cash.updatedAt !== null;
       const merged: PlayerState = {
         ...local,

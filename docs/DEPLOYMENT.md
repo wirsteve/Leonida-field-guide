@@ -20,7 +20,7 @@ Login uses **passkeys** (Face ID / Touch ID / your phone), so there are no passw
 
 1. Open **vercel.com** → your **leonida-field-guide** project → **Storage**.
 2. **Create Database** → **Upstash for Redis** → choose the **free** plan → **Create**.
-3. When asked, **Connect** it to this project (all environments). Vercel adds the `KV_REST_API_URL` / `KV_REST_API_TOKEN` variables for you.
+3. When asked, **Connect** it to this project (all environments). Vercel adds the `KV_REST_API_URL` / `KV_REST_API_TOKEN` variables for you. A custom prefix is fine: the app finds any `…_REST_API_URL` / `…_REST_API_TOKEN` pair. If sync still says it's off, the Account card's "How to switch it on" lists the storage variable names the site can see.
 4. **Deployments** → **⋯** on the latest → **Redeploy**.
 5. In the app: **Journal → Account & sync → Create account** on your phone. On a computer, **Sign in** and use the passkey from your phone.
 

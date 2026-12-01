@@ -8,8 +8,8 @@ import {
 } from "@simplewebauthn/server";
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import { connection } from "next/server";
-import { backupFileSchema } from "@/contracts/schemas";
-import { getKV, type KV } from "./kv";
+import { parseBackup } from "@/persistence/backup";
+import { getKV, storageEnvNames, type KV } from "./kv";
 
 /**
  * Passkey login and progress sync (owner request). No passwords, no third-party
@@ -20,7 +20,12 @@ import { getKV, type KV } from "./kv";
 const SESSION_COOKIE = "lfg_session";
 const CHALLENGE_COOKIE = "lfg_challenge";
 const SESSION_DAYS = 180;
-const MAX_BACKUP_BYTES = 900 * 1024;
+/** Synced progress is a few KB in practice; this is generous headroom (UTF-8 bytes). */
+const MAX_BACKUP_BYTES = 512 * 1024;
+/** A personal companion: a handful of accounts is plenty, and it keeps the free database safe. */
+const MAX_ACCOUNTS = Number(process.env.LFG_MAX_ACCOUNTS ?? 25);
+/** Passkey ceremonies per network address per 10 minutes. */
+const CEREMONY_LIMIT = 30;
 
 const headers = { "Cache-Control": "no-store" };
 const id = (bytes = 32) => randomBytes(bytes).toString("base64url");
@@ -32,6 +37,12 @@ interface Credential {
   transports?: string[];
 }
 
+interface Challenge {
+  kind: "register" | "login";
+  challenge: string;
+  userId?: string;
+}
+
 function json(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
   return Response.json(body, { status, headers: { ...headers, ...extraHeaders } });
 }
@@ -40,18 +51,30 @@ function cookieValue(request: Request, name: string): string | null {
   const raw = request.headers.get("cookie") ?? "";
   for (const part of raw.split(/;\s*/)) {
     const eq = part.indexOf("=");
-    if (eq > 0 && part.slice(0, eq) === name) return decodeURIComponent(part.slice(eq + 1));
+    if (eq > 0 && part.slice(0, eq) === name) {
+      try {
+        return decodeURIComponent(part.slice(eq + 1));
+      } catch {
+        return null;
+      }
+    }
   }
   return null;
 }
 
+const first = (value: string | null) => value?.split(",")[0]?.trim() || null;
+
 /** Who we are to the browser: the site's host is the passkey's relying party. */
 function site(request: Request) {
   const url = new URL(request.url);
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? url.host;
-  const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
+  const host = first(request.headers.get("x-forwarded-host")) ?? first(request.headers.get("host")) ?? url.host;
+  const proto = first(request.headers.get("x-forwarded-proto")) ?? url.protocol.replace(":", "");
   const hostname = host.split(":")[0];
   return { rpID: hostname, origin: `${proto}://${host}`, secure: proto === "https" };
+}
+
+function clientAddress(request: Request): string {
+  return first(request.headers.get("x-real-ip")) ?? first(request.headers.get("x-forwarded-for")) ?? "local";
 }
 
 function cookie(name: string, value: string, maxAge: number, secure: boolean): string {
@@ -67,27 +90,48 @@ function sameOrigin(request: Request): boolean {
 async function readBody<T>(request: Request): Promise<T | null> {
   try {
     const text = await request.text();
-    if (text.length > MAX_BACKUP_BYTES + 4096) return null;
+    if (Buffer.byteLength(text) > MAX_BACKUP_BYTES + 4096) return null;
     return JSON.parse(text) as T;
   } catch {
     return null;
   }
 }
 
+/** The signed-in user, if the session is live and the account still exists. */
 async function sessionUser(kv: KV, request: Request): Promise<string | null> {
   const token = cookieValue(request, SESSION_COOKIE);
   if (!token || token.length > 100) return null;
-  return (await kv.get<{ userId: string }>(`session:${token}`))?.userId ?? null;
+  const userId = (await kv.get<{ userId: string }>(`session:${token}`))?.userId ?? null;
+  if (!userId) return null;
+  if (!(await kv.get(`user:${userId}`))) {
+    await kv.del(`session:${token}`);
+    return null;
+  }
+  return userId;
 }
 
 async function startSession(kv: KV, request: Request, userId: string, body: unknown): Promise<Response> {
   const token = id();
   await kv.set(`session:${token}`, { userId }, { ex: SESSION_DAYS * 86400 });
+  await kv.sadd(`user:${userId}:sessions`, token);
   const { secure } = site(request);
   const res = json(body);
   res.headers.append("Set-Cookie", cookie(SESSION_COOKIE, token, SESSION_DAYS * 86400, secure));
   res.headers.append("Set-Cookie", cookie(CHALLENGE_COOKIE, "", 0, secure));
   return res;
+}
+
+async function rateLimited(kv: KV, request: Request): Promise<boolean> {
+  const n = await kv.incr(`rate:ceremony:${clientAddress(request)}`, 600);
+  return n > CEREMONY_LIMIT;
+}
+
+/** The one-time challenge for this browser's ceremony, consumed on read. */
+async function takeChallenge(kv: KV, request: Request, kind: Challenge["kind"]): Promise<Challenge | null> {
+  const challengeId = cookieValue(request, CHALLENGE_COOKIE);
+  if (!challengeId || challengeId.length > 64) return null;
+  const pending = await kv.take<Challenge>(`challenge:${challengeId}`);
+  return pending?.kind === kind ? pending : null;
 }
 
 function guarded(handler: (kv: KV, request: Request) => Promise<Response>) {
@@ -109,17 +153,24 @@ export async function meGet(request: Request): Promise<Response> {
   // Never prerender: whether accounts are configured, and who's signed in, is per request.
   await connection();
   const kv = getKV();
-  if (!kv) return json({ configured: false, signedIn: false });
-  const userId = await sessionUser(kv, request);
-  // A short one-way fingerprint so a device can tell when a different account signs in.
-  const account = userId ? createHash("sha256").update(`lfg:${userId}`).digest("base64url").slice(0, 12) : null;
-  return json({ configured: true, signedIn: Boolean(userId), account });
+  // Variable names only (never values), so the owner can see why sync is off.
+  if (!kv) return json({ configured: false, signedIn: false, storageVariables: storageEnvNames() });
+  try {
+    const userId = await sessionUser(kv, request);
+    // A short one-way fingerprint so a device can tell when a different account signs in.
+    const account = userId ? createHash("sha256").update(`lfg:${userId}`).digest("base64url").slice(0, 12) : null;
+    return json({ configured: true, signedIn: Boolean(userId), account });
+  } catch {
+    return json({ configured: true, signedIn: false, account: null, unavailable: true });
+  }
 }
 
 /** POST /api/auth/register/options: a new account, or another passkey for the signed-in one. */
 export const registerOptionsPost = guarded(async (kv, request) => {
+  if (await rateLimited(kv, request)) return json({ error: "slow-down" }, 429);
   const { rpID, secure } = site(request);
   const existing = await sessionUser(kv, request);
+  if (!existing && Number((await kv.get<number>("accounts:count")) ?? 0) >= MAX_ACCOUNTS) return json({ error: "closed" }, 403);
   const userId = existing ?? id(16);
   const options = await generateRegistrationOptions({
     rpName: "Leonida Field Guide",
@@ -132,7 +183,8 @@ export const registerOptionsPost = guarded(async (kv, request) => {
     excludeCredentials: existing ? (await kv.smembers(`user:${existing}:creds`)).map((c) => ({ id: c })) : [],
   });
   const challengeId = id(16);
-  await kv.set(`challenge:${challengeId}`, { challenge: options.challenge, userId }, { ex: 300 });
+  const pending: Challenge = { kind: "register", challenge: options.challenge, userId };
+  await kv.set(`challenge:${challengeId}`, pending, { ex: 300 });
   const res = json(options);
   res.headers.append("Set-Cookie", cookie(CHALLENGE_COOKIE, challengeId, 300, secure));
   return res;
@@ -141,11 +193,10 @@ export const registerOptionsPost = guarded(async (kv, request) => {
 /** POST /api/auth/register/verify */
 export const registerVerifyPost = guarded(async (kv, request) => {
   const { rpID, origin } = site(request);
-  const challengeId = cookieValue(request, CHALLENGE_COOKIE);
-  const pending = challengeId ? await kv.get<{ challenge: string; userId: string }>(`challenge:${challengeId}`) : null;
+  const pending = await takeChallenge(kv, request, "register");
   const response = await readBody<RegistrationResponseJSON>(request);
-  if (!pending || !response) return json({ error: "expired" }, 400);
-  await kv.del(`challenge:${challengeId}`);
+  if (!pending?.userId || !response) return json({ error: "expired" }, 400);
+  const userId = pending.userId;
   const result = await verifyRegistrationResponse({
     response,
     expectedChallenge: pending.challenge,
@@ -154,25 +205,32 @@ export const registerVerifyPost = guarded(async (kv, request) => {
     requireUserVerification: false,
   }).catch(() => null);
   if (!result?.verified) return json({ error: "not-verified" }, 400);
+  const isNew = !(await kv.get(`user:${userId}`));
+  if (isNew) {
+    // Counts accounts ever created (a year-long window), so the cap can't be dodged by deleting.
+    if ((await kv.incr("accounts:count", 365 * 86400)) > MAX_ACCOUNTS) return json({ error: "closed" }, 403);
+    await kv.set(`user:${userId}`, { createdAt: new Date().toISOString() });
+  }
   const { credential } = result.registrationInfo;
   const stored: Credential = {
-    userId: pending.userId,
+    userId,
     publicKey: Buffer.from(credential.publicKey).toString("base64url"),
     counter: credential.counter,
     transports: credential.transports,
   };
   await kv.set(`cred:${credential.id}`, stored);
-  await kv.sadd(`user:${pending.userId}:creds`, credential.id);
-  if (!(await kv.get(`user:${pending.userId}`))) await kv.set(`user:${pending.userId}`, { createdAt: new Date().toISOString() });
-  return startSession(kv, request, pending.userId, { signedIn: true });
+  await kv.sadd(`user:${userId}:creds`, credential.id);
+  return startSession(kv, request, userId, { signedIn: true });
 });
 
 /** POST /api/auth/login/options: any passkey saved for this site (no username needed). */
 export const loginOptionsPost = guarded(async (kv, request) => {
+  if (await rateLimited(kv, request)) return json({ error: "slow-down" }, 429);
   const { rpID, secure } = site(request);
   const options = await generateAuthenticationOptions({ rpID, userVerification: "preferred" });
   const challengeId = id(16);
-  await kv.set(`challenge:${challengeId}`, { challenge: options.challenge }, { ex: 300 });
+  const pending: Challenge = { kind: "login", challenge: options.challenge };
+  await kv.set(`challenge:${challengeId}`, pending, { ex: 300 });
   const res = json(options);
   res.headers.append("Set-Cookie", cookie(CHALLENGE_COOKIE, challengeId, 300, secure));
   return res;
@@ -181,13 +239,11 @@ export const loginOptionsPost = guarded(async (kv, request) => {
 /** POST /api/auth/login/verify */
 export const loginVerifyPost = guarded(async (kv, request) => {
   const { rpID, origin } = site(request);
-  const challengeId = cookieValue(request, CHALLENGE_COOKIE);
-  const pending = challengeId ? await kv.get<{ challenge: string }>(`challenge:${challengeId}`) : null;
+  const pending = await takeChallenge(kv, request, "login");
   const response = await readBody<AuthenticationResponseJSON>(request);
-  if (!pending || !response || typeof response.id !== "string") return json({ error: "expired" }, 400);
-  await kv.del(`challenge:${challengeId}`);
+  if (!pending || !response || typeof response.id !== "string" || response.id.length > 1024) return json({ error: "expired" }, 400);
   const stored = await kv.get<Credential>(`cred:${response.id}`);
-  if (!stored) return json({ error: "unknown-passkey" }, 400);
+  if (!stored || !(await kv.get(`user:${stored.userId}`))) return json({ error: "unknown-passkey" }, 400);
   const result = await verifyAuthenticationResponse({
     response,
     expectedChallenge: pending.challenge,
@@ -204,19 +260,33 @@ export const loginVerifyPost = guarded(async (kv, request) => {
 /** POST /api/auth/logout */
 export const logoutPost = guarded(async (kv, request) => {
   const token = cookieValue(request, SESSION_COOKIE);
-  if (token) await kv.del(`session:${token}`);
+  if (token && token.length <= 100) {
+    const userId = (await kv.get<{ userId: string }>(`session:${token}`))?.userId;
+    await kv.del(`session:${token}`);
+    if (userId) await kv.srem(`user:${userId}:sessions`, token);
+  }
   const res = json({ signedIn: false });
   res.headers.append("Set-Cookie", cookie(SESSION_COOKIE, "", 0, site(request).secure));
   return res;
 });
 
-/** DELETE /api/auth/account: removes the account, its passkeys records and synced progress. */
+/** DELETE /api/auth/account: removes the account, its passkeys, every session and the synced progress. */
 export const accountDelete = guarded(async (kv, request) => {
   const userId = await sessionUser(kv, request);
   if (!userId) return json({ error: "signed-out" }, 401);
   const creds = await kv.smembers(`user:${userId}:creds`);
+  const sessions = await kv.smembers(`user:${userId}:sessions`);
   const token = cookieValue(request, SESSION_COOKIE);
-  await kv.del(...creds.map((c) => `cred:${c}`), `user:${userId}:creds`, `user:${userId}`, `progress:${userId}:rev`, `progress:${userId}:doc`, ...(token ? [`session:${token}`] : []));
+  const sessionKeys = [...new Set([...sessions, ...(token ? [token] : [])])].map((t) => `session:${t}`);
+  await kv.del(
+    ...creds.map((c) => `cred:${c}`),
+    ...sessionKeys,
+    `user:${userId}:creds`,
+    `user:${userId}:sessions`,
+    `user:${userId}`,
+    `progress:${userId}:rev`,
+    `progress:${userId}:doc`,
+  );
   const res = json({ deleted: true });
   res.headers.append("Set-Cookie", cookie(SESSION_COOKIE, "", 0, site(request).secure));
   return res;
@@ -237,10 +307,11 @@ export const syncPut = guarded(async (kv, request) => {
   if (!userId) return json({ error: "signed-out" }, 401);
   const body = await readBody<{ baseRev: number; backup: unknown }>(request);
   if (!body || !Number.isInteger(body.baseRev) || body.baseRev < 0) return json({ error: "invalid-request" }, 400);
-  const parsed = backupFileSchema.safeParse(body.backup);
-  if (!parsed.success) return json({ error: "invalid-backup" }, 400);
-  const doc = JSON.stringify(parsed.data);
-  if (doc.length > MAX_BACKUP_BYTES) return json({ error: "too-large" }, 413);
+  // The same check the app runs on import, so a bad push can't break other devices.
+  const backup = parseBackup(body.backup);
+  if (!backup) return json({ error: "invalid-backup" }, 400);
+  const doc = JSON.stringify(backup);
+  if (Buffer.byteLength(doc) > MAX_BACKUP_BYTES) return json({ error: "too-large" }, 413);
   const result = await kv.putRevision(`progress:${userId}:rev`, `progress:${userId}:doc`, body.baseRev, doc);
   return result.ok ? json({ rev: result.rev }) : json({ error: "conflict", rev: result.rev }, 409);
 });

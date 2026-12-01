@@ -83,4 +83,6 @@ Research → `docs/research/` notes (sources, dates, confidence) → authored `G
 ## Accounts and sync (optional)
 - Passkey login (`src/server/account/http.ts`, `@simplewebauthn/server`). Sessions are random tokens in an httpOnly cookie. The store is Upstash Redis when connected, in-memory for tests (`LFG_MEMORY_KV=1`), and otherwise off.
 - Sync stores the player's backup document with a revision (`GET`/`PUT /api/sync`, compare-and-set). The client (`components/account/sync-engine.ts`, `sync-plan.ts`) pulls on open and focus, and pushes after changes. It takes the server copy when it has no unsynced changes, and merges otherwise.
+- Safeguards: each passkey ceremony uses a one-time challenge of a fixed kind (register or login). Ceremonies are rate-limited per address (30 per 10 minutes). New accounts are capped (`LFG_MAX_ACCOUNTS`, default 25). Synced documents are capped at 512 KB and pass the same validation as a backup import. Deleting an account ends every session for it.
+- Client safety: a change made while a sync is running stays marked unsynced and is pushed next. Merges keep a tick unless this device removed it later. Erasing or importing a backup counts as a change and syncs.
 - The spoiler boundary is unchanged: synced data is the player's own progress (record ids, notes, cash). Guide content still only flows through the filtered guide API.

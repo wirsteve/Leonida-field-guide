@@ -1,8 +1,8 @@
 import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { createProgressStore, toProgressSnapshot } from "@/persistence";
-import { createSyncEngine } from "@/components/account/sync-engine";
-import { planPull, type SyncMeta } from "@/components/account/sync-plan";
+import { createSyncEngine, SyncError } from "@/components/account/sync-engine";
+import { planPull, withLocalChange, type SyncMeta } from "@/components/account/sync-plan";
 
 /** A tiny stand-in for /api/sync with revision checks, shared by "devices". */
 function fakeServer() {
@@ -39,7 +39,7 @@ function device(server: ReturnType<typeof fakeServer>, name: string) {
   });
   const change = async (id: string, mark: "complete" | null) => {
     await store.apply({ type: "mark-record", recordId: id, mark, via: "journal" }, id);
-    meta = { ...meta, dirty: true };
+    meta = withLocalChange(meta);
   };
   return { store, engine, change, meta: () => meta, completed: async () => toProgressSnapshot(await store.load()).completed.sort() };
 }
@@ -101,5 +101,60 @@ describe("sync engine (two devices, one account)", () => {
     // The phone still believes rev is the old one: its push gets 409, then it merges and retries.
     await phone.engine.pull("acct");
     expect(await phone.completed()).toEqual(["m-x", "m-y"]);
+  });
+
+  it("a tick made while a push is in flight stays unsynced (and syncs next time)", async () => {
+    const server = fakeServer();
+    const phone = device(server, "phone4");
+    const web = device(server, "web4");
+    await phone.change("m-1", "complete");
+    // Tick something the moment the push reaches the server.
+    const original = server.fetchJson.bind(server);
+    server.fetchJson = async (path, init) => {
+      if (init?.method === "PUT") {
+        server.fetchJson = original;
+        await phone.change("m-late", "complete");
+      }
+      return original(path, init);
+    };
+    await phone.engine.pull("acct");
+    expect(phone.meta().dirty).toBe(true);
+    // Another device saves; the phone must merge (not replace) and keep the late tick.
+    await web.change("m-web", "complete");
+    await web.engine.pull("acct");
+    await phone.engine.pull("acct");
+    expect(await phone.completed()).toEqual(["m-1", "m-late", "m-web"]);
+    await web.engine.pull("acct");
+    expect(await web.completed()).toEqual(["m-1", "m-late", "m-web"]);
+  });
+
+  it("an un-tick only beats a tick the other device made earlier", async () => {
+    const server = fakeServer();
+    const phone = device(server, "phone5");
+    await phone.change("m-old", "complete");
+    await phone.change("m-old", null);
+    // Later, another device (a fresh account copy) ticks the same mission.
+    server.bump({
+      ...(await phone.store.exportBackup()),
+      state: {
+        ...(await phone.store.exportBackup()).state,
+        timeline: [],
+        marks: { "m-old": { mark: "complete", at: "2999-01-01T00:00:00.000Z", via: "journal" } },
+      },
+    });
+    await phone.engine.pull("acct");
+    expect(await phone.completed()).toEqual(["m-old"]);
+  });
+
+  it("reports a signed-out device with status 401", async () => {
+    const engine = createSyncEngine({
+      store: createProgressStore("sync-test-401"),
+      fetchJson: async <T,>() => ({ status: 401, body: { error: "signed-out" } as T }),
+      readMeta: () => ({ rev: 0, dirty: false }),
+      writeMeta: () => undefined,
+      now: () => "2026-12-01T00:00:00Z",
+    });
+    await expect(engine.pull("acct")).rejects.toBeInstanceOf(SyncError);
+    await expect(engine.pull("acct")).rejects.toMatchObject({ status: 401 });
   });
 });

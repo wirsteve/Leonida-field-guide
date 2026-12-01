@@ -3,8 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
 import { LOCAL_CHANGE, useGuide } from "@/components/guide/guide-provider";
-import { createSyncEngine } from "./sync-engine";
-import type { SyncMeta } from "./sync-plan";
+import { createSyncEngine, SyncError } from "./sync-engine";
+import { withLocalChange, type SyncMeta } from "./sync-plan";
 
 const META_KEY = "lfg:sync:v1";
 
@@ -13,6 +13,8 @@ type SyncStatus = "idle" | "syncing" | "synced" | "offline" | "error";
 interface AccountValue {
   /** null until we've asked the server. */
   configured: boolean | null;
+  /** When sync is off: storage variable names the server can see (names only). */
+  storageVariables: string[];
   signedIn: boolean;
   status: SyncStatus;
   lastSyncedAt: string | null;
@@ -69,11 +71,15 @@ async function api<T>(path: string, init?: RequestInit): Promise<{ status: numbe
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const { store } = useGuide();
   const [configured, setConfigured] = useState<boolean | null>(null);
+  const [storageVariables, setStorageVariables] = useState<string[]>([]);
   const [account, setAccount] = useState<string | null>(null);
   const [status, setStatus] = useState<SyncStatus>("idle");
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const busy = useRef(false);
+  /** A sync was asked for while one was running: run again when it ends. */
+  const again = useRef(false);
+  const [rerunTick, setRerunTick] = useState(0);
   const timer = useRef<number | null>(null);
   const accountRef = useRef<string | null>(null);
 
@@ -82,31 +88,69 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     [store],
   );
 
-  const syncNow = useCallback(async () => {
+  const forgetAccount = useCallback(() => {
+    writeMeta({ rev: 0, dirty: readMeta().dirty });
+    setAccount(null);
+    accountRef.current = null;
+    setStatus("idle");
+    setLastSyncedAt(null);
+  }, []);
+
+  const syncNow = useCallback(async (): Promise<void> => {
     const acct = accountRef.current;
-    if (!acct || busy.current) return;
+    if (!acct) return;
+    if (busy.current) {
+      again.current = true;
+      return;
+    }
     if (typeof navigator !== "undefined" && !navigator.onLine) {
       setStatus("offline");
       return;
     }
     busy.current = true;
+    again.current = false;
     setStatus("syncing");
+    let rerun = false;
     try {
       const meta = await engine.pull(acct);
       setLastSyncedAt(meta.lastSyncedAt ?? null);
       setStatus("synced");
-    } catch {
-      setStatus(navigator.onLine ? "error" : "offline");
+      // Something changed while we synced: send it too.
+      rerun = again.current || meta.dirty;
+    } catch (e) {
+      if (e instanceof SyncError && e.status === 401) {
+        forgetAccount();
+        setMessage("You've been signed out on this device. Sign in again to keep syncing.");
+      } else {
+        setStatus(navigator.onLine ? "error" : "offline");
+      }
     } finally {
       busy.current = false;
+      again.current = false;
     }
-  }, [engine]);
+    if (rerun) setRerunTick((n) => n + 1);
+  }, [engine, forgetAccount]);
+
+  // A follow-up sync for changes that landed mid-sync (batched like any change).
+  useEffect(() => {
+    if (!rerunTick) return;
+    const t = window.setTimeout(() => void syncNow(), 1500);
+    return () => window.clearTimeout(t);
+  }, [rerunTick, syncNow]);
 
   // Who am I? Then sync once.
   const checkSession = useCallback(async () => {
     try {
-      const res = await api<{ configured: boolean; signedIn: boolean; account: string | null }>("/api/auth/me");
+      const res = await api<{ configured: boolean; signedIn: boolean; account: string | null; storageVariables?: string[]; unavailable?: boolean }>("/api/auth/me");
+      if (res.status !== 200 || !res.body) throw new Error("me");
+      if (res.body.unavailable) {
+        // Keep whatever we knew; this is a server hiccup, not a sign-out.
+        setConfigured(true);
+        setStatus("error");
+        return;
+      }
       setConfigured(Boolean(res.body?.configured));
+      setStorageVariables(res.body?.storageVariables ?? []);
       setAccount(res.body?.signedIn ? res.body.account : null);
       accountRef.current = res.body?.signedIn ? res.body.account : null;
       setLastSyncedAt(readMeta().lastSyncedAt ?? null);
@@ -124,7 +168,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   // Local changes: mark dirty and push shortly after (batched).
   useEffect(() => {
     const onChange = () => {
-      writeMeta({ ...readMeta(), dirty: true });
+      writeMeta(withLocalChange(readMeta()));
       if (!accountRef.current) return;
       if (timer.current) window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => void syncNow(), 1500);
@@ -153,6 +197,14 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
           setMessage("Sync isn't switched on for this site yet.");
           return;
         }
+        if (options.status === 429) {
+          setMessage("Too many tries. Wait a few minutes, then try again.");
+          return;
+        }
+        if (options.status === 403) {
+          setMessage(kind === "register" ? "New accounts are closed on this site. Sign in with an existing passkey." : "This site refused the request. Reload and try again.");
+          return;
+        }
         if (options.status !== 200 || !options.body) throw new Error("options");
         const response =
           kind === "register"
@@ -173,29 +225,25 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
-    await api("/api/auth/logout", { method: "POST", body: "{}" });
-    writeMeta({ rev: 0, dirty: false });
-    setAccount(null);
-    accountRef.current = null;
-    setStatus("idle");
-    setLastSyncedAt(null);
-  }, []);
+    setMessage(null);
+    await api("/api/auth/logout", { method: "POST", body: "{}" }).catch(() => null);
+    forgetAccount();
+  }, [forgetAccount]);
 
   const deleteAccount = useCallback(async () => {
-    const res = await api("/api/auth/account", { method: "DELETE" });
-    if (res.status === 200) {
-      writeMeta({ rev: 0, dirty: false });
-      setAccount(null);
-      accountRef.current = null;
-      setStatus("idle");
-      setLastSyncedAt(null);
-      setMessage("Account and synced progress deleted. Your progress on this device is untouched.");
+    const res = await api("/api/auth/account", { method: "DELETE" }).catch(() => null);
+    if (res?.status === 200 || res?.status === 401) {
+      forgetAccount();
+      setMessage("Account and synced progress deleted, and every device signed out. Your progress on this device is untouched.");
+    } else {
+      setMessage("Couldn't delete the account. Check your connection and try again.");
     }
-  }, []);
+  }, [forgetAccount]);
 
   const value = useMemo<AccountValue>(
     () => ({
       configured,
+      storageVariables,
       signedIn: Boolean(account),
       status,
       lastSyncedAt,
@@ -207,7 +255,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       deleteAccount,
       syncNow,
     }),
-    [configured, account, status, lastSyncedAt, message, passkey, signOut, deleteAccount, syncNow],
+    [configured, storageVariables, account, status, lastSyncedAt, message, passkey, signOut, deleteAccount, syncNow],
   );
 
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
