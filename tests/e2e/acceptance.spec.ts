@@ -226,6 +226,21 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await expect(chapterList.getByText("Nothing in this chapter matches that filter.")).toBeVisible();
   });
 
+  test("played ahead: one tap marks every story mission before the one you're up to", async ({ page }) => {
+    await setup(page);
+    await page.goto("/catch-up?to=cp-214");
+    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/missions");
+    await expect(main(page).getByText("Afternoon Delight").first()).toBeVisible();
+    await main(page).getByRole("button", { name: "Done" }).first().click();
+    const chapterList = main(page).getByRole("region", { name: /Chapter 03 story/ });
+    await expect(chapterList.getByText(/^0 of 27 done$/)).toBeVisible();
+    await chapterList.getByRole("button", { name: "Played ahead? Catch up in one tap" }).click();
+    await chapterList.getByRole("button", { name: "I'm up to chapter 3 story mission 15" }).click();
+    await expect(chapterList.getByText(/^14 of 27 done$/)).toBeVisible();
+    await expect(page.getByText(/Marked 14 earlier missions done/)).toBeVisible();
+  });
+
   test("the old Strategy address lands on Missions", async ({ page }) => {
     await page.goto("/strategy");
     await expect(page).toHaveURL(/\/missions$/);

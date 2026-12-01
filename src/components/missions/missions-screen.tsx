@@ -59,6 +59,16 @@ export function MissionsScreen() {
   const upNext = story.filter(open);
   const roster = evaluation?.roster ?? [];
   const [filter, setFilter] = useState<RosterFilter>("all");
+  const { apply } = useGuide();
+  const { notify } = useActions();
+  // "I'm up to this one": every story mission before it is done (the player's word for it).
+  const catchUpTo = async (recordId: string) => {
+    const at = roster.findIndex((r) => r.recordId === recordId);
+    const ids = roster.slice(0, at).filter((r) => r.status !== "completed").map((r) => r.recordId);
+    if (ids.length === 0) return;
+    const ok = await apply({ type: "mark-records", recordIds: ids, mark: "complete", via: "journal" }, `Caught up: ${ids.length} story missions`);
+    if (ok) notify(`Marked ${ids.length} earlier mission${ids.length === 1 ? "" : "s"} done`, true);
+  };
   const chapters = [...new Set(roster.map((r) => r.chapter))].sort((a, b) => a - b);
   // Side missions in the engine's order: current chapter first, earlier leftovers after.
   const order = new Map((evaluation?.queue ?? []).map((q, i) => [q.recordId, i]));
@@ -134,6 +144,7 @@ export function MissionsScreen() {
                 current={c === chapter}
                 revealed={revealed}
                 filter={filter}
+                onCatchUp={catchUpTo}
               />
             ))}
           </div>
@@ -460,8 +471,12 @@ function Folded({ title, records, revealed }: { title: string; records: PublicGu
 }
 
 function ChapterGroup({
-  chapter, entries, current, revealed, filter,
-}: { chapter: number; entries: RosterEntry[]; current: boolean; revealed: RevealedTitles; filter: RosterFilter }) {
+  chapter, entries, current, revealed, filter, onCatchUp,
+}: {
+  chapter: number; entries: RosterEntry[]; current: boolean; revealed: RevealedTitles; filter: RosterFilter;
+  onCatchUp: (recordId: string) => Promise<void>;
+}) {
+  const [catchUp, setCatchUp] = useState(false);
   // Follows "you're here" until the player opens or closes it themselves.
   const [toggled, setToggled] = useState<boolean | null>(null);
   const open = toggled ?? current;
@@ -501,19 +516,45 @@ function ChapterGroup({
       </button>
       {open && (
         <ul className="rise-in mt-2 divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
+          {catchUp && (
+            <li className="bg-sea/10 p-3.5 text-[0.875rem] leading-snug text-ivory">
+              Find the mission your game lists as next and tap <span className="font-medium text-sea">I&apos;m up to this one</span>. Every story mission before it gets marked done.
+            </li>
+          )}
           {entries.map((entry, i) =>
-            matchesFilter(entry, filter) ? <RosterRow key={entry.recordId} entry={entry} index={i + 1} chapter={chapter} revealed={revealed} /> : null,
+            matchesFilter(entry, filter) ? (
+              <RosterRow
+                key={entry.recordId}
+                entry={entry}
+                index={i + 1}
+                chapter={chapter}
+                revealed={revealed}
+                onCatchUp={catchUp && entry.status !== "completed" ? async () => { await onCatchUp(entry.recordId); setCatchUp(false); } : undefined}
+              />
+            ) : null,
           )}
           {!entries.some((e) => matchesFilter(e, filter)) && (
             <li className="p-4 text-[0.875rem] text-ivory-3">Nothing in this chapter matches that filter.</li>
           )}
         </ul>
       )}
+      {open && entries.some((e) => e.status !== "completed") && (
+        <button
+          type="button"
+          aria-pressed={catchUp}
+          onClick={() => setCatchUp((v) => !v)}
+          className="tap mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl text-[0.875rem] font-medium text-sea hover:bg-panel/60"
+        >
+          {catchUp ? "Cancel" : "Played ahead? Catch up in one tap"}
+        </button>
+      )}
     </section>
   );
 }
 
-function RosterRow({ entry, index, chapter, revealed }: { entry: RosterEntry; index: number; chapter: number; revealed: RevealedTitles }) {
+function RosterRow({
+  entry, index, chapter, revealed, onCatchUp,
+}: { entry: RosterEntry; index: number; chapter: number; revealed: RevealedTitles; onCatchUp?: () => void }) {
   const { mark, openRecord } = useActions();
   const done = entry.status === "completed";
   const title = revealed.titles[entry.recordId];
@@ -568,7 +609,18 @@ function RosterRow({ entry, index, chapter, revealed }: { entry: RosterEntry; in
           </span>
         </span>
       </button>
-      {hiddenName && <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />}
+      {onCatchUp ? (
+        <button
+          type="button"
+          onClick={onCatchUp}
+          aria-label={`I'm up to chapter ${chapter} story mission ${index}`}
+          className="tap mr-2 inline-flex min-h-11 shrink-0 items-center rounded-full bg-sea px-3 text-[0.8125rem] font-medium text-ink hover:bg-sea-deep"
+        >
+          I&apos;m up to this one
+        </button>
+      ) : (
+        hiddenName && <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />
+      )}
     </li>
   );
 }
