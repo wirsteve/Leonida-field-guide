@@ -8,8 +8,8 @@ import { cx } from "@/components/ui/cx";
 const TABS = [
   { href: "/", label: "Home", icon: Home },
   { href: "/missions", label: "Missions", icon: ListChecks },
-  { href: "/money", label: "Money", icon: Wallet },
   { href: "/explore", label: "Explore", icon: Compass },
+  { href: "/money", label: "Money", icon: Wallet },
   { href: "/journal", label: "Journal", icon: NotebookPen },
 ] as const;
 
