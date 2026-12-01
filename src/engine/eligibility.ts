@@ -66,6 +66,8 @@ export function eligibleGuide(dataset: GuideDataset, snapshot: ProgressSnapshot)
       prep: content.prep ?? [],
       approach: content.approach ?? [],
       hints: content.hints ?? [],
+      playAs: content.playAs,
+      contact: nameWithheld ? undefined : content.contact,
       saveBeforeStarting: verified && !!content.saveBeforeStarting,
       lastChance: false,
       missable: verified ? record.missable : "unknown",

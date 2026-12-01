@@ -109,6 +109,14 @@ export interface PublicContent {
   prep?: string[];
   approach?: string[];
   hints?: string[];
+  /** Story missions: who the player controls. Safe before starting (the neutral label already says it). */
+  playAs?: PlayAs;
+  /**
+   * Story missions: the contact the job comes from (short display name). Projected
+   * only when the mission's name is (a completed mission, or one safe by name), and
+   * returned by the reveal endpoint alongside the title.
+   */
+  contact?: string;
   /** Shown only while the record is in a last-chance window. Must not explain why. */
   lastChanceCopy?: string;
   /** Recommend a separate manual save before starting (story missions mostly). */
@@ -132,6 +140,8 @@ export interface RestrictedResearch {
   /** Conflicting-source description, if any. */
   conflicts?: string;
 }
+
+export type PlayAs = "Jason" | "Lucia" | "Both";
 
 export interface GuideRecord {
   id: RecordId;

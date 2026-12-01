@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BookOpenCheck, Check, ChevronDown, ChevronRight, Eye, Lightbulb, Lock, Save, Trophy } from "lucide-react";
-import type { GuideEvaluation, PublicGuideRecord, RosterEntry } from "@/contracts";
+import type { GuideEvaluation, PlayAs, PublicGuideRecord, RosterEntry } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { isFun } from "@/components/guide/labels";
 import { ReadinessPanel } from "@/components/home/readiness-panel";
@@ -21,6 +21,23 @@ export function storyChapter(record: Pick<PublicGuideRecord, "id" | "kind">): nu
 }
 
 const LONG_HAUL = new Set<string>(["collectible-set", "achievement"]);
+
+type RosterFilter = "all" | "todo" | "done" | PlayAs;
+const FILTERS: { id: RosterFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "todo", label: "To do" },
+  { id: "done", label: "Done" },
+  { id: "Jason", label: "Jason" },
+  { id: "Lucia", label: "Lucia" },
+  { id: "Both", label: "Together" },
+];
+
+function matchesFilter(entry: RosterEntry, filter: RosterFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "todo") return entry.status !== "completed";
+  if (filter === "done") return entry.status === "completed";
+  return entry.playAs === filter;
+}
 const open = (r: PublicGuideRecord) => r.status === "available" || r.status === "unsure";
 const hasGuide = (r: PublicGuideRecord) => (r.prep?.length ?? 0) + (r.approach?.length ?? 0) + (r.hints?.length ?? 0) > 0;
 
@@ -41,6 +58,7 @@ export function MissionsScreen() {
   const story = records.filter((r) => r.kind === "story-mission");
   const upNext = story.filter(open);
   const roster = evaluation?.roster ?? [];
+  const [filter, setFilter] = useState<RosterFilter>("all");
   const chapters = [...new Set(roster.map((r) => r.chapter))].sort((a, b) => a - b);
   // Side missions in the engine's order: current chapter first, earlier leftovers after.
   const order = new Map((evaluation?.queue ?? []).map((q, i) => [q.recordId, i]));
@@ -91,6 +109,22 @@ export function MissionsScreen() {
           <p className="-mt-1 mb-3 text-[0.8125rem] leading-snug text-ivory-3">
             Every story mission in the game, by chapter. Tick any you&apos;ve played, and the missions it depends on tick too. Titles you haven&apos;t reached stay hidden until you tap Reveal.
           </p>
+          <div role="group" aria-label="Filter story missions" className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+            {FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={filter === f.id}
+                onClick={() => setFilter(f.id)}
+                className={cx(
+                  "tap min-h-11 shrink-0 rounded-full px-4 text-[0.875rem]",
+                  filter === f.id ? "bg-ivory text-ink" : "border border-rule bg-panel/50 text-ivory-2 hover:bg-panel",
+                )}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
           <div className="space-y-2">
             {chapters.map((c) => (
               <ChapterGroup
@@ -99,6 +133,7 @@ export function MissionsScreen() {
                 entries={roster.filter((r) => r.chapter === c)}
                 current={c === chapter}
                 revealed={revealed}
+                filter={filter}
               />
             ))}
           </div>
@@ -154,7 +189,7 @@ function AlsoOpen({ records }: { records: PublicGuideRecord[] }) {
             >
               <span className="size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
               <span className="min-w-0 flex-1 truncate text-[0.95rem] text-ivory">{r.nameWithheld ? stripWho(r.name) : r.name}</span>
-              {r.nameWithheld && <WhoBadge label={r.name} />}
+              <PlayChip playAs={r.playAs} label={r.name} />
               <span className="inline-flex items-center gap-1 text-[0.8125rem] text-gold">
                 <Lightbulb size={14} aria-hidden /> {hasGuide(r) ? "Guide" : "Details"}
               </span>
@@ -166,16 +201,21 @@ function AlsoOpen({ records }: { records: PublicGuideRecord[] }) {
   );
 }
 
-function WhoBadge({ label }: { label: string }) {
-  const who = whoOf(label);
+const PLAY_STYLE: Record<PlayAs, string> = {
+  Jason: "bg-sea/15 text-sea ring-sea/30",
+  Lucia: "bg-coral/15 text-coral ring-coral/30",
+  Both: "bg-gold/15 text-gold ring-gold/30",
+};
+
+/** Who you play as: Jason, Lucia or both, as a coloured chip. */
+function PlayChip({ playAs, label }: { playAs?: PlayAs; label?: string }) {
+  const who: PlayAs | undefined =
+    playAs ?? (label ? ({ J: "Jason", L: "Lucia", "J+L": "Both" } as const)[whoOf(label)?.short as "J" | "L" | "J+L"] : undefined);
   if (!who) return null;
   return (
-    <span
-      title={who.long}
-      className="inline-grid h-6 min-w-6 shrink-0 place-items-center rounded-full bg-ivory/10 px-1.5 font-[family-name:var(--font-display)] text-[0.75rem] font-semibold tracking-wide text-ivory-2"
-    >
-      <span aria-hidden>{who.short}</span>
-      <span className="sr-only">Playing as {who.long}</span>
+    <span className={cx("inline-flex h-5 shrink-0 items-center rounded-full px-2 text-[0.6875rem] font-semibold uppercase tracking-wider ring-1 ring-inset", PLAY_STYLE[who])}>
+      <span className="sr-only">Play as </span>
+      {who === "Both" ? "Both" : who}
     </span>
   );
 }
@@ -294,10 +334,11 @@ function UpNextCard({ record }: { record: PublicGuideRecord }) {
           Next job
         </p>
         <button type="button" onClick={() => openRecord(record.id)} className="tap mt-2 block w-full text-left">
-          <span className="flex items-center gap-2">
+          <span className="flex flex-wrap items-center gap-2">
             <span className="headline text-[1.5rem] leading-tight text-ivory">{record.nameWithheld ? stripWho(record.name) : record.name}</span>
-            {record.nameWithheld && <WhoBadge label={record.name} />}
+            <PlayChip playAs={record.playAs} label={record.name} />
           </span>
+          {record.contact && <span className="mt-1 block text-[0.875rem] text-ivory-2">For {record.contact}</span>}
           {firstPrep ? (
             <span className="mt-2 flex gap-2 text-[0.9rem] leading-relaxed text-ivory-2">
               <BookOpenCheck size={16} className="mt-1 shrink-0 text-gold" aria-hidden />
@@ -419,8 +460,8 @@ function Folded({ title, records, revealed }: { title: string; records: PublicGu
 }
 
 function ChapterGroup({
-  chapter, entries, current, revealed,
-}: { chapter: number; entries: RosterEntry[]; current: boolean; revealed: RevealedTitles }) {
+  chapter, entries, current, revealed, filter,
+}: { chapter: number; entries: RosterEntry[]; current: boolean; revealed: RevealedTitles; filter: RosterFilter }) {
   // Follows "you're here" until the player opens or closes it themselves.
   const [toggled, setToggled] = useState<boolean | null>(null);
   const open = toggled ?? current;
@@ -460,9 +501,12 @@ function ChapterGroup({
       </button>
       {open && (
         <ul className="rise-in mt-2 divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
-          {entries.map((entry, i) => (
-            <RosterRow key={entry.recordId} entry={entry} index={i + 1} chapter={chapter} revealed={revealed} />
-          ))}
+          {entries.map((entry, i) =>
+            matchesFilter(entry, filter) ? <RosterRow key={entry.recordId} entry={entry} index={i + 1} chapter={chapter} revealed={revealed} /> : null,
+          )}
+          {!entries.some((e) => matchesFilter(e, filter)) && (
+            <li className="p-4 text-[0.875rem] text-ivory-3">Nothing in this chapter matches that filter.</li>
+          )}
         </ul>
       )}
     </section>
@@ -475,6 +519,7 @@ function RosterRow({ entry, index, chapter, revealed }: { entry: RosterEntry; in
   const title = revealed.titles[entry.recordId];
   const name = title ?? entry.label;
   const hiddenName = entry.nameWithheld && !title;
+  const contact = entry.contact ?? revealed.contacts[entry.recordId];
   // A withheld title shows as "Story mission" plus who you play as.
   const shown = hiddenName ? stripWho(entry.label) : name;
   return (
@@ -506,18 +551,21 @@ function RosterRow({ entry, index, chapter, revealed }: { entry: RosterEntry; in
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2">
             <span className={cx("truncate text-[0.975rem]", done ? "text-ivory-2" : entry.status === "upcoming" ? "text-ivory-3" : "text-ivory")}>{shown}</span>
-            {hiddenName && <WhoBadge label={entry.label} />}
+            <PlayChip playAs={entry.playAs} label={entry.label} />
           </span>
-          {entry.status === "available" && (
-            <span className="mt-0.5 flex items-center gap-1.5 text-[0.75rem] text-gold">
-              <span className="size-1.5 rounded-full bg-gold" aria-hidden /> Available now
-            </span>
-          )}
-          {entry.status === "upcoming" && (
-            <span className="mt-0.5 flex items-center gap-1 text-[0.75rem] text-ivory-3">
-              <Lock size={11} aria-hidden /> Not reached yet
-            </span>
-          )}
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.75rem]">
+            {contact && <span className="text-ivory-2">For {contact}</span>}
+            {entry.status === "available" && (
+              <span className="flex items-center gap-1.5 text-gold">
+                <span className="size-1.5 rounded-full bg-gold" aria-hidden /> Available now
+              </span>
+            )}
+            {entry.status === "upcoming" && (
+              <span className="flex items-center gap-1 text-ivory-3">
+                <Lock size={11} aria-hidden /> Not reached yet
+              </span>
+            )}
+          </span>
         </span>
       </button>
       {hiddenName && <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />}

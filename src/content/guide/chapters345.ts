@@ -54,7 +54,8 @@ function mission(
 
 function withLabel(record: GuideRecord, who: Who): GuideRecord {
   const label = who === "both" ? "Story mission (together)" : `Story mission (${who})`;
-  return { ...record, public: { ...record.public, neutralLabel: label } };
+  const playAs = who === "both" ? "Both" : who;
+  return { ...record, public: { ...record.public, neutralLabel: label, playAs } };
 }
 
 const CH2_LAST = "story-215";

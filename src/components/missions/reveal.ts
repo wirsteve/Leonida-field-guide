@@ -5,11 +5,12 @@ import { useGuide } from "@/components/guide/guide-provider";
 import { guideClient } from "@/components/guide/guide-client";
 
 const KEY = "lfg:revealed-titles:v1";
+const CONTACT_KEY = "lfg:revealed-contacts:v1";
 
-function load(): Record<string, string> {
+function load(key = KEY): Record<string, string> {
   if (typeof window === "undefined") return {};
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as Record<string, string>) : {};
   } catch {
     return {};
@@ -23,7 +24,8 @@ function load(): Record<string, string> {
  */
 export function useRevealedTitles() {
   const { snapshot } = useGuide();
-  const [titles, setTitles] = useState<Record<string, string>>(load);
+  const [titles, setTitles] = useState<Record<string, string>>(() => load(KEY));
+  const [contacts, setContacts] = useState<Record<string, string>>(() => load(CONTACT_KEY));
   const [pending, setPending] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
 
@@ -33,10 +35,21 @@ export function useRevealedTitles() {
       setPending(recordId);
       setFailed(null);
       try {
-        const { name } = await guideClient.reveal(snapshot, recordId);
+        const { name, contact } = await guideClient.reveal(snapshot, recordId);
         if (!name) {
           setFailed(recordId);
           return;
+        }
+        if (contact) {
+          setContacts((prev) => {
+            const next = { ...prev, [recordId]: contact };
+            try {
+              window.localStorage.setItem(CONTACT_KEY, JSON.stringify(next));
+            } catch {
+              // Storage blocked: keep it for this session.
+            }
+            return next;
+          });
         }
         setTitles((prev) => {
           const next = { ...prev, [recordId]: name };
@@ -56,7 +69,7 @@ export function useRevealedTitles() {
     [snapshot],
   );
 
-  return { titles, reveal, pending, failed };
+  return { titles, contacts, reveal, pending, failed };
 }
 
 export type RevealedTitles = ReturnType<typeof useRevealedTitles>;
