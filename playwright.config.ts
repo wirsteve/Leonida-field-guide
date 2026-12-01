@@ -20,7 +20,8 @@ export default defineConfig({
   webServer: LIVE
     ? undefined
     : {
-        command: `npm run start -- -p ${PORT}`,
+        // In-memory accounts store so login + sync can be tested end to end.
+        command: `LFG_MEMORY_KV=1 npm run start -- -p ${PORT}`,
         port: PORT,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

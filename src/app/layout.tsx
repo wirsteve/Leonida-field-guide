@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Fraunces, Inter } from "next/font/google";
 import { GuideProvider } from "@/components/guide/guide-provider";
 import { ActionsProvider } from "@/components/shell/actions-provider";
+import { AccountProvider } from "@/components/account/sync-provider";
 import { ServiceWorkerRegister } from "@/components/shell/sw-register";
 import { TabBar } from "@/components/shell/tab-bar";
 import "./globals.css";
@@ -55,11 +56,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${fraunces.variable} ${barlow.variable} ${inter.variable} antialiased`}>
       <body>
         <GuideProvider>
+          <AccountProvider>
           <ActionsProvider>
             <div className="min-h-dvh">{children}</div>
             <TabBar />
             <ServiceWorkerRegister />
           </ActionsProvider>
+          </AccountProvider>
         </GuideProvider>
       </body>
     </html>

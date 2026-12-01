@@ -5,6 +5,9 @@ import type { EvaluateResponse, PlayerState, ProgressSnapshot, ProgressStore, Pr
 import { createProgressStore, toProgressSnapshot } from "@/persistence";
 import { coversSnapshot, guideClient, readCachedEvaluation, snapshotKey, writeCachedEvaluation, type CachedEvaluation } from "./guide-client";
 
+/** Fired after the player changes progress on this device (sync listens for it). */
+export const LOCAL_CHANGE = "lfg:local-change";
+
 export type EvaluationStatus = "loading" | "fresh" | "stale" | "offline-empty" | "error";
 
 interface GuideContextValue {
@@ -100,6 +103,7 @@ export function GuideProvider({ children }: { children: React.ReactNode }) {
   const apply = useCallback(async (update: ProgressUpdate, label: string) => {
     try {
       setState(await store.apply(update, label));
+      window.dispatchEvent(new CustomEvent(LOCAL_CHANGE));
       return true;
     } catch {
       setStorageError("That change couldn't be saved. Try again.");
@@ -110,6 +114,7 @@ export function GuideProvider({ children }: { children: React.ReactNode }) {
   const undo = useCallback(async () => {
     try {
       setState(await store.undo());
+      window.dispatchEvent(new CustomEvent(LOCAL_CHANGE));
       return true;
     } catch {
       setStorageError("Undo couldn't be saved. Try again.");

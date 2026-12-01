@@ -27,13 +27,14 @@ function parseBackup(file: unknown) {
 
 const invalidBackup = "The backup is corrupted or uses an unsupported format.";
 
-export function createProgressStore(): ProgressStore {
+/** `databaseName` lets tests run several isolated "devices"; the app always uses the default. */
+export function createProgressStore(databaseName = "leonida-field-guide"): ProgressStore {
   let connection: Promise<IDBPDatabase<ProgressDatabase>> | undefined;
   const listeners = new Set<(state: PlayerState) => void>();
   const now = () => new Date().toISOString();
 
   function database() {
-    connection ??= openDB<ProgressDatabase>("leonida-field-guide", 1, {
+    connection ??= openDB<ProgressDatabase>(databaseName, 1, {
       upgrade(db) { db.createObjectStore("progress"); },
       blocking(_current, _next, event) {
         (event.target as IDBDatabase).close();

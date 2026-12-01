@@ -79,3 +79,8 @@ Research → `docs/research/` notes (sources, dates, confidence) → authored `G
 - `src/app/manifest.ts` and the icons in `public/icons/` make the app installable from Safari (Share → Add to Home Screen).
 - `viewport-fit=cover` plus `env(safe-area-inset-*)` handle the notch and the home indicator.
 - A minimal service worker (added with the full UI) caches the app shell only. It never clears IndexedDB, so updates can't erase progress.
+
+## Accounts and sync (optional)
+- Passkey login (`src/server/account/http.ts`, `@simplewebauthn/server`). Sessions are random tokens in an httpOnly cookie. The store is Upstash Redis when connected, in-memory for tests (`LFG_MEMORY_KV=1`), and otherwise off.
+- Sync stores the player's backup document with a revision (`GET`/`PUT /api/sync`, compare-and-set). The client (`components/account/sync-engine.ts`, `sync-plan.ts`) pulls on open and focus, and pushes after changes. It takes the server copy when it has no unsynced changes, and merges otherwise.
+- The spoiler boundary is unchanged: synced data is the player's own progress (record ids, notes, cash). Guide content still only flows through the filtered guide API.
