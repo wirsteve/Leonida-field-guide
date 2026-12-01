@@ -194,7 +194,10 @@ export function evaluateGuide(dataset: GuideDataset, reported: ProgressSnapshot)
     contractVersion: CONTRACT_VERSION, contentVersion: dataset.contentVersion, generatedAt: new Date().toISOString(),
     stage, records, areas, queue, roster, nextBestMove: queue.find(item => item.priority !== "wait") ?? null,
     readiness: { status, headline, blocking, verification, detail: dataset.coverageNote },
-    money: adviseMoney(entries.filter(entry => entry.available).map(entry => entry.projected), snapshot), strategy: { stage, sections },
+    money: adviseMoney(
+      entries.filter(entry => entry.available).map(entry => entry.projected), snapshot,
+      new Set(entries.filter(({ record }) => stale(record)).map(({ record }) => record.id)),
+    ), strategy: { stage, sections },
     explore: explore?.recordId ? { recordId: explore.recordId, title: explore.title, body: explore.body } : null,
     coverageNote: dataset.coverageNote,
     progress: {

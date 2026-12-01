@@ -22,16 +22,24 @@ export interface CashStep {
  * first (best value first), then a repeatable earner to close any gap.
  * Uses the LOW end of each documented payout so the plan doesn't overpromise.
  */
-export function buildCashPlan(records: PublicGuideRecord[], gap: number): { steps: CashStep[]; covered: number } {
+export function buildCashPlan(
+  records: PublicGuideRecord[],
+  gap: number,
+  /** The engine's money ranking (best first). Unranked records sort after, by payout. */
+  rank: readonly string[] = [],
+): { steps: CashStep[]; covered: number } {
+  const position = new Map(rank.map((id, i) => [id, i]));
+  const byRank = (a: PublicGuideRecord, b: PublicGuideRecord) =>
+    (position.get(a.id) ?? Infinity) - (position.get(b.id) ?? Infinity) || b.money!.payout!.min - a.money!.payout!.min;
   const open = records.filter(
     (r) => (r.status === "available" || r.status === "unsure") && r.money?.payout && r.money.payout.min > 0 && r.timing !== "later-better",
   );
   const oneOffs = open
     .filter((r) => r.money!.repeatability === "one-time" || r.money!.repeatability === "limited")
-    .sort((a, b) => (b.money!.efficiency ?? 0) - (a.money!.efficiency ?? 0) || b.money!.payout!.min - a.money!.payout!.min);
+    .sort(byRank);
   const repeatables = open
     .filter((r) => r.money!.repeatability === "repeatable" || r.money!.repeatability === "cooldown")
-    .sort((a, b) => (b.money!.efficiency ?? 0) - (a.money!.efficiency ?? 0) || b.money!.payout!.min - a.money!.payout!.min);
+    .sort(byRank);
 
   const steps: CashStep[] = [];
   let covered = 0;

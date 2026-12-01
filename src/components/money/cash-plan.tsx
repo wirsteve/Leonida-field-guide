@@ -16,7 +16,10 @@ export function CashPlan({ evaluation, target, compact = false }: { evaluation: 
   const { openRecord, openCash, notify } = useActions();
   const cash = state?.cash.amount ?? null;
   const gap = cash === null ? target : Math.max(0, target - cash);
-  const plan = useMemo(() => buildCashPlan(evaluation.records, gap), [evaluation.records, gap]);
+  const plan = useMemo(
+    () => buildCashPlan(evaluation.records, gap, evaluation.money.methodIds),
+    [evaluation.records, evaluation.money.methodIds, gap],
+  );
   const goalSet = state?.cash.target === target;
 
   return (
