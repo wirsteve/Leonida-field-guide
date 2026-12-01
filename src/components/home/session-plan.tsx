@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookOpen, Coffee, Flame, Lightbulb, Shuffle, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Coffee, Flame, Gamepad2, Lightbulb, Shuffle, Sparkles } from "lucide-react";
 import type { GuideEvaluation, PlayerState, PublicGuideRecord } from "@/contracts";
 import { planSession, storyStreak } from "./session";
 
@@ -76,6 +77,14 @@ export function SessionPlanCard({ evaluation, state }: { evaluation: GuideEvalua
             ) : null,
           )}
         </ul>
+        {plan.story && (
+          <Link
+            href="/play"
+            className="tap mt-3 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-coral text-[0.95rem] font-medium text-ink hover:bg-coral-deep"
+          >
+            <Gamepad2 size={18} aria-hidden /> Playing now? Open Play mode
+          </Link>
+        )}
       </div>
     </section>
   );

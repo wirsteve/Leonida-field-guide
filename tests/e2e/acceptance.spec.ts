@@ -272,6 +272,25 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await expect(main(page).getByRole("region", { name: "Revealed titles" })).toHaveCount(0);
   });
 
+  test("Play mode: big-text guide for the mission you're on, and Done moves to the next", async ({ page }) => {
+    await setup(page);
+    await page.goto("/catch-up?to=cp-214");
+    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/missions");
+    await expect(main(page).getByText("Afternoon Delight").first()).toBeVisible();
+    await main(page).getByRole("button", { name: "Done" }).first().click();
+    await expect(page.getByText(/Chapter 03 · Missions/)).toBeVisible();
+    await main(page).getByRole("link", { name: "Play mode" }).first().click();
+    await expect(page).toHaveURL(/\/play$/);
+    await expect(page.getByRole("link", { name: "Leave Play mode" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.getByRole("button", { name: "Show a hint" }).click();
+    await expect(page.getByText(/^Hint 1/)).toBeVisible();
+    await page.getByRole("button", { name: "Mission done" }).click();
+    await expect(page.getByText(/Marked complete/).first()).toBeVisible();
+    await expect(page.getByText(/^Hint 1/)).toHaveCount(0);
+  });
+
   test("the old Strategy address lands on Missions", async ({ page }) => {
     await page.goto("/strategy");
     await expect(page).toHaveURL(/\/missions$/);
@@ -342,6 +361,9 @@ test.describe("§14 journal", () => {
   test("notes, timeline with undo and backup export", async ({ page }) => {
     await setup(page);
     await page.goto("/journal");
+    const stats = main(page).getByRole("region", { name: "Your stats" });
+    await expect(stats.getByText(/^\d+ of 100 story missions$/)).toBeVisible();
+    await expect(stats.getByText("Days played")).toBeVisible();
     await page.getByLabel("New note").fill("Stash spot: behind the motel");
     await page.getByRole("button", { name: "Add note" }).click();
     await expect(page.getByText("Stash spot: behind the motel")).toBeVisible();
