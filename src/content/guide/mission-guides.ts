@@ -5,6 +5,7 @@ import ch3a from "./mission-guides/ch3a.json";
 import ch3b from "./mission-guides/ch3b.json";
 import ch4a from "./mission-guides/ch4a.json";
 import ch45 from "./mission-guides/ch45.json";
+import contacts from "./mission-guides/contacts.json";
 
 /**
  * Researched, spoiler-free mission guides (SERVER-ONLY).
@@ -29,8 +30,32 @@ interface GuideEntry {
 const ENTRIES: GuideEntry[] = [...ch3a, ...ch3b, ...ch4a, ...ch45] as GuideEntry[];
 export const MISSION_GUIDES = new Map(ENTRIES.map((g) => [g.id, g]));
 
-/** Attaches a researched guide to its story mission. Records without one pass through untouched. */
-export function withMissionGuide(record: GuideRecord): GuideRecord {
+interface ContactEntry {
+  id: string;
+  contact: string | null;
+  playAs: "Jason" | "Lucia" | "Both";
+}
+const CONTACTS = new Map((contacts as ContactEntry[]).map((c) => [c.id, c]));
+
+/**
+ * Who the job is for and who you play as (researched for every story mission).
+ * The neutral label for withheld titles follows `playAs`, so the two always agree.
+ */
+function withContact(record: GuideRecord): GuideRecord {
+  const c = CONTACTS.get(record.id);
+  if (!c) return record;
+  const label = record.public.neutralLabel?.startsWith("Story mission")
+    ? c.playAs === "Both" ? "Story mission (together)" : `Story mission (${c.playAs})`
+    : record.public.neutralLabel;
+  return {
+    ...record,
+    public: { ...record.public, playAs: c.playAs, neutralLabel: label, ...(c.contact ? { contact: c.contact } : {}) },
+  };
+}
+
+/** Attaches researched guide data (contact, play-as, mission guide) to a story mission. */
+export function withMissionGuide(input: GuideRecord): GuideRecord {
+  const record = withContact(input);
   const g = MISSION_GUIDES.get(record.id);
   if (!g) return record;
   const prep = [...(g.prep ?? [])];

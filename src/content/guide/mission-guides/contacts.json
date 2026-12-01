@@ -1,0 +1,702 @@
+[
+  {
+    "id": "story-101",
+    "contact": "Story",
+    "playAs": "Lucia",
+    "confidence": "medium",
+    "source": "Game start; PPX lists giver as Lucia (no contact), GB has no page. PPX: played as Lucia"
+  },
+  {
+    "id": "story-102",
+    "contact": "Cal",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Cal; Jason only"
+  },
+  {
+    "id": "story-103",
+    "contact": "Jason",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB: self-started by Jason (no contact)"
+  },
+  {
+    "id": "story-104",
+    "contact": "Jason",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB: self-started by Jason (no contact)"
+  },
+  {
+    "id": "story-105",
+    "contact": "Brian",
+    "playAs": "Jason",
+    "confidence": "medium",
+    "source": "GB giver Brian; PPX lists Jason, subtitle 'Collect Brian's Rent'"
+  },
+  {
+    "id": "story-106",
+    "contact": "Cal",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Cal; Jason only"
+  },
+  {
+    "id": "story-107",
+    "contact": "Brian & Mandy",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB list Brian and Mandy; Jason only"
+  },
+  {
+    "id": "story-108",
+    "contact": "Brian",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Brian; Jason only"
+  },
+  {
+    "id": "story-109",
+    "contact": "Kenton",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX 'Kenton Rees', GB 'Kenton'; Jason only"
+  },
+  {
+    "id": "story-110",
+    "contact": "Cal",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Cal (PPX body says text from 'Kyle', likely typo)"
+  },
+  {
+    "id": "story-111",
+    "contact": "Lucia",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia (pick her up); Jason only"
+  },
+  {
+    "id": "story-112",
+    "contact": "Lucia",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia (phone call); Jason only"
+  },
+  {
+    "id": "story-113",
+    "contact": "Donnie",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Donnie (phone call); Jason only"
+  },
+  {
+    "id": "story-114",
+    "contact": "Brian",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Brian; Jason only"
+  },
+  {
+    "id": "story-115",
+    "contact": "Brian & Donnie",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB: Brian calls, Donnie in person; Jason only"
+  },
+  {
+    "id": "story-116",
+    "contact": "Mattia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Mattia; GB both, PPX has Lucia sections"
+  },
+  {
+    "id": "story-117",
+    "contact": "Brian",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Brian; Jason only"
+  },
+  {
+    "id": "story-118",
+    "contact": "Brian",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Brian; Jason only"
+  },
+  {
+    "id": "story-119",
+    "contact": "Lucia",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia (phone call); Jason only"
+  },
+  {
+    "id": "story-120",
+    "contact": "Lucia & Mattia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB list Lucia and Mattia; Jason then switches to Lucia"
+  },
+  {
+    "id": "story-121",
+    "contact": "Lucia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia (story continuation); Lucia only"
+  },
+  {
+    "id": "story-122",
+    "contact": "Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia; mostly Lucia, Jason shoots from wheelchair/ambulance"
+  },
+  {
+    "id": "story-201",
+    "contact": "Lucia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia; Lucia only"
+  },
+  {
+    "id": "story-202",
+    "contact": "Lucia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia; Lucia only"
+  },
+  {
+    "id": "story-203",
+    "contact": "Linda",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Linda (motel manager); Lucia only"
+  },
+  {
+    "id": "story-204",
+    "contact": "Jason & Lucia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason/Lucia; played as Lucia"
+  },
+  {
+    "id": "story-205",
+    "contact": "Linda",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Linda; Lucia only"
+  },
+  {
+    "id": "story-206",
+    "contact": "Vicki",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Vicki; Lucia only"
+  },
+  {
+    "id": "story-207",
+    "contact": "Moses",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Moses; Lucia only"
+  },
+  {
+    "id": "story-208",
+    "contact": "Lucia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB: self-started by Lucia (no contact)"
+  },
+  {
+    "id": "story-209",
+    "contact": "Lucia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB: self-started by Lucia (no contact)"
+  },
+  {
+    "id": "story-210",
+    "contact": "Moses",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Moses; Lucia only"
+  },
+  {
+    "id": "story-211",
+    "contact": "Dunk",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Dunk; Lucia only"
+  },
+  {
+    "id": "story-212",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX+GB giver Jason/Lucia; G8 has Jason-controlled robberies, GB lists Lucia only"
+  },
+  {
+    "id": "story-213",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason/Lucia; both together"
+  },
+  {
+    "id": "story-214",
+    "contact": "Vicki",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Vicki (group call); both played"
+  },
+  {
+    "id": "story-215",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason & Lucia; both played"
+  },
+  {
+    "id": "story-301",
+    "contact": "Story",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX: auto-starts after Checking Out; GB no giver. GB both, G8 icon Jason"
+  },
+  {
+    "id": "story-302",
+    "contact": "Dre'Quan",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX ('Dre'Quen' typo)+GB giver Dre'Quan; Jason only"
+  },
+  {
+    "id": "story-303",
+    "contact": "Brian",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Brian (map label 'Meet Brian & Lori'); both"
+  },
+  {
+    "id": "story-304",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason/Lucia (no contact); both"
+  },
+  {
+    "id": "story-305",
+    "contact": "Mia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Mia Caminos; Lucia only"
+  },
+  {
+    "id": "story-306",
+    "contact": "Mia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Mia; Lucia only"
+  },
+  {
+    "id": "story-307",
+    "contact": "Tyrone",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Tyrone; Jason only"
+  },
+  {
+    "id": "story-308",
+    "contact": "Lorena",
+    "playAs": "Lucia",
+    "confidence": "medium",
+    "source": "PPX giver Lorena, started by Lucia; GB lists no giver"
+  },
+  {
+    "id": "story-309",
+    "contact": "Raul",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; Lucia only"
+  },
+  {
+    "id": "story-310",
+    "contact": "Lorena",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX giver Lorena; either character can send it; GB lists no giver"
+  },
+  {
+    "id": "story-311",
+    "contact": "Dre'Quan",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Dre'Quan; both"
+  },
+  {
+    "id": "story-312",
+    "contact": "Boobie",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Boobie; Jason only"
+  },
+  {
+    "id": "story-313",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; both"
+  },
+  {
+    "id": "story-314",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX giver Jason/Lucia (auto-starts at apartment); GB no giver; both"
+  },
+  {
+    "id": "story-315",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; separate Jason and Lucia strands"
+  },
+  {
+    "id": "story-316",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; both together"
+  },
+  {
+    "id": "story-317",
+    "contact": "Randy",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Randy; GB both, PPX either character"
+  },
+  {
+    "id": "story-318",
+    "contact": "Dre'Quan",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Dre'Quan; Jason only"
+  },
+  {
+    "id": "story-319",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; both"
+  },
+  {
+    "id": "story-320",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; both"
+  },
+  {
+    "id": "story-321",
+    "contact": "Brian",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Brian; both"
+  },
+  {
+    "id": "story-322",
+    "contact": "Andrea",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX+GB giver Andrea; starts as Lucia, PPX body switches to Jason; GB both"
+  },
+  {
+    "id": "story-323",
+    "contact": "Nicole",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Nicole (Park); both"
+  },
+  {
+    "id": "story-324",
+    "contact": "Dre'Quan",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Dre'Quan; GB+G8 Lucia, PPX body Lucia"
+  },
+  {
+    "id": "story-325",
+    "contact": "Karim",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Karim; both"
+  },
+  {
+    "id": "story-326",
+    "contact": "Boobie",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Boobie; both (G8 icon Lucia)"
+  },
+  {
+    "id": "story-327",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; both"
+  },
+  {
+    "id": "story-401",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason/Lucia (story continuation); both"
+  },
+  {
+    "id": "story-402",
+    "contact": "Lucia",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Lucia; flashback played as Lucia"
+  },
+  {
+    "id": "story-403",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason/Lucia; both"
+  },
+  {
+    "id": "story-404",
+    "contact": "Santino",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Santino (concierge); both"
+  },
+  {
+    "id": "story-405",
+    "contact": "Valentina",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Valentina; both"
+  },
+  {
+    "id": "story-406",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; both"
+  },
+  {
+    "id": "story-407",
+    "contact": "Valentina",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Valentina; both"
+  },
+  {
+    "id": "story-408",
+    "contact": "Abe",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX giver Abe Gonzalez (text from his law group); either character pays; GB page 404"
+  },
+  {
+    "id": "story-409",
+    "contact": "Dre'Quan",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Dre'Quan; both"
+  },
+  {
+    "id": "story-410",
+    "contact": "Raul",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; Lucia only"
+  },
+  {
+    "id": "story-411",
+    "contact": "Nate",
+    "playAs": "Lucia",
+    "confidence": "medium",
+    "source": "PPX giver Nate; Lucia only; GB merges into Making Gainz"
+  },
+  {
+    "id": "story-412",
+    "contact": "Andrea",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Andrea; Jason only"
+  },
+  {
+    "id": "story-413",
+    "contact": "Dre'Quan",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Dre'Quan; Jason only"
+  },
+  {
+    "id": "story-414",
+    "contact": "Francisco",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX 'Francisco', GB 'Francisco \"Cisco\" Delgado'; Lucia only"
+  },
+  {
+    "id": "story-415",
+    "contact": "Nate",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Nate; Lucia only"
+  },
+  {
+    "id": "story-416",
+    "contact": "Andrea",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Andrea; both"
+  },
+  {
+    "id": "story-417",
+    "contact": "Andrés",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Andrés (de León); Jason only"
+  },
+  {
+    "id": "story-418",
+    "contact": "Dre'Quan",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Dre'Quan; Jason only"
+  },
+  {
+    "id": "story-419",
+    "contact": "Andrés",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Andrés; both"
+  },
+  {
+    "id": "story-420",
+    "contact": "Kordell",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX+GB giver Kordell; PPX starts as Lucia and switches to Jason; GB both"
+  },
+  {
+    "id": "story-421",
+    "contact": "Karim",
+    "playAs": "Jason",
+    "confidence": "medium",
+    "source": "PPX giver Karim, GB says Raul; Jason only"
+  },
+  {
+    "id": "story-422",
+    "contact": "Andrea",
+    "playAs": "Jason",
+    "confidence": "high",
+    "source": "PPX+GB giver Andrea; Jason only"
+  },
+  {
+    "id": "story-423",
+    "contact": "Kordell",
+    "playAs": "Lucia",
+    "confidence": "high",
+    "source": "PPX+GB giver Kordell; Lucia only"
+  },
+  {
+    "id": "story-424",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; GB both, PPX either character"
+  },
+  {
+    "id": "story-425",
+    "contact": "Dre'Quan",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Dre'Quan; both"
+  },
+  {
+    "id": "story-426",
+    "contact": "Raul",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Raul; both"
+  },
+  {
+    "id": "story-427",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason/Lucia (front-desk note); both"
+  },
+  {
+    "id": "story-428",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Jason/Lucia (story continuation); both"
+  },
+  {
+    "id": "story-501",
+    "contact": "Giorgio",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Giorgio (Gallo); both"
+  },
+  {
+    "id": "story-502",
+    "contact": "Giorgio",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Giorgio; both"
+  },
+  {
+    "id": "story-503",
+    "contact": "Vinny",
+    "playAs": "Lucia",
+    "confidence": "medium",
+    "source": "PPX+GB giver Vinny; PPX body Lucia only, GB lists both"
+  },
+  {
+    "id": "story-504",
+    "contact": "Mattia",
+    "playAs": "Jason",
+    "confidence": "medium",
+    "source": "PPX+GB giver Mattia; PPX body played as Jason (Lucia AI), GB lists both"
+  },
+  {
+    "id": "story-505",
+    "contact": "Vinny",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Vinny; both"
+  },
+  {
+    "id": "story-506",
+    "contact": "Abe",
+    "playAs": "Both",
+    "confidence": "high",
+    "source": "PPX+GB giver Abe; cutscene, both present"
+  },
+  {
+    "id": "story-507",
+    "contact": "Abe",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX giver Abe (map label 'Meet with Abe'), GB says Giorgio; both"
+  },
+  {
+    "id": "story-508",
+    "contact": "Jason & Lucia",
+    "playAs": "Both",
+    "confidence": "medium",
+    "source": "PPX giver Jason/Lucia (finale); GB no giver; both"
+  }
+]

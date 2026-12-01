@@ -25,7 +25,7 @@ const storyByName = new Map(
 );
 
 const dataset: GuideDataset = {
-  contentVersion: "2026.11.30-guides.1",
+  contentVersion: "2026.12.01-contacts.1",
   generatedOn: "2026-11-21",
   coverageNote:
     "Researched from guide pages checked on Nov 21, 2026, two days after launch. The whole story is covered, but sources still disagree on a few points, so the guide won't call anything fully safe yet.",
