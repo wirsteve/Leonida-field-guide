@@ -6,7 +6,7 @@ import { useActions } from "@/components/shell/actions-provider";
 import { Button } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/sheet";
 
-function parseAmount(text: string): number | null | "invalid" {
+export function parseAmount(text: string): number | null | "invalid" {
   const cleaned = text.replace(/[$,\s]/g, "");
   if (!cleaned) return null;
   if (!/^\d+$/.test(cleaned)) return "invalid";
@@ -29,11 +29,18 @@ export function CashSheet({ open, onClose }: { open: boolean; onClose: () => voi
       return;
     }
     let ok = true;
-    if (nextCash !== (state?.cash.amount ?? null)) ok = await apply({ type: "set-cash", amount: nextCash }, "Updated cash");
-    if (ok && nextTarget !== (state?.cash.target ?? null))
+    let changes = 0;
+    if (nextCash !== (state?.cash.amount ?? null)) {
+      ok = await apply({ type: "set-cash", amount: nextCash }, "Updated cash");
+      changes += 1;
+    }
+    if (ok && nextTarget !== (state?.cash.target ?? null)) {
       ok = await apply({ type: "set-cash-target", target: nextTarget }, "Updated savings goal");
+      changes += 1;
+    }
     if (ok) {
-      notify("Money updated", true);
+      // Undo reverts one event, so only offer it when exactly one thing changed.
+      if (changes > 0) notify("Money updated", changes === 1);
       onClose();
     }
   }

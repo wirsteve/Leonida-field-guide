@@ -11,6 +11,7 @@ import { SectionLabel, VerificationNote, formatCash, formatMinutes } from "@/com
 import { cx } from "@/components/ui/cx";
 import { isOutstanding } from "@/components/guide/labels";
 import { CashPlan, cashGoalOf } from "./cash-plan";
+import { FamilySavingsCard, GangHitsCard } from "./family-savings";
 
 const GRIND_COPY = {
   worthwhile: { title: "Grinding is worth it right now", tone: "text-gold" },
@@ -38,6 +39,8 @@ export function MoneyScreen() {
   const verdict = GRIND_COPY[money?.grind ?? "unknown"];
   // A story cash requirement the player can see takes precedence; otherwise the goal they set.
   const goalRecord = evaluation?.records.find((r) => cashGoalOf(r) !== null && isOutstanding(r));
+  const familyAccount = evaluation?.records.find((r) => r.id === "prep-family-savings");
+  const gangOps = evaluation?.records.find((r) => r.id === "c-gang-ops");
   const planTarget = (goalRecord ? cashGoalOf(goalRecord) : null) ?? money?.target ?? null;
 
   return (
@@ -77,6 +80,17 @@ export function MoneyScreen() {
           <p className={cx("mt-3 text-[0.9rem] font-medium", verdict.tone)}>{verdict.title}.</p>
         </div>
       </section>
+
+      {familyAccount && (
+        <div className="mt-5">
+          <FamilySavingsCard account={familyAccount} />
+        </div>
+      )}
+      {gangOps && (
+        <div className="mt-3">
+          <GangHitsCard record={gangOps} />
+        </div>
+      )}
 
       {evaluation && planTarget !== null && (
         <div className="mt-5">

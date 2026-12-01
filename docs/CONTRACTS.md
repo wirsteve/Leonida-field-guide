@@ -65,6 +65,8 @@ Input is a record id from suggestions, or free text. Output verdicts:
 - `GuideEvaluation.roster` lists **every** story mission in the game in story order, each with its chapter and a status: completed, available or upcoming. Upcoming entries carry neutral labels only. The owner asked to see every mission, so the roster deliberately reveals how many chapters and missions there are. It never reveals titles.
 - `POST /api/guide/reveal { snapshot, recordId }` returns one withheld title on an explicit tap. It answers for any story mission, or for a visible record shown as "Spoiler". Anything else returns `{ name: null }`, the same as an unknown id.
 - Marking a story mission complete implies its story prerequisites (see `withImpliedProgress`).
+- `RosterEntry.requires` lists the story missions an entry depends on, transitively. These are opaque roster ids that are already listed. The tracker's catch-up ticks exactly these, then offers to tick the other earlier missions too.
+- `ProgressUpdate` gained `set-family-savings` (client-only; `PlayerState.cash.familySavings` is optional and never sent to the server). A build older than this one can't read a timeline that contains it. The service worker replaces old builds on next launch.
 - `playAs` (Jason, Lucia or Both) is always safe, because the neutral label already says it. `contact` (who the job is for) follows the title: it's projected only when the name isn't withheld, and the reveal endpoint returns it with the title.
 
 ### Player marks

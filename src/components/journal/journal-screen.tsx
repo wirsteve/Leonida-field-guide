@@ -9,6 +9,7 @@ import { useActions } from "@/components/shell/actions-provider";
 import { PageHeader } from "@/components/shell/masthead";
 import { Button, Card, SectionLabel } from "@/components/ui/primitives";
 import { cx } from "@/components/ui/cx";
+import { useRevealedTitles } from "@/components/missions/reveal";
 
 export function JournalScreen() {
   const { evaluation, state } = useGuide();
@@ -41,6 +42,7 @@ export function JournalScreen() {
         <Link href="/onboarding" className="tap flex min-h-12 items-center rounded-2xl border border-rule bg-panel/60 px-4 text-[0.95rem] text-ivory hover:bg-panel-2">
           Re-run setup ({state?.onboarding.status === "complete" ? "done" : "not finished"})
         </Link>
+        <RehideTitles />
         <ResetProgress />
       </div>
     </main>
@@ -301,5 +303,26 @@ function ResetProgress() {
     >
       <RotateCcw size={16} aria-hidden /> {armed ? "Tap again to erase all progress" : "Erase all progress"}
     </button>
+  );
+}
+
+/** Spoiler control: titles revealed with "Reveal" can be hidden again here. */
+function RehideTitles() {
+  const { titles, hideAll } = useRevealedTitles();
+  const count = Object.keys(titles).length;
+  return (
+    <div className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-rule bg-panel/60 px-4">
+      <span className="text-[0.95rem] text-ivory">
+        Revealed titles <span className="text-ivory-3">({count})</span>
+      </span>
+      <button
+        type="button"
+        onClick={hideAll}
+        disabled={count === 0}
+        className="tap inline-flex min-h-11 items-center px-1 text-[0.875rem] font-medium text-sea disabled:text-ivory-3"
+      >
+        {count === 0 ? "None revealed" : "Hide all again"}
+      </button>
+    </div>
   );
 }

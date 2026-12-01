@@ -53,6 +53,7 @@ export function restorePrevious(state: PlayerState, previous: UndoValues, update
       state.cash.updatedAt = previous.cash.updatedAt;
     }
     if (update.type === "set-cash-target") state.cash.target = previous.cash.target;
+    if (update.type === "set-family-savings") state.cash.familySavings = previous.cash.familySavings ?? null;
   }
   if ("onboarding" in previous) state.onboarding = previous.onboarding;
   if ("note" in previous) {
@@ -102,6 +103,11 @@ export function applyUpdate(
       const count = Object.hasOwn(state.collectibles, update.setId) ? state.collectibles[update.setId] : 0;
       state.collectibles = { ...state.collectibles, [update.setId]: update.count };
       return { previous, inverse: [{ ...update, count }] };
+    }
+    case "set-family-savings": {
+      const previous = { cash: state.cash };
+      state.cash = { ...state.cash, familySavings: update.amount };
+      return { previous, inverse: [{ ...update, amount: previous.cash.familySavings ?? null }] };
     }
     case "set-cash":
     case "set-cash-target": {

@@ -100,6 +100,22 @@ describe("local progress store (synthetic progress)", () => {
     expect((await store.undo()).cash).toEqual({ amount: null, updatedAt: null, target: 200 });
   });
 
+  it("records Family Savings separately from cash, undoes it, and keeps it out of the server snapshot", async () => {
+    await store.apply({ type: "set-cash", amount: 900 }, "Cash");
+    const saved = await store.apply({ type: "set-family-savings", amount: 12000 }, "Family Savings");
+    expect(saved.cash).toMatchObject({ amount: 900, familySavings: 12000 });
+    expect(toProgressSnapshot(saved)).not.toHaveProperty("familySavings");
+    const updated = await store.apply({ type: "set-family-savings", amount: 15000 }, "Family Savings");
+    expect(updated.cash.familySavings).toBe(15000);
+    const undone = await store.undo();
+    expect(undone.cash).toMatchObject({ amount: 900, familySavings: 12000 });
+    // A backup round-trip keeps it.
+    const backup = await store.exportBackup();
+    await store.reset();
+    await store.importBackup(backup, "replace");
+    expect((await store.load()).cash.familySavings).toBe(12000);
+  });
+
   it("publishes state after a commit and reports failed writes as rejections", async () => {
     const changes: number[] = [];
     const unsubscribe = store.subscribe(state => changes.push(state.timeline.length));

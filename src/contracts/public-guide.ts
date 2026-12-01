@@ -198,6 +198,8 @@ export interface RosterEntry {
   playAs?: PlayAs;
   /** Who the job is for. Present only when the name itself isn't withheld. */
   contact?: string;
+  /** Story missions this one depends on (transitive, opaque ids from the roster). */
+  requires?: RecordId[];
 }
 
 export interface GuideEvaluation {

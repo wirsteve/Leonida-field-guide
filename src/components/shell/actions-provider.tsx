@@ -42,7 +42,7 @@ const MARK_VERB: Record<ProgressMark | "clear", string> = {
 };
 
 export function ActionsProvider({ children }: { children: React.ReactNode }) {
-  const { apply, undo } = useGuide();
+  const { apply, undo, state } = useGuide();
   const [sheet, setSheetState] = useState<SheetState>(null);
   // Bumped on every open so sheet contents remount with fresh state.
   const [openCount, setOpenCount] = useState(0);
@@ -63,11 +63,22 @@ export function ActionsProvider({ children }: { children: React.ReactNode }) {
 
   const mark = useCallback(
     async (record: Pick<PublicGuideRecord, "id" | "name">, value: ProgressMark | null) => {
+      // Shown as done only because a later mission implies it: there's no stored mark to clear,
+      // and an Undo here would revert some unrelated earlier change.
+      if (value === null && state && !state.marks[record.id]) {
+        notify("Ticked automatically because a later mission needs it. Untick that one instead.", false);
+        return;
+      }
+      // A view still refreshing can show a record that was just marked: don't write it twice.
+      if (value !== null && state?.marks[record.id]?.mark === value) {
+        notify(`Already ${value === "complete" ? "done" : MARK_VERB[value].toLowerCase()} · ${record.name}`, false);
+        return;
+      }
       const verb = MARK_VERB[value ?? "clear"];
       const ok = await apply({ type: "mark-record", recordId: record.id, mark: value, via: "home" }, `${verb}: ${record.name}`);
       if (ok) notify(`${verb} · ${record.name}`, true);
     },
-    [apply, notify],
+    [apply, notify, state],
   );
 
   const value = useMemo<ActionsValue>(

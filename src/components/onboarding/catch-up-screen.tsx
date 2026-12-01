@@ -29,6 +29,10 @@ export function CatchUpScreen() {
         setFailed(true);
         return;
       }
+      // Onboarding first, the marks last: Undo reverts the most recent event, which should be the catch-up itself.
+      if (state.onboarding.status !== "complete") {
+        await apply({ type: "set-onboarding", status: "complete", reportedMilestone: checkpoint.label }, "Finished setup");
+      }
       const ok = await apply(
         { type: "mark-records", recordIds: checkpoint.storyIds, mark: "complete", via: "onboarding" },
         checkpoint.label,
@@ -36,9 +40,6 @@ export function CatchUpScreen() {
       if (!ok) {
         setFailed(true);
         return;
-      }
-      if (state.onboarding.status !== "complete") {
-        await apply({ type: "set-onboarding", status: "complete", reportedMilestone: checkpoint.label }, "Finished setup");
       }
       notify("Progress updated", true);
       router.replace("/");

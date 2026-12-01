@@ -156,6 +156,7 @@ export function createProgressStore(): ProgressStore {
       const removedMarks = new Set<string>();
       const removedDiscoveries = new Set<string>();
       let hasLocalTarget = local.cash.target !== null;
+      let hasLocalSavings = local.cash.familySavings !== undefined && local.cash.familySavings !== null;
       for (const { update, undone } of local.timeline) {
         if (undone) continue;
         if (update.type === "mark-record" && update.mark === null) removedMarks.add(update.recordId);
@@ -165,6 +166,7 @@ export function createProgressStore(): ProgressStore {
         if (update.type === "set-discovered" && !update.discovered) removedDiscoveries.add(update.recordId);
         if (update.type === "delete-note") localNotes.add(update.noteId);
         if (update.type === "set-cash-target") hasLocalTarget = true;
+        if (update.type === "set-family-savings") hasLocalSavings = true;
       }
       const marks = { ...incoming.marks };
       removedMarks.forEach(id => { delete marks[id]; });
@@ -180,6 +182,9 @@ export function createProgressStore(): ProgressStore {
           amount: hasLocalCash ? local.cash.amount : incoming.cash.amount,
           updatedAt: hasLocalCash ? local.cash.updatedAt : incoming.cash.updatedAt,
           target: hasLocalTarget ? local.cash.target : incoming.cash.target,
+          ...((hasLocalSavings ? local.cash.familySavings : incoming.cash.familySavings) === undefined
+            ? {}
+            : { familySavings: (hasLocalSavings ? local.cash.familySavings : incoming.cash.familySavings) ?? null }),
         },
         notes: [...incoming.notes.filter(note => !localNotes.has(note.id)), ...local.notes],
         updatedAt: now(),
