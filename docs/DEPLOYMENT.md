@@ -14,6 +14,18 @@ From then on, every merge to `main` redeploys automatically. Pull requests get t
 
 Cost: Vercel's free Hobby plan is enough. The app uses no paid APIs, no database and no AI key.
 
+## 2b. Turn on login & sync (optional, ~2 minutes)
+
+Login uses **passkeys** (Face ID / Touch ID / your phone), so there are no passwords and no Google/Apple setup. It needs one free database:
+
+1. Open **vercel.com** → your **leonida-field-guide** project → **Storage**.
+2. **Create Database** → **Upstash for Redis** → choose the **free** plan → **Create**.
+3. When asked, **Connect** it to this project (all environments). Vercel adds the `KV_REST_API_URL` / `KV_REST_API_TOKEN` variables for you.
+4. **Deployments** → **⋯** on the latest → **Redeploy**.
+5. In the app: **Journal → Account & sync → Create account** on your phone. On a computer, **Sign in** and use the passkey from your phone.
+
+Notes: don't add a payment method to the Upstash account (that moves free databases to paid). Without the database, the app works exactly as before and the Account card says sync isn't switched on. Progress is stored on the server as the same backup file the app exports. Signing out keeps progress on the device; "Delete account" removes the server copy.
+
 ## 2. Install on your Home Screen
 
 1. Open your Vercel URL in **Safari**. Other browsers on iOS can't install web apps the same way.
