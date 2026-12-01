@@ -6,6 +6,7 @@ import { tryThisRecords } from "./try-this";
 import { challengeIdeas } from "./challenges";
 import { tryThisRecords2 } from "./try-this-2";
 import { pastimes } from "./pastimes";
+import { tryThisViceCity } from "./try-this-vc";
 import { completionRecords } from "./completion";
 import { laterPrep, laterStages, laterStory } from "./chapters345";
 import { LATER_TITLE_NOTES, side345 } from "./side345";
@@ -25,7 +26,7 @@ const storyByName = new Map(
 );
 
 const dataset: GuideDataset = {
-  contentVersion: "2026.12.01-contacts.1",
+  contentVersion: "2026.12.01-fun.1",
   generatedOn: "2026-11-21",
   coverageNote:
     "Researched from guide pages checked on Nov 21, 2026, two days after launch. The whole story is covered, but sources still disagree on a few points, so the guide won't call anything fully safe yet.",
@@ -33,7 +34,7 @@ const dataset: GuideDataset = {
     { id: "port-gellhorn", label: "Port Gellhorn", visibleWhen: { completed: CH1_LAST } },
     { id: "kelly-county", label: "Kelly County", visibleWhen: { completed: CH1_LAST } },
   ],
-  records: [...stages, ...laterStages, ...allStory, ...chapter2Records, ...side12, ...side345, ...laterPrep, ...tryThisRecords, ...tryThisRecords2, ...challengeIdeas, ...pastimes, ...completionRecords(storyByName)],
+  records: [...stages, ...laterStages, ...allStory, ...chapter2Records, ...side12, ...side345, ...laterPrep, ...tryThisRecords, ...tryThisRecords2, ...tryThisViceCity, ...challengeIdeas, ...pastimes, ...completionRecords(storyByName)],
 };
 
 export function loadGuideDataset(): GuideDataset {

@@ -50,7 +50,8 @@ export function planSession(evaluation: GuideEvaluation, seed: number): SessionP
     story,
     side: (fresh.length ? fresh : sides)[0],
     sideIsLeftover: fresh.length === 0 && sides.length > 0,
-    stupid: pick(stupid, seed),
+    // A time-limited find beats a random one: it won't be there later.
+    stupid: stupid.find((r) => r.lastChance || r.timing === "now") ?? pick(stupid, seed),
     chill: pick(chill, seed * 31 + 7),
   };
 }

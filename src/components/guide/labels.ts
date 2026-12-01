@@ -80,4 +80,5 @@ export const TRY_THIS_TAGS: Record<string, string> = {
   style: "Style",
   fitness: "Fitness",
   games: "Games",
+  adventure: "Adventure",
 };
