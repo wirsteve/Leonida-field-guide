@@ -13,7 +13,7 @@ export type AskAction =
   | { kind: "cash"; label: string };
 
 export interface AskAnswer {
-  topic: "money" | "next" | "advance" | "missable" | "fun" | "pastime" | "completion" | "save" | "search" | "none";
+  topic: "money" | "next" | "advance" | "missable" | "fun" | "pastime" | "completion" | "save" | "side" | "search" | "none";
   headline: string;
   body?: string;
   actions: AskAction[];
@@ -31,6 +31,7 @@ export function normalize(text: string): string {
 const has = (q: string, re: RegExp) => re.test(q);
 
 const INTENTS: { topic: AskAnswer["topic"]; re: RegExp }[] = [
+  { topic: "side", re: /\b(side ?(stor(y|ies)|missions?|quests?|jobs?)|strangers|questlines?)\b/ },
   { topic: "save", re: /\b(save|saving|backup slot|manual save)\b/ },
   { topic: "missable", re: /\b(miss|missable|missed|last chance|lose|lost forever|permanent|point of no return)\b/ },
   { topic: "advance", re: /\b(ready|safe to|before (i |we )?(leave|move|go|advance|start|continue)|move on|moving on|leave|leaving|advance|how much more|anything left|done here|finish (up )?here|next chapter|push on)\b/ },
@@ -66,6 +67,8 @@ export function answer(query: string, evaluation: GuideEvaluation): AskAnswer {
       return completionAnswer(records);
     case "save":
       return saveAnswer(evaluation);
+    case "side":
+      return sideAnswer(evaluation);
   }
 
   if (hits.length > 0) {
@@ -231,6 +234,20 @@ function completionAnswer(records: PublicGuideRecord[]): AskAnswer {
   };
 }
 
+function sideAnswer(e: GuideEvaluation): AskAnswer {
+  const order = new Map(e.queue.map((q, i) => [q.recordId, i]));
+  const sides = e.records
+    .filter((r) => r.kind === "side-mission" && open(r) && r.name !== "Spoiler")
+    .sort((a, b) => (order.get(a.id) ?? 9999) - (order.get(b.id) ?? 9999));
+  if (sides.length === 0) return { topic: "side", headline: "No side stories open right now.", body: "More open up as the story moves on.", actions: [] };
+  return {
+    topic: "side",
+    headline: `Try ${sides[0].name}`,
+    body: sides[0].summary,
+    actions: [...sides.slice(0, 3).map((r) => ({ kind: "record" as const, recordId: r.id, label: r.name })), { kind: "link", href: "/missions", label: "All side missions" }],
+  };
+}
+
 function saveAnswer(e: GuideEvaluation): AskAnswer {
   return {
     topic: "save",
@@ -249,4 +266,4 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-export const SUGGESTIONS = ["How do I make money?", "What should I do next?", "Is it safe to move on?", "Something stupid to do", "Where can I golf?"];
+export const SUGGESTIONS = ["Something stupid to do", "What should I do next?", "A good side story", "Is it safe to move on?", "Where can I golf?", "How do I make money?"];

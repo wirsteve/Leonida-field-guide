@@ -88,15 +88,20 @@ test.describe("§7–8 navigation & Home", () => {
     await expect(hero.getByRole("link", { name: "All missions" })).toBeVisible();
   });
 
-  test("route queue, readiness, money snapshot and explore suggestion", async ({ page }) => {
+  test("tonight's session, route queue, readiness, explore, and money one tap away", async ({ page }) => {
     await setup(page);
+    const session = main(page).getByRole("region", { name: "Tonight's session" });
+    await expect(session.getByText("Story beat")).toBeVisible();
+    await expect(session.getByText("Something stupid")).toBeVisible();
+    await expect(session.getByText("Chill")).toBeVisible();
+    // Shuffle keeps the story beat and rerolls the fun picks.
+    await session.getByRole("button", { name: "Shuffle the fun picks" }).click();
+    await expect(session.getByText("Story beat")).toBeVisible();
     await expect(page.getByRole("heading", { name: "The route" })).toBeVisible();
     await expect(main(page).locator("ol li").first()).toBeVisible();
     await expect(page.getByText(/Safe to advance|Complete these first|Last chance|Not fully verified/).first()).toBeVisible();
-    await expect(page.getByText("Recorded cash")).toBeVisible();
-    await expect(main(page).getByText("$8,400")).toBeVisible();
-    await expect(page.getByText(/Best now:|No verified earning option|Current earning options/)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Explore" })).toBeVisible();
+    await expect(main(page).getByRole("link", { name: /Money planner.*\$8,400/ })).toBeVisible();
   });
 
   test("the three key interactions are one tap from Home", async ({ page }) => {

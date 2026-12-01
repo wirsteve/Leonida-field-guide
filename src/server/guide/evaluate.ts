@@ -10,10 +10,19 @@ import { rankRecommendations } from "../../engine/recommendation-priority";
 import { assessReadiness } from "../../engine/readiness-policy";
 import { requiredCompletions } from "../../engine/requirements";
 
-/** Chapter a record belongs to: authored `chapter`, else derived from its sequence (2xx = Chapter 2). */
+/**
+ * Chapter a record belongs to: authored `chapter`, else its sequence (2xx = Chapter 2),
+ * else the latest chapter among the story missions that unlock it.
+ */
 function chapterOf(record: GuideDataset["records"][number]): number | null {
   if (record.chapter) return record.chapter;
-  return typeof record.sequence === "number" ? Math.floor(record.sequence / 100) : null;
+  if (typeof record.sequence === "number") return Math.floor(record.sequence / 100);
+  let chapter: number | null = null;
+  for (const id of requiredCompletions(record.visibleWhen)) {
+    const m = /^story-(\d)\d\d$/.exec(id);
+    if (m) chapter = Math.max(chapter ?? 0, Number(m[1]));
+  }
+  return chapter;
 }
 
 /**

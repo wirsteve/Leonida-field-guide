@@ -14,7 +14,10 @@ import { NextMoveHero } from "./next-move-hero";
 import { QuickActions } from "./quick-actions";
 import { ReadinessPanel } from "./readiness-panel";
 import { RouteQueue } from "./route-queue";
-import { ExploreTeaser, MoneySnapshot } from "./snapshots";
+import { ExploreTeaser } from "./snapshots";
+import { SessionPlanCard } from "./session-plan";
+import { formatCash } from "@/components/ui/primitives";
+import { Wallet } from "lucide-react";
 
 export function HomeScreen() {
   const { evaluation, state } = useGuide();
@@ -65,6 +68,12 @@ export function HomeScreen() {
         )}
       </div>
 
+      {evaluation && onboarded && (
+        <div className="mt-6">
+          <SessionPlanCard evaluation={evaluation} state={state} />
+        </div>
+      )}
+
       {queue.length > 0 && (
         <div className="mt-8">
           <SectionLabel aside={<Link href="/missions" className="tap -my-3 inline-flex min-h-11 items-center px-1 text-[0.8125rem] text-sea">Full plan</Link>}>The route</SectionLabel>
@@ -79,10 +88,6 @@ export function HomeScreen() {
             <ReadinessPanel readiness={evaluation.readiness} compact />
           </div>
           <div className="mt-8">
-            <SectionLabel>Money</SectionLabel>
-            <MoneySnapshot evaluation={evaluation} />
-          </div>
-          <div className="mt-8">
             <SectionLabel>Explore</SectionLabel>
             <ExploreTeaser evaluation={evaluation} />
             {(() => {
@@ -95,6 +100,15 @@ export function HomeScreen() {
               ) : null;
             })()}
           </div>
+          {/* Money stays one tap away; the story asks for cash when it needs it (cash plan above). */}
+          <Link
+            href="/money"
+            className="tap mt-8 flex min-h-12 items-center gap-3 rounded-2xl border border-rule bg-panel/40 px-4 text-[0.9rem] text-ivory-2 hover:bg-panel/70"
+          >
+            <Wallet size={18} className="shrink-0 text-gold" aria-hidden />
+            <span className="flex-1">Money planner</span>
+            <span className="tabular-nums text-ivory-3">{evaluation.money.cash !== null ? formatCash(evaluation.money.cash) : "Add your cash"}</span>
+          </Link>
           <VerificationNote className="mt-8">{evaluation.coverageNote}</VerificationNote>
         </>
       )}
