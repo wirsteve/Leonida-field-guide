@@ -26,8 +26,8 @@ describe("tonight's session", () => {
   });
 
   it("is stable for a seed and changes when shuffled", () => {
-    expect(planSession(e, 7).stupid?.id).toBe(planSession(e, 7).stupid?.id);
-    const ids = new Set(Array.from({ length: 12 }, (_, i) => planSession(e, i).stupid?.id));
+    expect(planSession(e, 7).chill?.id).toBe(planSession(e, 7).chill?.id);
+    const ids = new Set(Array.from({ length: 12 }, (_, i) => planSession(e, i).chill?.id));
     expect(ids.size).toBeGreaterThan(1);
   });
 
@@ -41,5 +41,10 @@ describe("tonight's session", () => {
     const a = answer("any good side story?", e);
     expect(a.topic).toBe("side");
     expect(a.actions[0].kind).toBe("record");
+  });
+
+  it("leads with a time-limited find while it's still available", () => {
+    const plan = planSession(e, 3);
+    expect(plan.stupid?.id).toBe("vvc-1010-murals");
   });
 });
