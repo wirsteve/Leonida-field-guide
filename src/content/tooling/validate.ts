@@ -218,7 +218,7 @@ export function validateDataset(input: unknown): { dataset: GuideDataset | null;
       const later = laterChapterMention(text, ownChapter);
       if (later !== null) at(`spoiler lint: "${text}" mentions chapter ${later}`);
     }
-    const nameStrings = [record.public.name, ...record.public.aliases, ...strings];
+    const nameStrings = [record.public.name, ...record.public.aliases, ...strings, record.public.contact ?? ""].filter(Boolean);
     for (const [storyId, seq] of storySeq) {
       if (storyId === record.id || seq <= horizon) continue;
       const story = byId.get(storyId)!;

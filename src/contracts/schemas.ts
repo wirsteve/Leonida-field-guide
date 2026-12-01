@@ -141,6 +141,8 @@ export const publicContentSchema: z.ZodType<PublicContent> = z.object({
   prep: z.array(z.string().max(300)).max(6).optional(),
   approach: z.array(z.string().max(300)).max(6).optional(),
   hints: z.array(z.string().max(300)).max(4).optional(),
+  playAs: z.enum(["Jason", "Lucia", "Both"]).optional(),
+  contact: z.string().min(1).max(32).optional(),
   lastChanceCopy: z.string().max(300).optional(),
   saveBeforeStarting: z.boolean().optional(),
   money: z

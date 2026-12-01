@@ -85,4 +85,6 @@ export interface RevealRequest {
 }
 export interface RevealResponse {
   name: string | null;
+  /** Who the job is for, when known. Revealed together with the title. */
+  contact?: string | null;
 }

@@ -15,6 +15,7 @@ import type {
   AreaId,
   MinutesRange,
   MoneyFacts,
+  PlayAs,
   RecordId,
   RecordKind,
   Timing,
@@ -52,6 +53,10 @@ export interface PublicGuideRecord {
   prep?: string[];
   approach?: string[];
   hints?: string[];
+  /** Who the player controls (safe at any point). */
+  playAs?: PlayAs;
+  /** Who the job is for. Present only when the name isn't withheld. */
+  contact?: string;
   saveBeforeStarting: boolean;
   /** True while the record is in a verified last-chance window. */
   lastChance: boolean;
@@ -187,8 +192,12 @@ export interface RosterEntry {
   /** The real name once completed (or when it's safe before starting); otherwise a neutral label. */
   label: string;
   nameWithheld: boolean;
-  /** "upcoming": in this chapter but not reachable yet. */
+  /** "upcoming": not reachable yet. */
   status: "completed" | "available" | "upcoming";
+  /** Who the player controls (safe at any point). */
+  playAs?: PlayAs;
+  /** Who the job is for. Present only when the name itself isn't withheld. */
+  contact?: string;
 }
 
 export interface GuideEvaluation {

@@ -213,9 +213,11 @@ function storyRoster(dataset: GuideDataset, entries: ReturnType<typeof eligibleG
     .map((r) => {
       const chapter = chapterOf(r)!;
       const p = projected.get(r.id);
-      if (!p) return { recordId: r.id, chapter, label: r.public.neutralLabel ?? "Story mission", nameWithheld: true, status: "upcoming" as const };
+      const playAs = r.public.playAs;
+      if (!p) return { recordId: r.id, chapter, label: r.public.neutralLabel ?? "Story mission", nameWithheld: true, status: "upcoming" as const, playAs };
       return {
-        recordId: r.id, chapter, label: p.name, nameWithheld: p.nameWithheld,
+        recordId: r.id, chapter, label: p.name, nameWithheld: p.nameWithheld, playAs,
+        ...(p.nameWithheld || !r.public.contact ? {} : { contact: r.public.contact }),
         status: p.status === "completed" ? "completed" as const : isOutstanding(p) ? "available" as const : "upcoming" as const,
       };
     });
@@ -228,12 +230,12 @@ function storyRoster(dataset: GuideDataset, entries: ReturnType<typeof eligibleG
  */
 export function revealTitle(
   dataset: GuideDataset, reported: ProgressSnapshot, recordId: string, spoilerTitles: Record<string, string>,
-): { name: string | null } {
+): { name: string | null; contact?: string | null } {
   const snapshot = withImpliedProgress(dataset, reported);
   const { entries } = eligibleGuide(dataset, snapshot);
   const record = dataset.records.find((r) => r.id === recordId);
   if (!record) return { name: null };
-  if (record.kind === "story-mission") return { name: record.public.name };
+  if (record.kind === "story-mission") return { name: record.public.name, contact: record.public.contact ?? null };
   const visible = entries.find((e) => e.record.id === recordId);
   if (visible && record.public.name === "Spoiler" && spoilerTitles[recordId]) return { name: spoilerTitles[recordId] };
   return { name: null };

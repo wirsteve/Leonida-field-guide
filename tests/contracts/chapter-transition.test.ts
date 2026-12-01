@@ -96,4 +96,13 @@ describe("finding missions you've already played", () => {
     // Before it's reachable, nothing.
     expect(revealTitle(dataset, snap(LINK_CHECKPOINTS[0].storyIds.slice(0, 22)), "side-veteran-hunted", titles).name).toBeNull();
   });
+
+  it("always says who you play as, but names the contact only once the title is shown", () => {
+    const e = evaluateGuide(dataset, snap(afterMove));
+    for (const r of e.roster!) {
+      if (r.chapter >= 3) expect(["Jason", "Lucia", "Both"]).toContain(r.playAs);
+      if (r.nameWithheld) expect(r.contact).toBeUndefined();
+    }
+    for (const r of e.records.filter((x) => x.nameWithheld)) expect(r.contact).toBeUndefined();
+  });
 });

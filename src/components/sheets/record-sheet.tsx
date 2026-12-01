@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CircleHelp, Clock, MapPin, RotateCcw, ShieldCheck, Sparkles, Trophy } from "lucide-react";
+import { Check, CircleHelp, Clock, Handshake, MapPin, RotateCcw, ShieldCheck, Sparkles, Trophy, UserRound } from "lucide-react";
 import { useGuide, useRecord } from "@/components/guide/guide-provider";
 import { CONFIDENCE_LABEL, KIND_LABEL, isOutstanding, sourceLine, triLabel } from "@/components/guide/labels";
 import { useActions } from "@/components/shell/actions-provider";
@@ -97,6 +97,8 @@ export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose:
       {record.status !== "completed" && <MissionGuide record={record} />}
 
       <dl className="mt-5 grid grid-cols-2 gap-2">
+        {record.playAs && <Fact icon={<UserRound size={15} />} label="Play as" value={record.playAs === "Both" ? "Jason & Lucia" : record.playAs} />}
+        {record.contact && <Fact icon={<Handshake size={15} />} label="For" value={record.contact} />}
         {minutes && <Fact icon={<Clock size={15} />} label="Time" value={minutes} />}
         {record.area && <Fact icon={<MapPin size={15} />} label="Area" value={record.area.label} />}
         <Fact icon={<Trophy size={15} />} label="Official 100%" value={triLabel(record.officialCompletion, "Counts", "Doesn't count")} />
