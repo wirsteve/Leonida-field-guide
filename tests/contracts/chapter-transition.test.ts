@@ -105,4 +105,22 @@ describe("finding missions you've already played", () => {
     }
     for (const r of e.records.filter((x) => x.nameWithheld)) expect(r.contact).toBeUndefined();
   });
+
+  it("an implied completion beats an 'unsure' mark on the same mission", () => {
+    const prereq = chapter(1)[8].id;
+    const later = chapter(1)[9].id;
+    const s = withImpliedProgress(dataset, { ...snap([later]), unsure: [prereq] });
+    expect(s.completed).toContain(prereq);
+    expect(s.unsure).not.toContain(prereq);
+    const e = evaluateGuide(dataset, { ...snap([later]), unsure: [prereq] });
+    expect(e.roster!.find((r) => r.recordId === later)?.status).toBe("completed");
+  });
+
+  it("each roster entry lists exactly the story missions it depends on", () => {
+    const e = evaluateGuide(dataset, snap(afterMove));
+    const target = e.roster!.find((r) => r.recordId === chapter(3)[14].id)!;
+    expect(target.requires).toContain(chapter(3)[0].id);
+    // Parallel branches earlier in the chapter aren't required.
+    expect(target.requires!.length).toBeLessThan(chapter(1).length + chapter(2).length + 14);
+  });
 });

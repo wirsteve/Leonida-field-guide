@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpenCheck, Check, ChevronDown, ChevronRight, Eye, Lightbulb, Lock, Save, Trophy } from "lucide-react";
+import { BookOpenCheck, Check, ChevronDown, ChevronRight, Eye, EyeOff, Lightbulb, Lock, Save, Trophy } from "lucide-react";
 import type { GuideEvaluation, PlayAs, PublicGuideRecord, RosterEntry } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { isFun } from "@/components/guide/labels";
@@ -61,12 +61,21 @@ export function MissionsScreen() {
   const [filter, setFilter] = useState<RosterFilter>("all");
   const { apply } = useGuide();
   const { notify } = useActions();
-  // "I'm up to this one": every story mission before it is done (the player's word for it).
-  const catchUpTo = async (recordId: string) => {
+  // "I'm up to this one": tick exactly what it depends on, then offer the other earlier ones.
+  const catchUpTo = async (recordId: string): Promise<string[]> => {
     const at = roster.findIndex((r) => r.recordId === recordId);
-    const ids = roster.slice(0, at).filter((r) => r.status !== "completed").map((r) => r.recordId);
-    if (ids.length === 0) return;
-    const ok = await apply({ type: "mark-records", recordIds: ids, mark: "complete", via: "journal" }, `Caught up: ${ids.length} story missions`);
+    const target = roster[at];
+    const required = new Set(target?.requires ?? []);
+    const ids = roster.filter((r) => required.has(r.recordId) && r.status !== "completed").map((r) => r.recordId);
+    const others = roster.slice(0, at).filter((r) => !required.has(r.recordId) && r.status !== "completed").map((r) => r.recordId);
+    if (ids.length > 0) {
+      const ok = await apply({ type: "mark-records", recordIds: ids, mark: "complete", via: "journal" }, `Caught up: ${ids.length} story missions`);
+      if (ok) notify(`Marked ${ids.length} mission${ids.length === 1 ? "" : "s"} it depends on`, true);
+    }
+    return others;
+  };
+  const tickOthers = async (ids: string[]) => {
+    const ok = await apply({ type: "mark-records", recordIds: ids, mark: "complete", via: "journal" }, `Caught up: ${ids.length} more story missions`);
     if (ok) notify(`Marked ${ids.length} earlier mission${ids.length === 1 ? "" : "s"} done`, true);
   };
   const chapters = [...new Set(roster.map((r) => r.chapter))].sort((a, b) => a - b);
@@ -145,9 +154,11 @@ export function MissionsScreen() {
                 revealed={revealed}
                 filter={filter}
                 onCatchUp={catchUpTo}
+                onTickOthers={tickOthers}
               />
             ))}
           </div>
+          <SpoilerShield revealed={revealed} />
         </section>
       )}
 
@@ -442,6 +453,7 @@ function MissionRow({ record, revealed }: { record: PublicGuideRecord; revealed:
         {!(hidden && !title) && <ChevronRight size={18} className="shrink-0 text-ivory-3" aria-hidden />}
       </button>
       {hidden && !title && <RevealButton recordId={record.id} label={record.name} revealed={revealed} />}
+      {hidden && title && <HideButton recordId={record.id} label={title} revealed={revealed} />}
     </li>
   );
 }
@@ -471,12 +483,14 @@ function Folded({ title, records, revealed }: { title: string; records: PublicGu
 }
 
 function ChapterGroup({
-  chapter, entries, current, revealed, filter, onCatchUp,
+  chapter, entries, current, revealed, filter, onCatchUp, onTickOthers,
 }: {
   chapter: number; entries: RosterEntry[]; current: boolean; revealed: RevealedTitles; filter: RosterFilter;
-  onCatchUp: (recordId: string) => Promise<void>;
+  onCatchUp: (recordId: string) => Promise<string[]>;
+  onTickOthers: (ids: string[]) => Promise<void>;
 }) {
   const [catchUp, setCatchUp] = useState(false);
+  const [others, setOthers] = useState<string[] | null>(null);
   // Follows "you're here" until the player opens or closes it themselves.
   const [toggled, setToggled] = useState<boolean | null>(null);
   const open = toggled ?? current;
@@ -518,7 +532,33 @@ function ChapterGroup({
         <ul className="rise-in mt-2 divide-y divide-rule overflow-hidden rounded-[var(--radius-card)] border border-rule">
           {catchUp && (
             <li className="bg-sea/10 p-3.5 text-[0.875rem] leading-snug text-ivory">
-              Find the mission your game lists as next and tap <span className="font-medium text-sea">I&apos;m up to this one</span>. Every story mission before it gets marked done.
+              Find the mission your game lists as next and tap <span className="font-medium text-sea">I&apos;m up to this one</span>. The missions it depends on get marked done.
+            </li>
+          )}
+          {others && others.length > 0 && (
+            <li className="bg-sea/10 p-3.5">
+              <p className="text-[0.875rem] leading-snug text-ivory">
+                Also played the {others.length} other story mission{others.length === 1 ? "" : "s"} above it? This chapter branches, so they aren&apos;t required, but if your game no longer lists them, they&apos;re done.
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await onTickOthers(others);
+                    setOthers(null);
+                  }}
+                  className="tap inline-flex min-h-11 items-center rounded-full bg-sea px-4 text-[0.875rem] font-medium text-ink hover:bg-sea-deep"
+                >
+                  Yes, tick them too
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOthers(null)}
+                  className="tap inline-flex min-h-11 items-center rounded-full bg-ivory/8 px-4 text-[0.875rem] text-ivory hover:bg-ivory/12"
+                >
+                  No, just those
+                </button>
+              </div>
             </li>
           )}
           {entries.map((entry, i) =>
@@ -529,7 +569,7 @@ function ChapterGroup({
                 index={i + 1}
                 chapter={chapter}
                 revealed={revealed}
-                onCatchUp={catchUp && entry.status !== "completed" ? async () => { await onCatchUp(entry.recordId); setCatchUp(false); } : undefined}
+                onCatchUp={catchUp && entry.status !== "completed" ? async () => { setOthers(await onCatchUp(entry.recordId)); setCatchUp(false); } : undefined}
               />
             ) : null,
           )}
@@ -618,10 +658,46 @@ function RosterRow({
         >
           I&apos;m up to this one
         </button>
-      ) : (
-        hiddenName && <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />
-      )}
+      ) : hiddenName ? (
+        <RevealButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />
+      ) : entry.nameWithheld && title ? (
+        <HideButton recordId={entry.recordId} label={`chapter ${chapter} story mission ${index}`} revealed={revealed} />
+      ) : null}
     </li>
+  );
+}
+
+function HideButton({ recordId, label, revealed }: { recordId: string; label: string; revealed: RevealedTitles }) {
+  return (
+    <button
+      type="button"
+      onClick={() => revealed.hide(recordId)}
+      aria-label={`Hide the title of ${label} again`}
+      className="tap mr-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-[0.8125rem] text-ivory-3 hover:bg-ivory/8"
+    >
+      <EyeOff size={14} aria-hidden /> Hide
+    </button>
+  );
+}
+
+/** Lists how many titles are revealed on this device, with one tap to hide them all again. */
+function SpoilerShield({ revealed }: { revealed: RevealedTitles }) {
+  const count = Object.keys(revealed.titles).length;
+  if (count === 0) return null;
+  return (
+    <section aria-label="Revealed titles" className="mt-4 flex items-center gap-3 rounded-2xl border border-coral/25 bg-coral/8 px-4 py-2.5">
+      <Eye size={18} className="shrink-0 text-coral" aria-hidden />
+      <p className="min-w-0 flex-1 text-[0.875rem] text-ivory-2">
+        {count} hidden title{count === 1 ? "" : "s"} revealed on this phone.
+      </p>
+      <button
+        type="button"
+        onClick={revealed.hideAll}
+        className="tap inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-ivory/8 px-3.5 text-[0.8125rem] font-medium text-ivory hover:bg-ivory/12"
+      >
+        <EyeOff size={14} aria-hidden /> Hide all
+      </button>
+    </section>
   );
 }
 

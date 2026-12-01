@@ -241,9 +241,35 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     const chapterList = main(page).getByRole("region", { name: /Chapter 03 story/ });
     await expect(chapterList.getByText(/^0 of 27 done$/)).toBeVisible();
     await chapterList.getByRole("button", { name: "Played ahead? Catch up in one tap" }).click();
-    await chapterList.getByRole("button", { name: "I'm up to chapter 3 story mission 15" }).click();
+    await chapterList.getByRole("button", { name: "I'm up to chapter 3 story mission 15", exact: true }).click();
+    // Only what it depends on is ticked first: this chapter branches.
+    await expect(page.getByText(/Marked \d+ missions? it depends on/)).toBeVisible();
+    await expect(chapterList.getByText(/^14 of 27 done$/)).toHaveCount(0);
+    // Then one tap for the rest above it.
+    await chapterList.getByRole("button", { name: "Yes, tick them too" }).click();
     await expect(chapterList.getByText(/^14 of 27 done$/)).toBeVisible();
-    await expect(page.getByText(/Marked 14 earlier missions done/)).toBeVisible();
+  });
+
+  test("revealed titles can be hidden again, one at a time or all at once", async ({ page }) => {
+    await setup(page);
+    await page.goto("/catch-up?to=cp-214");
+    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/missions");
+    await expect(main(page).getByText("Afternoon Delight").first()).toBeVisible();
+    await main(page).getByRole("button", { name: "Done" }).first().click();
+    const chapterList = main(page).getByRole("region", { name: /Chapter 03 story/ });
+    await chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 3" }).click();
+    await chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 4" }).click();
+    await expect(main(page).getByRole("region", { name: "Revealed titles" }).getByText("2 hidden titles revealed on this phone.")).toBeVisible();
+    // Hide one.
+    await chapterList.getByRole("button", { name: "Hide the title of chapter 3 story mission 3 again" }).click();
+    await expect(chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 3" })).toBeVisible();
+    // Hide all (from Journal too).
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Journal" }).click();
+    await main(page).getByRole("button", { name: "Hide all again" }).click();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Missions" }).click();
+    await expect(chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 4" })).toBeVisible();
+    await expect(main(page).getByRole("region", { name: "Revealed titles" })).toHaveCount(0);
   });
 
   test("the old Strategy address lands on Missions", async ({ page }) => {
@@ -271,6 +297,22 @@ test.describe("§11 money", () => {
     await expect(plan.getByText("Your plan to $15,000")).toBeVisible();
     await expect(plan.getByText("$6,000")).toBeVisible();
     await expect(plan.getByRole("listitem").first()).toBeVisible();
+  });
+});
+
+test.describe("§11b family cash and gang hits", () => {
+  test("Family Savings shows the next tier, and gang hits count toward 100%", async ({ page }) => {
+    await setup(page);
+    await page.goto("/money");
+    const family = main(page).getByRole("region", { name: "Family Savings" });
+    await family.getByLabel("Family Savings balance").fill("12000");
+    await family.getByRole("button", { name: "Save" }).click();
+    await expect(family.getByText("$12,000").first()).toBeVisible();
+    await expect(family.getByText("Next tier at $100,000")).toBeVisible();
+    await expect(family.getByText("$88,000 to go")).toBeVisible();
+    const gang = main(page).getByRole("region", { name: "Gang hits" });
+    await gang.getByRole("button", { name: "One more gang hit" }).click();
+    await expect(gang.getByText(/^1 of 39 cleared/)).toBeVisible();
   });
 });
 

@@ -42,6 +42,7 @@ export const progressUpdateSchema: z.ZodType<ProgressUpdate> = z.discriminatedUn
   z.object({ type: z.literal("set-collectible-count"), setId: id, count: nonNegInt }),
   z.object({ type: z.literal("set-cash"), amount: cash }),
   z.object({ type: z.literal("set-cash-target"), target: cash }),
+  z.object({ type: z.literal("set-family-savings"), amount: cash }),
   z.object({ type: z.literal("add-note"), body: z.string().max(10_000), recordId: id.optional() }),
   z.object({ type: z.literal("edit-note"), noteId: z.string(), body: z.string().max(10_000) }),
   z.object({ type: z.literal("delete-note"), noteId: z.string() }),
@@ -61,7 +62,7 @@ export const playerStateSchema: z.ZodType<PlayerState> = z.object({
   marks: z.record(id, z.object({ mark: progressMark, at: isoDateTime, via: markVia })),
   discovered: z.record(id, isoDateTime),
   collectibles: z.record(id, nonNegInt),
-  cash: z.object({ amount: cash, updatedAt: isoDateTime.nullable(), target: cash }),
+  cash: z.object({ amount: cash, updatedAt: isoDateTime.nullable(), target: cash, familySavings: cash.optional() }),
   notes: z.array(
     z.object({
       id: z.string(),

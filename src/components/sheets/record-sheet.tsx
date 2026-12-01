@@ -164,14 +164,23 @@ function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; va
 }
 
 function RevealTitle({ recordId }: { recordId: string }) {
-  const { titles, reveal, pending, failed } = useRevealedTitles();
+  const { titles, reveal, hide, pending, failed } = useRevealedTitles();
   const title = titles[recordId];
   if (title) {
     return (
-      <p className="mb-3 rounded-xl bg-panel-2 px-3 py-2 text-[0.875rem] text-ivory">
-        <span className="text-ivory-3">Real title: </span>
-        {title}
-      </p>
+      <div className="mb-3 flex items-center justify-between gap-3 rounded-xl bg-panel-2 px-3 py-1.5">
+        <p className="text-[0.875rem] text-ivory">
+          <span className="text-ivory-3">Real title: </span>
+          {title}
+        </p>
+        <button
+          type="button"
+          onClick={() => hide(recordId)}
+          className="tap inline-flex min-h-11 shrink-0 items-center rounded-full px-2 text-[0.8125rem] font-medium text-ivory-3"
+        >
+          Hide again
+        </button>
+      </div>
     );
   }
   return (

@@ -166,14 +166,17 @@ function advanceAnswer(e: GuideEvaluation): AskAnswer {
   const lastChance = r.blocking.filter((b) => b.lastChance);
   const rest = r.blocking.filter((b) => !b.lastChance);
   const nothingLost = lastChance.length === 0;
+  // "Clear" needs positive evidence (verified research); otherwise say what's known, hedged.
+  const verified = r.status === "safe-to-advance";
   const parts: string[] = [];
-  if (nothingLost) parts.push("Nothing you can reach is marked as lost if you move on.");
-  else parts.push(`${lastChance.length} thing${lastChance.length === 1 ? "" : "s"} can be lost if you move on.`);
+  if (nothingLost) {
+    parts.push(verified ? "Nothing you can reach is lost if you move on." : "The guide hasn't found anything you'd lose by moving on, but the research for this point isn't fully verified.");
+  } else parts.push(`${lastChance.length} thing${lastChance.length === 1 ? "" : "s"} can be lost if you move on.`);
   if (rest.length > 0) parts.push(`Finish ${rest.length === 1 ? "this" : "these"} first: ${rest.map((b) => b.name).join(", ")}.`);
   if (e.stage?.saveAdvice) parts.push(e.stage.saveAdvice);
   return {
     topic: "advance",
-    headline: r.blocking.length === 0 ? "You're clear to move on." : r.headline,
+    headline: r.blocking.length === 0 ? (verified ? "You're clear to move on." : "Probably fine to move on: save first to be safe.") : r.headline,
     body: parts.join(" "),
     actions: [
       ...r.blocking.slice(0, 4).map((b) => ({ kind: "record" as const, recordId: b.recordId, label: b.lastChance ? `Last chance: ${b.name}` : b.name })),
@@ -184,11 +187,14 @@ function advanceAnswer(e: GuideEvaluation): AskAnswer {
 
 function missableAnswer(e: GuideEvaluation): AskAnswer {
   const at = e.records.filter((r) => open(r) && (r.lastChance || r.missable === "yes"));
+  const unsure = e.records.some((r) => open(r) && r.missable === "unknown");
   if (at.length === 0) {
     return {
       topic: "missable",
-      headline: "Nothing you can reach right now is missable.",
-      body: "The guide only warns when sources confirm something can be lost. The 100% checklist has nothing missable either.",
+      headline: unsure ? "Nothing confirmed missable right now." : "Nothing you can reach right now is missable.",
+      body: unsure
+        ? "The guide only warns when sources confirm something can be lost. For a few things it doesn't know yet, so keep a separate save before big story moments."
+        : "The guide only warns when sources confirm something can be lost. The 100% checklist has nothing missable either.",
       actions: [{ kind: "link", href: "/missions", label: "See your missions" }],
     };
   }

@@ -14,15 +14,27 @@ import { requiredCompletions } from "../../engine/requirements";
  * Chapter a record belongs to: authored `chapter`, else its sequence (2xx = Chapter 2),
  * else the latest chapter among the story missions that unlock it.
  */
-function chapterOf(record: GuideDataset["records"][number]): number | null {
+function chapterOf(record: GuideDataset["records"][number], finales: ReadonlySet<string> = new Set()): number | null {
   if (record.chapter) return record.chapter;
   if (typeof record.sequence === "number") return Math.floor(record.sequence / 100);
   let chapter: number | null = null;
   for (const id of requiredCompletions(record.visibleWhen)) {
     const m = /^story-(\d)\d\d$/.exec(id);
-    if (m) chapter = Math.max(chapter ?? 0, Number(m[1]));
+    // Unlocked by a chapter's finale: it belongs to the chapter that finale opens.
+    if (m) chapter = Math.max(chapter ?? 0, Number(m[1]) + (finales.has(id) ? 1 : 0));
   }
   return chapter;
+}
+
+/** The last story mission of each chapter. */
+function chapterFinales(dataset: GuideDataset): Set<string> {
+  const last = new Map<number, { id: string; sequence: number }>();
+  for (const r of dataset.records) {
+    if (r.kind !== "story-mission" || !r.chapter) continue;
+    const seq = r.sequence ?? 0;
+    if (!last.has(r.chapter) || seq > last.get(r.chapter)!.sequence) last.set(r.chapter, { id: r.id, sequence: seq });
+  }
+  return new Set([...last.values()].map((v) => v.id));
 }
 
 /**
@@ -58,7 +70,12 @@ export function withImpliedProgress(dataset: GuideDataset, snapshot: ProgressSna
   for (const r of story) if (done.has(r.id)) finished = Math.max(finished, chapterOf(r)! - 1);
   for (const [c, last] of lastOf) if (done.has(last.id)) finished = Math.max(finished, c);
   const prereqs = [...done].filter((id) => !snapshot.completed.includes(id));
-  if (finished === 0) return prereqs.length ? { ...snapshot, completed: [...snapshot.completed, ...prereqs] } : snapshot;
+  // An implied completion outranks an "unsure" mark: it's necessarily done.
+  const settle = (completed: string[]): ProgressSnapshot => {
+    const all = new Set(completed);
+    return { ...snapshot, completed, unsure: snapshot.unsure.filter((id) => !all.has(id) || snapshot.completed.includes(id)) };
+  };
+  if (finished === 0) return prereqs.length ? settle([...snapshot.completed, ...prereqs]) : snapshot;
   const implied = dataset.records.filter((r) => {
     const c = chapterOf(r);
     if (prereqs.includes(r.id)) return true;
@@ -69,7 +86,7 @@ export function withImpliedProgress(dataset: GuideDataset, snapshot: ProgressSna
     return gate;
   });
   if (implied.length === 0) return snapshot;
-  return { ...snapshot, completed: [...snapshot.completed, ...implied.map((r) => r.id)] };
+  return settle([...snapshot.completed, ...implied.map((r) => r.id)]);
 }
 
 export function currentStage(entries: ReturnType<typeof eligibleGuide>["entries"]) {
@@ -134,13 +151,14 @@ function toRecommendation(record: PublicGuideRecord): Recommendation {
 
 export function evaluateGuide(dataset: GuideDataset, reported: ProgressSnapshot): GuideEvaluation {
   const snapshot = withImpliedProgress(dataset, reported);
+  const finales = chapterFinales(dataset);
   const { entries, areas } = eligibleGuide(dataset, snapshot);
   const stage = currentStage(entries);
   const records = entries.filter(({ projected }) => projected.kind !== "stage").map(({ projected }) => projected);
   const outstanding = entries.filter(({ projected }) => projected.kind !== "stage" && isOutstanding(projected));
   // Leftovers from an earlier chapter stay available but never outrank the current one.
   const stale = (record: GuideDataset["records"][number]) =>
-    stage !== null && record.kind !== "story-mission" && (chapterOf(record) ?? stage.chapter) < stage.chapter;
+    stage !== null && record.kind !== "story-mission" && (chapterOf(record, finales) ?? stage.chapter) < stage.chapter;
   outstanding.sort((left, right) =>
     Number(stale(left.record)) - Number(stale(right.record)) ||
     (left.record.sequence ?? Infinity) - (right.record.sequence ?? Infinity));
@@ -217,8 +235,30 @@ export function evaluateGuide(dataset: GuideDataset, reported: ProgressSnapshot)
 }
 
 /** Every story mission, in order. Unreached ones carry neutral labels only. */
+/** Transitive story prerequisites of every story mission (from availability or visibility rules). */
+function storyPrerequisites(dataset: GuideDataset): Map<string, string[]> {
+  const story = new Map(dataset.records.filter((r) => r.kind === "story-mission").map((r) => [r.id, r]));
+  const out = new Map<string, string[]>();
+  for (const id of story.keys()) {
+    const seen = new Set<string>();
+    const queue = [id];
+    while (queue.length) {
+      const r = story.get(queue.pop()!)!;
+      for (const dep of requiredCompletions(r.availableWhen ?? r.visibleWhen)) {
+        if (story.has(dep) && !seen.has(dep)) {
+          seen.add(dep);
+          queue.push(dep);
+        }
+      }
+    }
+    out.set(id, [...seen]);
+  }
+  return out;
+}
+
 function storyRoster(dataset: GuideDataset, entries: ReturnType<typeof eligibleGuide>["entries"]): RosterEntry[] {
   const projected = new Map(entries.map(({ record, projected }) => [record.id, projected]));
+  const prerequisites = storyPrerequisites(dataset);
   return dataset.records
     .filter((r) => r.kind === "story-mission" && chapterOf(r) !== null)
     .sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0))
@@ -226,9 +266,10 @@ function storyRoster(dataset: GuideDataset, entries: ReturnType<typeof eligibleG
       const chapter = chapterOf(r)!;
       const p = projected.get(r.id);
       const playAs = r.public.playAs;
-      if (!p) return { recordId: r.id, chapter, label: r.public.neutralLabel ?? "Story mission", nameWithheld: true, status: "upcoming" as const, playAs };
+      const requires = prerequisites.get(r.id) ?? [];
+      if (!p) return { recordId: r.id, chapter, label: r.public.neutralLabel ?? "Story mission", nameWithheld: true, status: "upcoming" as const, playAs, requires };
       return {
-        recordId: r.id, chapter, label: p.name, nameWithheld: p.nameWithheld, playAs,
+        recordId: r.id, chapter, label: p.name, nameWithheld: p.nameWithheld, playAs, requires,
         ...(p.nameWithheld || !r.public.contact ? {} : { contact: r.public.contact }),
         status: p.status === "completed" ? "completed" as const : isOutstanding(p) ? "available" as const : "upcoming" as const,
       };

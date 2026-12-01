@@ -42,6 +42,12 @@ export interface CashState {
   updatedAt: IsoDateTime | null;
   /** Optional savings goal. */
   target: number | null;
+  /**
+   * The in-game Family Savings balance the player last entered (BuckMe's shared
+   * account). Optional so older saved states and backups stay valid; never sent
+   * to the server.
+   */
+  familySavings?: number | null;
 }
 
 export interface PlayerState {
@@ -79,6 +85,7 @@ export type ProgressUpdate =
   | { type: "set-collectible-count"; setId: RecordId; count: number }
   | { type: "set-cash"; amount: number | null }
   | { type: "set-cash-target"; target: number | null }
+  | { type: "set-family-savings"; amount: number | null }
   | { type: "add-note"; body: string; recordId?: RecordId }
   | { type: "edit-note"; noteId: string; body: string }
   | { type: "delete-note"; noteId: string }
