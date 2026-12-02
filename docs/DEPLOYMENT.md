@@ -37,7 +37,8 @@ Notes: don't add a payment method to the Upstash account (that moves free databa
 
 - Progress is stored **on your iPhone** (IndexedDB) for the site you installed. It survives app updates and refreshes.
 - Each install keeps its own data. The Home Screen app and a Safari tab of the same site may not share storage on iOS, so use the Home Screen app consistently.
-- **Back up** from *Journal → Backup → Export* now and then. Restore with *Import* (preview → Merge or Replace).
+- **Back up** from *Journal → Backup → Export* (or *Send*, which opens the share sheet) now and then. Restore with *Import* (preview → Merge or Replace). Backups include your Wardrobe (Explore → Wardrobe).
+- **Phone and web:** without sync, use *Send* or *Export* on one device, then *Import → Merge* on the other.
 - iOS may clear website data for sites you haven't opened in several weeks. Exported backups protect you against that.
 - The guide can't read your PS5/Xbox save. It only knows what you record in it.
 
