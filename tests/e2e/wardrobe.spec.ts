@@ -32,7 +32,7 @@ test("wardrobe: add clothes, get outfit ideas, save a look, and it all persists"
   await expect(ideas.getByText("Idea 1")).toBeVisible();
   await ideas.getByRole("button", { name: "Shuffle" }).click();
   await ideas.getByRole("button", { name: "Save look" }).first().click();
-  await expect(main.getByRole("region", { name: "Saved looks" })).toBeVisible();
+  await expect(main.getByRole("region", { name: "Lookbook" })).toBeVisible();
 
   // Fix a guess: the cap's colour.
   const clothes = main.getByRole("region", { name: "Jason's clothes" });
@@ -49,7 +49,7 @@ test("wardrobe: add clothes, get outfit ideas, save a look, and it all persists"
 
   await page.reload();
   await expect(main.getByRole("region", { name: "Jason's clothes" }).getByText("Hawaiian shirt")).toBeVisible();
-  await expect(main.getByRole("region", { name: "Saved looks" })).toBeVisible();
+  await expect(main.getByRole("region", { name: "Lookbook" })).toBeVisible();
 });
 
 test("wardrobe extras: quick start, build around, swap, wore it, themes, what to get next, and Ask", async ({ page }) => {
@@ -94,4 +94,33 @@ test("wardrobe extras: quick start, build around, swap, wore it, themes, what to
   await ask.getByRole("searchbox").fill("what should Jason wear to the beach");
   await ask.getByRole("searchbox").press("Enter");
   await expect(ask.getByText(/^Jason for beach day:/)).toBeVisible();
+});
+
+// A tiny valid PNG (2×2), standing in for a console screenshot.
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+test("wardrobe photos: your own picture of a piece and of a saved look", async ({ page }) => {
+  await page.goto("/wardrobe");
+  const main = page.getByRole("main");
+  await main.getByLabel("Clothes to add").fill("white tee, black jeans, white sneakers");
+  await main.getByRole("button", { name: "Add 3" }).click();
+
+  const clothes = main.getByRole("region", { name: "Jason's clothes" });
+  await clothes.getByRole("button", { name: /white tee/ }).click();
+  await clothes.getByLabel("Add photo").setInputFiles({ name: "tee.png", mimeType: "image/png", buffer: PNG });
+  await expect(clothes.getByRole("img", { name: "Your photo of white tee" })).toBeVisible();
+  await clothes.getByRole("button", { name: "Done" }).click();
+
+  const ideas = main.getByRole("region", { name: "Outfit ideas" });
+  await ideas.getByRole("button", { name: "Save look" }).first().click();
+  const lookbook = main.getByRole("region", { name: "Lookbook" });
+  await lookbook.getByLabel("Add your screenshot").setInputFiles({ name: "look.png", mimeType: "image/png", buffer: PNG });
+  await expect(lookbook.getByRole("img", { name: "Your photo of this Jason look" })).toBeVisible();
+
+  // Photos survive a reload.
+  await page.reload();
+  await expect(main.getByRole("region", { name: "Lookbook" }).getByRole("img", { name: "Your photo of this Jason look" })).toBeVisible();
 });

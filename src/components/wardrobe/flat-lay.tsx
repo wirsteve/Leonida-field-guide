@@ -5,6 +5,7 @@ import type { WardrobeColour as Colour, WardrobeItem } from "@/contracts";
 import { cx } from "@/components/ui/cx";
 import { kindInfo, type Icon } from "./kinds";
 import { kindOf } from "./outfits";
+import { usePhotos } from "./photos";
 
 /** Garment colours, tuned to read well on the paper-coloured board. */
 const FILL: Record<Colour, string> = {
@@ -84,6 +85,16 @@ const OUTLINE = "rgba(20,20,24,0.55)";
 
 function Garment({ item, className }: { item: WardrobeItem; className?: string }) {
   const uid = useId().replace(/:/g, "");
+  const photo = usePhotos()[item.id];
+  if (photo) {
+    // The player's own photo of the piece, framed like a print on the board.
+    return (
+      <span className={cx("block aspect-square overflow-hidden rounded-xl bg-white p-1 shadow-md", className)}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL, not a remote image */}
+        <img src={photo} alt={item.name} className="size-full rounded-lg object-cover" />
+      </span>
+    );
+  }
   const icon = kindInfo(kindOf(item)).icon;
   const shape = SHAPES[icon];
   const raw = FILL[item.colour];
