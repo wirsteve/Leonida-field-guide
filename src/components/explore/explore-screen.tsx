@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, ChevronDown, ChevronRight, Flame, MapPin, Minus, Plus, Shuffle, Sparkles, Trophy } from "lucide-react";
+import Link from "next/link";
+import { Check, ChevronDown, ChevronRight, Flame, MapPin, Minus, Plus, Shirt, Shuffle, Sparkles, Trophy } from "lucide-react";
 import type { PublicGuideRecord, RecordKind } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { CONFIDENCE_LABEL, KIND_LABEL, TRY_THIS_TAGS, isFun, isOutstanding, isPastime, isTryThis } from "@/components/guide/labels";
@@ -89,6 +90,20 @@ export function ExploreScreen() {
       <p className="mt-2 text-[0.75rem] leading-snug text-ivory-3">
         Two different goals. Counts include only what you can currently see, so nothing ahead is implied.
       </p>
+
+      <Link
+        href="/wardrobe"
+        className="tap mt-4 flex min-h-14 items-center gap-3 rounded-[var(--radius-card)] border border-rule-strong bg-panel px-4 py-3 hover:bg-panel-2"
+      >
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-coral/15 text-coral">
+          <Shirt size={19} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[1rem] font-medium text-ivory">Wardrobe</span>
+          <span className="block text-[0.8125rem] leading-snug text-ivory-3">Outfit ideas from the clothes you own</span>
+        </span>
+        <ChevronRight size={18} aria-hidden className="shrink-0 text-ivory-3" />
+      </Link>
 
       <div className="-mx-4 mt-5 overflow-x-auto px-4 [scrollbar-width:none]" role="toolbar" aria-label="Filters">
         <div className="flex w-max gap-2">

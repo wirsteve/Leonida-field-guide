@@ -5,8 +5,8 @@
  * It NEVER caches /api/* responses (guide content is filtered per request and
  * served no-store) and never touches IndexedDB, so updates can't erase progress.
  */
-const VERSION = "lfg-shell-v1";
-const SHELL = ["/", "/strategy", "/money", "/explore", "/journal", "/manifest.webmanifest", "/icons/icon-192.png"];
+const VERSION = "lfg-shell-v2";
+const SHELL = ["/", "/missions", "/money", "/explore", "/journal", "/wardrobe", "/play", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

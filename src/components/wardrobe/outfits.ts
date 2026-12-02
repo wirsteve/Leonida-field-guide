@@ -1,0 +1,439 @@
+/**
+ * Outfit ideas from clothes the player owns in the game. Pure rules, no AI and
+ * no catalogue: the player types what they own, we guess the slot, colour and
+ * vibe from the name, and score combinations with simple styling rules.
+ */
+
+import type {
+  SavedLook,
+  Wardrobe,
+  WardrobeColour as Colour,
+  WardrobeItem,
+  WardrobeOccasion as OccasionId,
+  WardrobeSlot as Slot,
+  WardrobeVibe as Vibe,
+  WardrobeWho as Who,
+} from "@/contracts";
+
+export type { Colour, OccasionId, SavedLook, Slot, Vibe, Wardrobe, WardrobeItem, Who };
+export const WHO: Who[] = ["Jason", "Lucia"];
+
+export const SLOTS: { id: Slot; label: string }[] = [
+  { id: "hat", label: "Hat" },
+  { id: "glasses", label: "Glasses" },
+  { id: "top", label: "Top" },
+  { id: "outer", label: "Jacket" },
+  { id: "bottom", label: "Bottoms" },
+  { id: "onepiece", label: "One-piece" },
+  { id: "shoes", label: "Shoes" },
+  { id: "accessory", label: "Accessory" },
+];
+export const SLOT_LABEL = Object.fromEntries(SLOTS.map((s) => [s.id, s.label])) as Record<Slot, string>;
+
+export const COLOURS: { id: Colour; label: string; swatch: string }[] = [
+  { id: "black", label: "Black", swatch: "#111111" },
+  { id: "white", label: "White", swatch: "#f4f1ea" },
+  { id: "grey", label: "Grey", swatch: "#8a8a8a" },
+  { id: "navy", label: "Navy", swatch: "#1f2b4d" },
+  { id: "beige", label: "Beige / tan", swatch: "#cdb38b" },
+  { id: "brown", label: "Brown", swatch: "#6b4428" },
+  { id: "denim", label: "Denim", swatch: "#4a6b94" },
+  { id: "red", label: "Red", swatch: "#d23b3b" },
+  { id: "orange", label: "Orange", swatch: "#ec7a2d" },
+  { id: "yellow", label: "Yellow", swatch: "#f0c83a" },
+  { id: "green", label: "Green", swatch: "#3f8a4d" },
+  { id: "teal", label: "Teal", swatch: "#1f9e98" },
+  { id: "blue", label: "Blue", swatch: "#2f6fe0" },
+  { id: "purple", label: "Purple", swatch: "#8b4fc9" },
+  { id: "pink", label: "Pink", swatch: "#ec6aa8" },
+  { id: "print", label: "Print / pattern", swatch: "conic-gradient(#ec7a2d 0 25%, #1f9e98 0 50%, #f0c83a 0 75%, #ec6aa8 0)" },
+  { id: "metallic", label: "Gold / silver", swatch: "linear-gradient(135deg, #f3d77a, #a8a8a8)" },
+];
+export const COLOUR_LABEL = Object.fromEntries(COLOURS.map((c) => [c.id, c.label])) as Record<Colour, string>;
+
+export const VIBES: { id: Vibe; label: string }[] = [
+  { id: "casual", label: "Casual" },
+  { id: "beach", label: "Beach" },
+  { id: "street", label: "Street" },
+  { id: "smart", label: "Smart" },
+  { id: "sporty", label: "Sporty" },
+  { id: "tactical", label: "Tactical" },
+  { id: "flashy", label: "Flashy" },
+];
+
+
+
+
+export const EMPTY_WARDROBE: Wardrobe = { items: [], looks: [] };
+
+// ── Guessing from a name ────────────────────────────────────────────────────
+
+const SLOT_WORDS: Record<Slot, string[]> = {
+  hat: ["hat", "cap", "beanie", "bucket", "visor", "fedora", "snapback", "beret", "helmet", "headband", "durag", "trucker"],
+  glasses: ["glasses", "sunglasses", "shades", "aviators", "sunnies", "goggles"],
+  top: ["shirt", "tee", "t-shirt", "tshirt", "tank", "top", "polo", "hoodie", "sweater", "sweatshirt", "jersey", "blouse", "crop", "button-up", "camisole", "cami", "henley", "turtleneck", "bikini top", "bra", "vest top", "singlet", "corset"],
+  outer: ["jacket", "coat", "blazer", "bomber", "windbreaker", "cardigan", "parka", "puffer", "trench", "vest", "gilet", "kimono", "overshirt", "flannel"],
+  bottom: ["jeans", "pants", "trousers", "shorts", "skirt", "cargos", "cargo", "joggers", "leggings", "chinos", "sweatpants", "slacks", "trunks", "bikini bottoms"],
+  onepiece: ["dress", "jumpsuit", "romper", "suit", "overalls", "tracksuit", "swimsuit", "one-piece", "onesie", "coveralls", "gown", "playsuit"],
+  shoes: ["shoes", "sneakers", "trainers", "boots", "heels", "sandals", "flip-flops", "flip flops", "slides", "loafers", "kicks", "pumps", "wedges", "high-tops", "slippers", "oxfords", "runners"],
+  accessory: ["chain", "necklace", "watch", "bag", "purse", "earrings", "bracelet", "ring", "belt", "gloves", "mask", "bandana", "scarf", "backpack", "grills", "anklet", "tie", "choker"],
+};
+
+const COLOUR_WORDS: [Colour, string[]][] = [
+  ["print", ["floral", "hawaiian", "camo", "leopard", "zebra", "plaid", "tartan", "striped", "stripe", "graphic", "tie-dye", "tie dye", "paisley", "print", "pattern", "checked", "checkered", "flannel", "snakeskin", "cheetah"]],
+  ["metallic", ["gold", "silver", "chrome", "sequin", "glitter", "metallic", "rhinestone"]],
+  ["black", ["black", "jet", "onyx"]],
+  ["white", ["white", "ivory", "cream", "off-white"]],
+  ["grey", ["grey", "gray", "charcoal", "heather", "ash", "slate"]],
+  ["navy", ["navy", "midnight"]],
+  ["beige", ["beige", "tan", "khaki", "sand", "camel", "stone", "nude", "taupe", "oat"]],
+  ["brown", ["brown", "chocolate", "mocha", "leather", "suede", "cognac", "rust"]],
+  ["red", ["red", "maroon", "burgundy", "crimson", "wine", "cherry", "scarlet"]],
+  ["orange", ["orange", "peach", "coral", "tangerine", "neon orange"]],
+  ["yellow", ["yellow", "mustard", "lemon", "canary"]],
+  ["green", ["green", "olive", "lime", "mint", "sage", "emerald", "forest", "army"]],
+  ["teal", ["teal", "turquoise", "aqua", "cyan"]],
+  ["blue", ["blue", "royal", "cobalt", "sky", "baby blue", "electric blue"]],
+  ["purple", ["purple", "lilac", "lavender", "violet", "plum", "mauve"]],
+  ["pink", ["pink", "magenta", "fuchsia", "rose", "blush", "hot pink"]],
+  ["denim", ["denim", "jean", "jeans", "chambray"]],
+];
+
+const VIBE_WORDS: Record<Vibe, string[]> = {
+  casual: ["tee", "t-shirt", "jeans", "hoodie", "sweater", "cardigan", "chinos"],
+  beach: ["hawaiian", "swim", "board", "flip", "sandals", "tank", "bikini", "trunks", "sun hat", "visor", "linen", "slides", "shorts", "floral", "sunglasses", "shades", "sunnies", "bucket"],
+  street: ["sunglasses", "shades", "hoodie", "snapback", "sneakers", "cargo", "chain", "bucket", "joggers", "graphic", "durag", "high-tops", "bomber", "grills", "trucker", "kicks", "puffer"],
+  smart: ["blazer", "suit", "loafers", "button-up", "chinos", "dress", "heels", "watch", "polo", "slacks", "trench", "oxfords", "tie", "pumps", "fedora", "gown"],
+  sporty: ["track", "jersey", "joggers", "running", "gym", "leggings", "sweatpants", "windbreaker", "runners", "trainers", "headband", "sports", "basketball"],
+  tactical: ["cargo", "combat", "boots", "gloves", "mask", "tactical", "balaclava", "camo", "utility", "work", "military", "army", "coveralls"],
+  flashy: ["sequin", "gold", "metallic", "leopard", "neon", "chain", "fur", "glitter", "rhinestone", "snakeskin", "cheetah", "sparkle", "silk", "satin"],
+};
+
+const tokens = (name: string) => ` ${name.toLowerCase().replace(/[^a-z0-9-]+/g, " ").trim()} `;
+const has = (text: string, word: string) => text.includes(` ${word} `) || text.includes(` ${word}s `);
+
+/** Best guess of slot, colour and vibes from a name like "red bucket hat". */
+export function guessItem(name: string): { slot: Slot; colour: Colour; vibes: Vibe[] } {
+  const text = tokens(name);
+  // The last clothing word wins: "shirt dress" is a dress, "denim jacket" a jacket.
+  let slot: Slot = "top";
+  let end = -1;
+  let length = 0;
+  for (const [s, words] of Object.entries(SLOT_WORDS) as [Slot, string[]][]) {
+    for (const w of words) {
+      for (const form of [w, `${w}s`]) {
+        const i = text.lastIndexOf(` ${form} `);
+        if (i < 0) continue;
+        const e = i + form.length;
+        // Latest-ending word wins; on a tie, the longer phrase ("bikini top" over "top").
+        if (e > end || (e === end && form.length > length)) {
+          end = e;
+          length = form.length;
+          slot = s;
+        }
+      }
+    }
+  }
+  let colour: Colour | null = null;
+  for (const [c, words] of COLOUR_WORDS) {
+    if (words.some((w) => has(text, w))) {
+      // Denim only names the colour when nothing else does ("black jeans" are black).
+      if (c === "denim" && colour) continue;
+      colour = colour ?? c;
+    }
+  }
+  const jeans = has(text, "jean") || has(text, "denim");
+  if (!colour) colour = jeans ? "denim" : "black";
+  // "Blue jeans" are just jeans: denim reads as a neutral.
+  if (jeans && colour === "blue") colour = "denim";
+  const vibes = (Object.entries(VIBE_WORDS) as [Vibe, string[]][]).filter(([, words]) => words.some((w) => has(text, w))).map(([v]) => v);
+  if (colour === "metallic" && !vibes.includes("flashy")) vibes.push("flashy");
+  return { slot, colour, vibes: vibes.length ? vibes : ["casual"] };
+}
+
+/** Split a pasted list ("red cap, white tee\nblack jeans") into item names. */
+export function splitNames(text: string): string[] {
+  return text
+    .split(/[\n,;]+/)
+    .map((s) => s.trim().replace(/^[-*•\d.)\s]+/, "").trim())
+    .filter((s) => s.length > 0)
+    .slice(0, 50);
+}
+
+// ── Occasions ───────────────────────────────────────────────────────────────
+
+export interface Occasion {
+  id: OccasionId;
+  label: string;
+  vibes: Vibe[];
+  /** Shown when every piece fits the occasion. */
+  fits: string;
+}
+export const OCCASIONS: Occasion[] = [
+  { id: "any", label: "Surprise me", vibes: [], fits: "" },
+  { id: "beach", label: "Beach day", vibes: ["beach", "casual"], fits: "Light and loose: every piece belongs at the beach." },
+  { id: "night", label: "Night out", vibes: ["smart", "flashy", "street"], fits: "Every piece is night-out ready." },
+  { id: "street", label: "Street style", vibes: ["street", "casual", "sporty"], fits: "Every piece has street credibility." },
+  { id: "lowkey", label: "Low profile", vibes: ["tactical", "casual"], fits: "Practical pieces that don't draw the eye." },
+  { id: "sporty", label: "Sporty", vibes: ["sporty", "street"], fits: "Built to move in." },
+  { id: "photo", label: "Photo op", vibes: ["flashy", "beach", "street", "smart"], fits: "Every piece earns its place in the shot." },
+];
+
+// ── Styling rules ───────────────────────────────────────────────────────────
+
+const EXTRA = new Set<Slot>(["outer", "hat", "glasses", "accessory"]);
+const WARM = /\b(hoodie|sweater|sweatshirt|jumper|coat|parka|puffer|boots|leggings|turtleneck|beanie|gloves|cardigan|scarf)s?\b/i;
+const NEUTRAL = new Set<Colour>(["black", "white", "grey", "navy", "beige", "brown", "denim"]);
+const BRIGHT = new Set<Colour>(["red", "orange", "yellow", "pink", "purple", "print", "metallic", "teal", "blue", "green"]);
+const DARK = new Set<Colour>(["black", "grey", "navy", "brown"]);
+/** Colour wheel order for "next to each other" (analogous) and "opposite" (complementary). */
+const WHEEL: Colour[] = ["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink"];
+const OPPOSITES: [Colour, Colour][] = [
+  ["blue", "orange"],
+  ["purple", "yellow"],
+  ["pink", "green"],
+  ["teal", "orange"],
+  ["red", "teal"],
+  ["teal", "pink"],
+];
+
+function hueRelation(a: Colour, b: Colour): "same" | "next" | "opposite" | "clash" {
+  if (a === b) return "same";
+  if (OPPOSITES.some(([x, y]) => (x === a && y === b) || (x === b && y === a))) return "opposite";
+  const i = WHEEL.indexOf(a);
+  const j = WHEEL.indexOf(b);
+  const d = Math.min(Math.abs(i - j), WHEEL.length - Math.abs(i - j));
+  return d === 1 ? "next" : "clash";
+}
+
+export interface Outfit {
+  who: Who;
+  pieces: WardrobeItem[];
+  score: number;
+  why: string[];
+}
+
+const ORDER: Slot[] = ["hat", "glasses", "outer", "top", "onepiece", "bottom", "shoes", "accessory"];
+const sortPieces = (pieces: WardrobeItem[]) => [...pieces].sort((a, b) => ORDER.indexOf(a.slot) - ORDER.indexOf(b.slot));
+
+/** Score an outfit and explain the two or three rules that matter most. */
+export function scoreOutfit(pieces: WardrobeItem[], occasion: Occasion, accent?: Colour): { score: number; why: string[] } {
+  let score = 0;
+  const notes: { weight: number; text: string }[] = [];
+  const note = (weight: number, text: string) => notes.push({ weight, text });
+
+  // Extras (jacket, hat, glasses, accessory) have to earn their place.
+  score -= pieces.filter((p) => EXTRA.has(p.slot)).length * 1.5;
+
+  // Vibe fit: pieces that suit the occasion count for it, ones that don't count against.
+  if (occasion.vibes.length) {
+    const fit = (p: WardrobeItem) => p.vibes.some((v) => occasion.vibes.includes(v));
+    const fits = pieces.filter(fit).length;
+    score += fits * 2 - (pieces.length - fits) * 1.5;
+    if (fits === pieces.length && occasion.fits) note(2, occasion.fits);
+  }
+  if (occasion.id === "beach") {
+    for (const p of pieces) {
+      if (p.slot === "outer" || WARM.test(p.name)) score -= 4;
+      if (p.vibes.includes("tactical") || p.vibes.includes("smart")) score -= 2;
+    }
+  }
+  if (occasion.id === "night" && pieces.some((p) => p.vibes.includes("beach"))) score -= 2;
+
+  // Colour.
+  const hues = pieces.map((p) => p.colour).filter((c) => !NEUTRAL.has(c) && c !== "metallic" && c !== "print");
+  const distinct = [...new Set(hues)];
+  const prints = pieces.filter((p) => p.colour === "print").length;
+  const metals = pieces.filter((p) => p.colour === "metallic").length;
+
+  if (prints > 1) {
+    score -= 5;
+  } else if (prints === 1) {
+    if (distinct.length === 0) {
+      score += 3;
+      note(3, "One printed piece with plain colours around it, so the print does the talking.");
+    } else if (distinct.length === 1) {
+      score += 0;
+    } else score -= 3;
+  }
+
+  if (distinct.length === 0 && prints === 0) {
+    const dark = pieces.every((p) => DARK.has(p.colour));
+    score += occasion.id === "lowkey" ? 4 : occasion.id === "photo" ? -1 : 1;
+    note(occasion.id === "lowkey" ? 3 : 1, dark ? "All dark and plain: nothing stands out." : "Clean neutrals that always work.");
+  } else if (distinct.length === 1) {
+    const c = distinct[0];
+    const echoes = hues.length;
+    score += 3 + (echoes > 1 ? 2 : 0);
+    note(
+      3,
+      echoes > 1
+        ? `${COLOUR_LABEL[c]} repeats across ${echoes} pieces over a neutral base, so it looks planned.`
+        : `A neutral base with one pop of ${COLOUR_LABEL[c].toLowerCase()}.`,
+    );
+  } else if (distinct.length === 2) {
+    const rel = hueRelation(distinct[0], distinct[1]);
+    if (rel === "opposite") {
+      score += 2;
+      note(2, `${COLOUR_LABEL[distinct[0]]} and ${COLOUR_LABEL[distinct[1]].toLowerCase()} sit opposite each other, so they pop.`);
+    } else if (rel === "next") {
+      score += 1;
+      note(1, `${COLOUR_LABEL[distinct[0]]} and ${COLOUR_LABEL[distinct[1]].toLowerCase()} sit side by side, an easy pairing.`);
+    } else score -= occasion.id === "photo" ? 0 : 3;
+  } else if (distinct.length > 2) {
+    score -= occasion.id === "photo" ? 1 : 5;
+    if (occasion.id === "photo") note(1, "Loud on purpose: it's for the photo.");
+  }
+
+  if (metals === 1) {
+    score += 1;
+    note(1, "One metallic touch adds a bit of shine.");
+  } else if (metals > 1) score += occasion.id === "night" || occasion.id === "photo" ? 1 : -2;
+
+  if (occasion.id === "lowkey") {
+    for (const p of pieces) score += BRIGHT.has(p.colour) ? -3 : DARK.has(p.colour) ? 1 : 0;
+  }
+  if (occasion.id === "photo" && (distinct.length > 0 || prints > 0 || metals > 0)) score += 2;
+
+  if (accent) {
+    if (pieces.some((p) => p.colour === accent)) {
+      score += 4;
+      note(4, `The ${COLOUR_LABEL[accent].toLowerCase()} ties both looks together.`);
+    } else score -= 2;
+  }
+
+  const why = notes
+    .sort((a, b) => b.weight - a.weight)
+    .map((n) => n.text)
+    .filter((t, i, all) => all.indexOf(t) === i)
+    .slice(0, 2);
+  return { score, why };
+}
+
+/** A small seeded random generator, so Shuffle is repeatable for a given seed. */
+function random(seed: number) {
+  let x = (seed ^ 0x9e3779b9) >>> 0 || 1;
+  return () => {
+    x ^= x << 13;
+    x >>>= 0;
+    x ^= x >>> 17;
+    x ^= x << 5;
+    x >>>= 0;
+    return x / 4294967296;
+  };
+}
+
+export interface MissingPieces {
+  who: Who;
+  need: string[];
+}
+
+/** What's missing before outfit ideas are possible. */
+export function missingPieces(items: WardrobeItem[], who: Who): MissingPieces | null {
+  const mine = items.filter((i) => i.who === who);
+  const hasBase = mine.some((i) => i.slot === "onepiece") || (mine.some((i) => i.slot === "top") && mine.some((i) => i.slot === "bottom"));
+  if (hasBase) return null;
+  const need: string[] = [];
+  if (!mine.some((i) => i.slot === "top")) need.push("a top");
+  if (!mine.some((i) => i.slot === "bottom")) need.push("some bottoms");
+  return { who, need };
+}
+
+/**
+ * Up to `count` outfit ideas for one character. Every idea has a base (top and
+ * bottoms, or a one-piece), shoes when any are owned, and extras only when they
+ * make the look better. Ideas differ from each other by at least two pieces.
+ */
+export function suggestOutfits(
+  items: WardrobeItem[],
+  who: Who,
+  occasion: Occasion,
+  seed = 1,
+  count = 3,
+  accent?: Colour,
+): Outfit[] {
+  const mine = items.filter((i) => i.who === who);
+  const by = (slot: Slot) => mine.filter((i) => i.slot === slot);
+  const tops = by("top");
+  const bottoms = by("bottom");
+  const shoes = by("shoes");
+  const bases: WardrobeItem[][] = [...by("onepiece").map((o) => [o]), ...tops.flatMap((t) => bottoms.map((b) => [t, b]))];
+  if (bases.length === 0) return [];
+  const rand = random(seed);
+  // "Surprise me" leans on chance more; occasions lean on the rules.
+  const noise = () => rand() * (occasion.id === "any" ? 5 : 2.5);
+
+  const withShoes = shoes.length ? bases.flatMap((b) => shoes.map((s) => [...b, s])) : bases;
+  // Keep the search small on big wardrobes.
+  const MAX = 1500;
+  const candidates = withShoes.length > MAX ? withShoes.map((c) => ({ c, k: rand() })).sort((a, b) => a.k - b.k).slice(0, MAX).map((x) => x.c) : withShoes;
+
+  const extras: Slot[] = ["outer", "hat", "glasses", "accessory"];
+  const built = candidates.map((base) => {
+    let pieces = base;
+    let { score } = scoreOutfit(pieces, occasion, accent);
+    score += noise();
+    for (const slot of extras) {
+      let best: { pieces: WardrobeItem[]; score: number } | null = null;
+      for (const extra of by(slot)) {
+        const next = [...pieces, extra];
+        const s = scoreOutfit(next, occasion, accent).score + noise() * 0.6;
+        if (s > score && (!best || s > best.score)) best = { pieces: next, score: s };
+      }
+      if (best) {
+        pieces = best.pieces;
+        score = best.score;
+      }
+    }
+    return { pieces, score };
+  });
+
+  // Pick ideas one at a time, nudging away from pieces already used so the
+  // three ideas feel different (not the same cap on every look).
+  const chosen: Outfit[] = [];
+  const used = new Map<string, number>();
+  const remaining = [...built];
+  while (chosen.length < count && remaining.length) {
+    let bestIndex = -1;
+    let bestScore = -Infinity;
+    remaining.forEach((b, i) => {
+      const ids = new Set(b.pieces.map((p) => p.id));
+      const tooClose = chosen.some((o) => {
+        const shared = o.pieces.filter((p) => ids.has(p.id)).length;
+        return Math.max(o.pieces.length, b.pieces.length) - shared < 2;
+      });
+      if (tooClose) return;
+      const reuse = b.pieces.reduce((sum, p) => sum + (used.get(p.id) ?? 0), 0);
+      const adjusted = b.score - reuse * 1.2;
+      if (adjusted > bestScore) {
+        bestScore = adjusted;
+        bestIndex = i;
+      }
+    });
+    if (bestIndex < 0) break;
+    const [b] = remaining.splice(bestIndex, 1);
+    b.pieces.forEach((p) => used.set(p.id, (used.get(p.id) ?? 0) + 1));
+    const { score, why } = scoreOutfit(b.pieces, occasion, accent);
+    chosen.push({ who, pieces: sortPieces(b.pieces), score, why });
+  }
+  return chosen;
+}
+
+/** The colour both characters could wear to match: owned by both, most wearable first. */
+export function sharedAccent(items: WardrobeItem[]): Colour | null {
+  const colours = (who: Who) => new Set(items.filter((i) => i.who === who).map((i) => i.colour));
+  const jason = colours("Jason");
+  const lucia = colours("Lucia");
+  const shared = [...jason].filter((c) => lucia.has(c));
+  const ranked = shared.sort((a, b) => Number(NEUTRAL.has(a)) - Number(NEUTRAL.has(b)) || Number(a === "print") - Number(b === "print"));
+  return ranked[0] ?? null;
+}
+
+/** Merge two wardrobes (backup import): union by id, the newer copy wins on clashes. */
+export function mergeWardrobes(local: Wardrobe, incoming: Wardrobe): Wardrobe {
+  const items = new Map(local.items.map((i) => [i.id, i]));
+  incoming.items.forEach((i) => items.set(i.id, i));
+  const looks = new Map(local.looks.map((l) => [l.id, l]));
+  incoming.looks.forEach((l) => looks.set(l.id, l));
+  return { items: [...items.values()], looks: [...looks.values()] };
+}

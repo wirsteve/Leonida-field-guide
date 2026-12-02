@@ -13,6 +13,7 @@ import { z } from "zod";
 import type { SourceEvidence } from "./evidence";
 import type { GuideDataset, GuideRecord, PublicContent, Requirement } from "./guide-record";
 import type { BackupFile, PlayerState, ProgressSnapshot, ProgressUpdate } from "./player-state";
+import type { Wardrobe } from "./wardrobe";
 
 const id = z.string().min(1).max(120).regex(/^[a-z0-9][a-z0-9-]*$/, "ids are lowercase kebab-case");
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -89,12 +90,39 @@ export const playerStateSchema: z.ZodType<PlayerState> = z.object({
   ),
 });
 
+const wardrobeId = z.string().min(1).max(64);
+export const wardrobeSchema: z.ZodType<Wardrobe> = z.object({
+  items: z
+    .array(
+      z.object({
+        id: wardrobeId,
+        who: z.enum(["Jason", "Lucia"]),
+        slot: z.enum(["hat", "glasses", "top", "outer", "bottom", "onepiece", "shoes", "accessory"]),
+        name: z.string().min(1).max(80),
+        colour: z.enum(["black", "white", "grey", "navy", "beige", "brown", "denim", "red", "orange", "yellow", "green", "teal", "blue", "purple", "pink", "print", "metallic"]),
+        vibes: z.array(z.enum(["casual", "beach", "street", "smart", "sporty", "tactical", "flashy"])).max(7),
+      }),
+    )
+    .max(500),
+  looks: z
+    .array(
+      z.object({
+        id: wardrobeId,
+        who: z.enum(["Jason", "Lucia"]),
+        itemIds: z.array(wardrobeId).max(12),
+        occasion: z.enum(["any", "beach", "night", "street", "lowkey", "photo", "sporty"]),
+      }),
+    )
+    .max(200),
+});
+
 export const backupFileSchema: z.ZodType<BackupFile> = z.object({
   format: z.literal("leonida-field-guide-backup"),
   formatVersion: z.literal(1),
   exportedAt: isoDateTime,
   appVersion: z.string(),
   state: playerStateSchema,
+  wardrobe: wardrobeSchema.optional(),
 });
 
 // ── Authored guide dataset ──────────────────────────────────────────────────
