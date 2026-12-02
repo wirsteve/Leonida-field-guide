@@ -23,6 +23,8 @@ export interface Look {
   /** Extras that suit this look (kinds per slot). */
   extras: Partial<Record<Slot, Kind[]>>;
   maxExtras: number;
+  /** Colours extras must keep to (an all-black look keeps its jacket black). */
+  extraColours?: Colour[];
   /** Only for one character (most looks suit both). */
   who?: Who;
 }
@@ -148,6 +150,7 @@ export const LOOKS: Look[] = [
     ],
     extras: { outer: ["leatherjacket", "bomber", "blazer", "coat"], glasses: SHADES, accessory: [...JEWELLERY, "bag"], hat: ["cap", "beanie"] },
     maxExtras: 3,
+    extraColours: ["black", "metallic", "grey"],
   },
   {
     id: "streetwear",

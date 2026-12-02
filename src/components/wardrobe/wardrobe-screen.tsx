@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import {
   Camera,
+  Store,
   Bookmark,
   BookmarkCheck,
   Check,
@@ -56,6 +57,7 @@ import {
 import { useWardrobe, wardrobe } from "./store";
 import { FlatLay } from "./flat-lay";
 import { photos as photoStore, usePhotos } from "./photos";
+import { CatalogueSheet } from "./catalogue-sheet";
 
 const SWATCH = Object.fromEntries(COLOURS.map((c) => [c.id, c.swatch])) as Record<Colour, string>;
 
@@ -151,6 +153,7 @@ export function WardrobeScreen() {
   const [seed, setSeed] = useState(1);
   const [match, setMatch] = useState(false);
   const [lockId, setLockId] = useState<string | null>(null);
+  const [catalogueOpen, setCatalogueOpen] = useState(false);
   const ideasRef = useRef<HTMLElement>(null);
   const occasion = OCCASIONS.find((o) => o.id === occasionId) ?? OCCASIONS[0];
   const other: Who = who === "Jason" ? "Lucia" : "Jason";
@@ -200,6 +203,23 @@ export function WardrobeScreen() {
           </button>
         ))}
       </div>
+
+      <button
+        type="button"
+        onClick={() => setCatalogueOpen(true)}
+        className="tap mt-4 flex min-h-14 w-full items-center gap-3 rounded-[var(--radius-card)] border border-rule-strong bg-panel px-4 py-3 text-left hover:bg-panel-2"
+      >
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold/15 text-gold">
+          <Store size={19} aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[1rem] font-medium text-ivory">Shop catalogue</span>
+          <span className="block text-[0.8125rem] leading-snug text-ivory-3">
+            {who === "Lucia" ? "Pick Lucia's clothes from the real in-game items" : "Pick from the real in-game items (a short list for Jason)"}
+          </span>
+        </span>
+      </button>
+      <CatalogueSheet open={catalogueOpen} onClose={() => setCatalogueOpen(false)} who={who} />
 
       {mine.length < 6 && <QuickStart who={who} />}
 

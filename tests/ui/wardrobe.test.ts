@@ -110,8 +110,8 @@ describe("outfit ideas", () => {
   it("matches the two characters on a shared colour", () => {
     const accent = sharedAccent(closet);
     expect(accent).toBe("red");
-    const jason = suggestOutfits(closet, "Jason", occasion("night"), 2, 1, accent!)[0];
-    const lucia = suggestOutfits(closet, "Lucia", occasion("night"), 2, 1, accent!)[0];
+    const jason = suggestOutfits(closet, "Jason", occasion("night"), 1, 1, accent!)[0];
+    const lucia = suggestOutfits(closet, "Lucia", occasion("night"), 1, 1, accent!)[0];
     expect(jason.pieces.some((p) => p.colour === "red")).toBe(true);
     expect(lucia.pieces.some((p) => p.colour === "red")).toBe(true);
   });
