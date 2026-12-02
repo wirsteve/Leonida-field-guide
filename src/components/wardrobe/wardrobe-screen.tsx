@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import {
+  Camera,
   Bookmark,
   BookmarkCheck,
   Check,
@@ -54,6 +55,7 @@ import {
 } from "./outfits";
 import { useWardrobe, wardrobe } from "./store";
 import { FlatLay } from "./flat-lay";
+import { photos as photoStore, usePhotos } from "./photos";
 
 const SWATCH = Object.fromEntries(COLOURS.map((c) => [c.id, c.swatch])) as Record<Colour, string>;
 
@@ -64,6 +66,46 @@ function Swatch({ colour, className }: { colour: Colour; className?: string }) {
       className={cx("inline-block size-3.5 shrink-0 rounded-full ring-1 ring-inset ring-ivory/25", className)}
       style={{ background: SWATCH[colour] }}
     />
+  );
+}
+
+/** The player's own photo of a piece if they added one, else its colour swatch. */
+function Thumb({ item, className, swatchClassName }: { item: WardrobeItem; className?: string; swatchClassName?: string }) {
+  const photos = usePhotos();
+  const src = photos[item.id];
+  if (!src) return <Swatch colour={item.colour} className={swatchClassName} />;
+  // eslint-disable-next-line @next/next/no-img-element -- a local data URL, not a remote image
+  return <img src={src} alt="" className={cx("shrink-0 rounded-lg object-cover ring-1 ring-ivory/15", className ?? "size-9")} />;
+}
+
+/** "Add photo": the player's own screenshot or photo, kept on this device. */
+function PhotoButton({ id, label, has }: { id: string; label: string; has: boolean }) {
+  const { notify } = useActions();
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <Button size="sm" variant="quiet" onClick={() => input.current?.click()}>
+        <Camera size={14} aria-hidden /> {has ? "Change photo" : label}
+      </Button>
+      <input
+        ref={input}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        aria-label={label}
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (!file) return;
+          notify((await photoStore.set(id, file)) ? "Photo added" : "Couldn't use that photo");
+        }}
+      />
+      {has && (
+        <Button size="sm" variant="ghost" onClick={() => void photoStore.remove(id)}>
+          Remove photo
+        </Button>
+      )}
+    </>
   );
 }
 
@@ -254,39 +296,7 @@ export function WardrobeScreen() {
 
       <BuyNext who={who} items={items} />
 
-      {myLooks.length > 0 && (
-        <section className="mt-8" aria-label="Saved looks">
-          <SectionLabel>Saved looks</SectionLabel>
-          <ul className="space-y-2">
-            {myLooks.map((look) => {
-              const pieces = look.itemIds.map((id) => items.find((i) => i.id === id)).filter((i): i is WardrobeItem => Boolean(i));
-              return (
-                <li key={look.id} className="flex items-start gap-3 rounded-2xl border border-rule bg-panel/60 p-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="eyebrow text-gold">{OCCASIONS.find((o) => o.id === look.occasion)?.label ?? "Look"}</p>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.9rem] leading-snug text-ivory">
-                      {pieces.map((p) => (
-                        <span key={p.id} className="inline-flex items-center gap-1.5">
-                          <Swatch colour={p.colour} className="size-2.5" />
-                          {p.name}
-                        </span>
-                      ))}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Remove saved look"
-                    onClick={() => wardrobe.removeLook(look.id)}
-                    className="tap grid size-11 shrink-0 place-items-center rounded-full text-ivory-3 hover:text-ivory"
-                  >
-                    <Trash2 size={16} aria-hidden />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      {myLooks.length > 0 && <Lookbook looks={myLooks} items={items} />}
 
       <section className="mt-8" aria-label={`${who}'s clothes`}>
         <SectionLabel>{`${who}'s clothes · ${mine.length}`}</SectionLabel>
@@ -296,10 +306,73 @@ export function WardrobeScreen() {
           <ClothesList items={mine} onBuildAround={buildAround} />
         )}
         <p className="mt-4 text-[0.75rem] leading-snug text-ivory-3">
-          Saved on this device. Journal → Backup includes your wardrobe, so Send or Export moves it to another device too.
+          Saved on this device. Journal → Backup includes your wardrobe (not photos), so Send or Export moves it to another device too.
         </p>
       </section>
     </main>
+  );
+}
+
+/** Saved looks, each with the player's own screenshot of it if they add one. */
+function Lookbook({ looks, items }: { looks: ReturnType<typeof useWardrobe>["looks"]; items: WardrobeItem[] }) {
+  const photos = usePhotos();
+  return (
+    <section className="mt-8" aria-label="Lookbook">
+      <SectionLabel>Lookbook</SectionLabel>
+      <p className="-mt-1 mb-3 text-[0.8125rem] leading-snug text-ivory-3">
+        Saved looks. Wear one in the game, take a screenshot, and add it here.
+      </p>
+      <details className="-mt-1 mb-3 text-[0.8125rem] leading-snug text-ivory-3">
+        <summary className="tap min-h-11 cursor-pointer py-2 text-ivory-2">Getting console screenshots onto your phone</summary>
+        <p className="pb-2">
+          Take a screenshot on your console, then use the PlayStation App or Xbox app to save it to your phone. Or just take a photo of the TV. Photos stay on
+          this device and are never uploaded.
+        </p>
+      </details>
+      <ul className="space-y-3">
+        {looks.map((look) => {
+          const pieces = look.itemIds.map((id) => items.find((i) => i.id === id)).filter((i): i is WardrobeItem => Boolean(i));
+          const src = photos[look.id];
+          return (
+            <li key={look.id} className="overflow-hidden rounded-2xl border border-rule bg-panel/60">
+              {src ? (
+                // eslint-disable-next-line @next/next/no-img-element -- a local data URL, not a remote image
+                <img src={src} alt={`Your photo of this ${look.who} look`} className="aspect-video w-full object-cover" />
+              ) : (
+                <FlatLay pieces={pieces} className="h-[160px] rounded-none" />
+              )}
+              <div className="flex items-start gap-3 p-3">
+                <div className="min-w-0 flex-1">
+                  <p className="eyebrow text-gold">{OCCASIONS.find((o) => o.id === look.occasion)?.label ?? "Look"}</p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.9rem] leading-snug text-ivory">
+                    {pieces.map((p) => (
+                      <span key={p.id} className="inline-flex items-center gap-1.5">
+                        <Thumb item={p} className="size-5 rounded" swatchClassName="size-2.5" />
+                        {p.name}
+                      </span>
+                    ))}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <PhotoButton id={look.id} label="Add your screenshot" has={Boolean(src)} />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Remove saved look"
+                  onClick={() => {
+                    wardrobe.removeLook(look.id);
+                    void photoStore.remove(look.id);
+                  }}
+                  className="tap grid size-11 shrink-0 place-items-center rounded-full text-ivory-3 hover:text-ivory"
+                >
+                  <Trash2 size={16} aria-hidden />
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -330,6 +403,9 @@ function OutfitCard({
   const saved = (o: Outfit) => looks.some((l) => [...l.itemIds].sort().join() === key(o));
   const all = partner ? [outfit, partner] : [outfit];
   const isSaved = all.every(saved);
+  const photos = usePhotos();
+  const savedLook = looks.find((l) => [...l.itemIds].sort().join() === key(outfit));
+  const lookPhoto = !partner && savedLook ? photos[savedLook.id] : undefined;
 
   const swap = (piece: WardrobeItem) => {
     const options = swapOptions(outfit, piece.id, items, occasion, ctx);
@@ -373,6 +449,9 @@ function OutfitCard({
             <FlatLay pieces={partner.pieces} className="h-[180px]" />
           </div>
         </div>
+      ) : lookPhoto ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a local data URL, not a remote image
+        <img src={lookPhoto} alt="Your photo of this look" className="mt-2 aspect-video w-full rounded-2xl object-cover" />
       ) : (
         <FlatLay pieces={outfit.pieces} className="mt-2" />
       )}
@@ -436,7 +515,7 @@ function Pieces({
       <ul className="space-y-0.5">
         {outfit.pieces.map((p) => (
           <li key={p.id} className="flex min-h-9 items-center gap-2.5 text-[1rem] text-ivory">
-            <Swatch colour={p.colour} />
+            <Thumb item={p} className="size-8" />
             <span className="min-w-0 flex-1">
               {p.name}
               {p.favourite && <Star size={12} aria-label="favourite" className="ml-1.5 inline fill-gold text-gold" />}
@@ -558,7 +637,9 @@ function AddClothes({ who }: { who: Who }) {
           className="w-full resize-none rounded-2xl border border-rule-strong bg-ink/40 px-3.5 py-3 text-[1rem] text-ivory placeholder:text-ivory-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-sea"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
-          <p className="text-[0.75rem] leading-snug text-ivory-3">Separate items with commas. Colour and type are guessed; tap an item below to fix them.</p>
+          <p className="text-[0.75rem] leading-snug text-ivory-3">
+            Separate items with commas. Colour and type are guessed; tap an item below to fix them or add your own photo of it.
+          </p>
           <Button type="submit" variant="primary" disabled={!names.length} className="shrink-0">
             <Plus size={16} aria-hidden /> Add{names.length > 1 ? ` ${names.length}` : ""}
           </Button>
@@ -628,7 +709,7 @@ function ClothesList({ items, onBuildAround }: { items: WardrobeItem[]; onBuildA
                   onClick={() => setOpen((o) => (o === item.id ? null : item.id))}
                   className="tap flex min-h-12 w-full items-center gap-3 px-3.5 text-left"
                 >
-                  <Swatch colour={item.colour} />
+                  <Thumb item={item} />
                   <span className="min-w-0 flex-1 text-[0.95rem] text-ivory">
                     {item.name}
                     {item.favourite && <Star size={12} aria-label="favourite" className="ml-1.5 inline fill-gold text-gold" />}
@@ -671,6 +752,7 @@ function ItemEditor({ item, onDone, onBuildAround }: { item: WardrobeItem; onDon
           <Star size={14} aria-hidden className={item.favourite ? "fill-gold text-gold" : undefined} /> {item.favourite ? "Favourite" : "Mark favourite"}
         </Button>
       </div>
+      <ItemPhoto item={item} />
       <div className="grid grid-cols-2 gap-2">
         <label className="text-[0.75rem] text-ivory-3">
           Type
@@ -715,6 +797,7 @@ function ItemEditor({ item, onDone, onBuildAround }: { item: WardrobeItem; onDon
           variant="ghost"
           onClick={() => {
             wardrobe.remove(item.id);
+            void photoStore.remove(item.id);
             onDone();
           }}
         >
@@ -723,6 +806,22 @@ function ItemEditor({ item, onDone, onBuildAround }: { item: WardrobeItem; onDon
         <Button size="sm" variant="quiet" onClick={onDone}>
           Done
         </Button>
+      </div>
+    </div>
+  );
+}
+
+function ItemPhoto({ item }: { item: WardrobeItem }) {
+  const photos = usePhotos();
+  const src = photos[item.id];
+  return (
+    <div className="flex items-center gap-3">
+      {src && (
+        // eslint-disable-next-line @next/next/no-img-element -- a local data URL, not a remote image
+        <img src={src} alt={`Your photo of ${item.name}`} className="size-16 shrink-0 rounded-xl object-cover ring-1 ring-ivory/15" />
+      )}
+      <div className="flex flex-wrap gap-2">
+        <PhotoButton id={item.id} label="Add photo" has={Boolean(src)} />
       </div>
     </div>
   );
