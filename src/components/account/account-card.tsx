@@ -35,9 +35,25 @@ export function AccountCard() {
       </p>
 
       {!a.configured && (
-        <p className="mt-2 text-[0.9rem] leading-relaxed text-ivory-2">
-          Sync isn&apos;t switched on for this site yet. Your progress is saved on this device; use Backup below to move it.
-        </p>
+        <>
+          <p className="mt-2 text-[0.9rem] leading-relaxed text-ivory-2">
+            Sync isn&apos;t switched on for this site yet. Your progress is saved on this device; use Backup below to move it.
+          </p>
+          <details className="mt-2 text-[0.8125rem] leading-relaxed text-ivory-3">
+            <summary className="tap min-h-11 cursor-pointer py-2 text-ivory-2">How to switch it on (site owner, about 2 minutes)</summary>
+            <ol className="mt-1 list-decimal space-y-1 pl-5">
+              <li>In Vercel, open this project, then Storage.</li>
+              <li>Create Database, choose Upstash for Redis (Free plan).</li>
+              <li>Connect it to this project for all environments.</li>
+              <li>Deployments, then Redeploy the latest one.</li>
+            </ol>
+            <p className="mt-2">
+              {a.storageVariables.length
+                ? `The site can see ${a.storageVariables.join(", ")}, but not the Upstash REST URL and token. Reconnect and pick Upstash for Redis.`
+                : "No database is connected to this deployment yet (or it needs a redeploy)."}
+            </p>
+          </details>
+        </>
       )}
 
       {a.configured && !a.signedIn && (

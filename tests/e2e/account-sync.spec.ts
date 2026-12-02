@@ -69,10 +69,24 @@ test("create an account with a passkey, sync, and pick progress up on a second d
   await phone.goto("/missions");
   await expect(phone.getByRole("main").getByRole("button", { name: "Mark Check Out McKittrick Farm complete" })).toBeVisible();
 
-  // Sign out keeps local progress.
+  // Sign out, then back in.
   await web.goto("/journal");
   await webCard.getByRole("button", { name: "Sign out" }).click();
   await expect(webCard.getByRole("button", { name: "Sign in" })).toBeVisible();
+  await webCard.getByRole("button", { name: "Sign in" }).click();
+  await expect(webCard.getByText(/^Synced/)).toBeVisible();
+
+  // Deleting the account on the phone signs the web out too (it can't re-upload the data).
+  await phone.goto("/journal");
+  await card.getByRole("button", { name: "Delete account and synced progress" }).click();
+  await card.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(card.getByText(/every device signed out/)).toBeVisible();
+  await webCard.getByRole("button", { name: "Sync now" }).click();
+  await expect(webCard.getByText(/signed out on this device/)).toBeVisible();
+  await expect(webCard.getByRole("button", { name: "Sign in" })).toBeVisible();
+  // Local progress stays on both devices.
+  await web.goto("/missions");
+  await expect(web.getByRole("main").getByRole("button", { name: "Mark Check Out McKittrick Farm complete" })).toBeVisible();
   await phoneCtx.close();
   await webCtx.close();
 });

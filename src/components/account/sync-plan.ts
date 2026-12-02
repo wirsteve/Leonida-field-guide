@@ -4,6 +4,13 @@ export interface SyncMeta {
   rev: number;
   dirty: boolean;
   lastSyncedAt?: string;
+  /** Counts local changes, so a sync can tell whether one landed while it ran. */
+  changes?: number;
+}
+
+/** Record a local change (the app calls this on every progress edit). */
+export function withLocalChange(meta: SyncMeta): SyncMeta {
+  return { ...meta, dirty: true, changes: (meta.changes ?? 0) + 1 };
 }
 
 export type PullPlan = "nothing" | "push" | "replace" | "merge-then-push";

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { Download, FileUp, RotateCcw, Trash2, Undo2 } from "lucide-react";
 import type { ImportPreview } from "@/contracts";
-import { useGuide } from "@/components/guide/guide-provider";
+import { LOCAL_CHANGE, useGuide } from "@/components/guide/guide-provider";
 import { useActions } from "@/components/shell/actions-provider";
 import { PageHeader } from "@/components/shell/masthead";
 import { Button, Card, SectionLabel } from "@/components/ui/primitives";
@@ -12,6 +12,7 @@ import { cx } from "@/components/ui/cx";
 import { useRevealedTitles } from "@/components/missions/reveal";
 import { StatsCard } from "./stats-card";
 import { AccountCard } from "@/components/account/account-card";
+import { useAccount } from "@/components/account/sync-provider";
 
 export function JournalScreen() {
   const { evaluation, state } = useGuide();
@@ -197,6 +198,8 @@ function Backup() {
     if (!store || !pending) return;
     const result = await store.importBackup(pending.text, mode);
     setPending(null);
+    // Synced devices pick up the restored progress.
+    if (result.ok) window.dispatchEvent(new CustomEvent(LOCAL_CHANGE));
     notify(result.ok ? (mode === "replace" ? "Backup restored" : "Backup merged") : result.issues[0] ?? "Import failed");
   }
 
@@ -269,6 +272,7 @@ function ResetProgress() {
   const { store } = useGuide();
   const { notify } = useActions();
   const [armed, setArmed] = useState(false);
+  const { signedIn } = useAccount();
   return (
     <button
       type="button"
@@ -281,7 +285,8 @@ function ResetProgress() {
         setArmed(false);
         try {
           await store?.reset();
-          notify("Progress erased on this device");
+          window.dispatchEvent(new CustomEvent(LOCAL_CHANGE));
+          notify(signedIn ? "Progress erased here and on your synced devices" : "Progress erased on this device");
         } catch {
           notify("Couldn't erase progress");
         }
@@ -291,7 +296,7 @@ function ResetProgress() {
         armed ? "border-flare bg-flare/12 text-flare" : "border-rule bg-panel/60 text-ivory-3 hover:text-ivory-2",
       )}
     >
-      <RotateCcw size={16} aria-hidden /> {armed ? "Tap again to erase all progress" : "Erase all progress"}
+      <RotateCcw size={16} aria-hidden /> {armed ? (signedIn ? "Tap again to erase on every synced device" : "Tap again to erase all progress") : "Erase all progress"}
     </button>
   );
 }
