@@ -103,6 +103,7 @@ export const wardrobeSchema: z.ZodType<Wardrobe> = z.object({
         vibes: z.array(z.enum(["casual", "beach", "street", "smart", "sporty", "tactical", "flashy"])).max(7),
         favourite: z.boolean().optional(),
         wornAt: isoDateTime.optional(),
+        image: z.string().url().max(400).startsWith("https://").optional(),
       }),
     )
     .max(500),

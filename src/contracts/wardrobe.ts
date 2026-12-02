@@ -22,6 +22,8 @@ export interface WardrobeItem {
   favourite?: boolean;
   /** When the player last wore it ("Wore it"), so ideas rotate. */
   wornAt?: string;
+  /** An authentic in-game image of this item from an approved source (see docs/CONTRACTS.md). */
+  image?: string;
 }
 
 export interface SavedLook {

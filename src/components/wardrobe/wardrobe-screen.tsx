@@ -55,7 +55,7 @@ import {
   type Who,
 } from "./outfits";
 import { useWardrobe, wardrobe } from "./store";
-import { FlatLay } from "./flat-lay";
+import { FlatLay, ImageCredit, fromNiaDB, usePieceImage } from "./flat-lay";
 import { photos as photoStore, usePhotos } from "./photos";
 import { CatalogueSheet } from "./catalogue-sheet";
 
@@ -73,8 +73,7 @@ function Swatch({ colour, className }: { colour: Colour; className?: string }) {
 
 /** The player's own photo of a piece if they added one, else its colour swatch. */
 function Thumb({ item, className, swatchClassName }: { item: WardrobeItem; className?: string; swatchClassName?: string }) {
-  const photos = usePhotos();
-  const src = photos[item.id];
+  const src = usePieceImage(item);
   if (!src) return <Swatch colour={item.colour} className={swatchClassName} />;
   // eslint-disable-next-line @next/next/no-img-element -- a local data URL, not a remote image
   return <img src={src} alt="" className={cx("shrink-0 rounded-lg object-cover ring-1 ring-ivory/15", className ?? "size-9")} />;
@@ -328,6 +327,7 @@ export function WardrobeScreen() {
         <p className="mt-4 text-[0.75rem] leading-snug text-ivory-3">
           Saved on this device. Journal → Backup includes your wardrobe (not photos), so Send or Export moves it to another device too.
         </p>
+        {items.some((i) => fromNiaDB(i.image)) && <ImageCredit className="mt-2" />}
       </section>
     </main>
   );

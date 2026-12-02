@@ -7,7 +7,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/primitives";
 import { cx } from "@/components/ui/cx";
 import { CATALOGUE_GROUPS, fromCatalogue, itemName, loadCatalogue, searchCatalogue, type CatalogueEntry } from "./catalogue";
-import { Garment } from "./flat-lay";
+import { ImageCredit, PieceImage } from "./flat-lay";
 import { owns, type Who } from "./outfits";
 import { useWardrobe, wardrobe } from "./store";
 
@@ -110,15 +110,16 @@ export function CatalogueSheet({ open, onClose, who }: { open: boolean; onClose:
                       onClick={() => toggle(e)}
                       className="tap flex min-h-16 w-full items-center gap-3 px-3 py-2 text-left"
                     >
-                      <span className="grid size-12 shrink-0 place-items-center rounded-xl" style={{ background: "#ebe5d8" }}>
-                        <Garment item={{ ...draw, id: e.key }} className="size-10" />
-                      </span>
+                      <PieceImage piece={{ ...draw, id: e.key }} label={false} className="size-14 shrink-0 rounded-xl" />
                       <span className="min-w-0 flex-1">
                         <span className="block text-[0.95rem] leading-snug text-ivory">{e.name}</span>
                         <span className="block text-[0.8125rem] leading-snug text-ivory-3">
                           {e.design}
                           {e.price !== null && ` · ${usd(e.price)}`}
                         </span>
+                        {e.image && e.pictured && e.pictured !== e.design && (
+                          <span className="block text-[0.6875rem] leading-snug text-ivory-3">Pictured in {e.pictured}</span>
+                        )}
                       </span>
                       <span
                         className={cx(
@@ -140,6 +141,7 @@ export function CatalogueSheet({ open, onClose, who }: { open: boolean; onClose:
               </Button>
             )}
             {results.length === 0 && <p className="mt-4 text-center text-[0.9rem] text-ivory-3">Nothing matches. Try fewer words.</p>}
+            {entries.some((e) => e.image) && <ImageCredit className="mt-4" />}
           </>
         )}
       </div>
