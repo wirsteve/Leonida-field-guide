@@ -15,7 +15,22 @@ import type {
   WardrobeWho as Who,
 } from "@/contracts";
 
+import { KINDS, kindOf as rawKindOf, type Kind } from "./kinds";
+import { faults, looksFor, type Look } from "./looks";
+
 export type { Colour, OccasionId, SavedLook, Slot, Vibe, Wardrobe, WardrobeItem, Who };
+
+/** Kinds are looked up a lot while scoring; cache by slot and name. */
+const kindCache = new Map<string, Kind>();
+export function kindOf(item: Pick<WardrobeItem, "name" | "slot">): Kind {
+  const key = `${item.slot}|${item.name}`;
+  let k = kindCache.get(key);
+  if (!k) {
+    k = rawKindOf(item);
+    kindCache.set(key, k);
+  }
+  return k;
+}
 export const WHO: Who[] = ["Jason", "Lucia"];
 
 export const SLOTS: { id: Slot; label: string }[] = [
@@ -109,6 +124,14 @@ const VIBE_WORDS: Record<Vibe, string[]> = {
   flashy: ["sequin", "gold", "metallic", "leopard", "neon", "chain", "fur", "glitter", "rhinestone", "snakeskin", "cheetah", "sparkle", "silk", "satin"],
 };
 
+/** Slot vocabulary: the general words plus every kind's words (loafers, clutch, sports bra…). */
+const ALL_SLOT_WORDS = Object.fromEntries(
+  (Object.keys(SLOT_WORDS) as Slot[]).map((slot) => [
+    slot,
+    [...new Set([...SLOT_WORDS[slot], ...Object.values(KINDS).filter((k) => k.slot === slot).flatMap((k) => k.words)])],
+  ]),
+) as Record<Slot, string[]>;
+
 const tokens = (name: string) => ` ${name.toLowerCase().replace(/[^a-z0-9-]+/g, " ").trim()} `;
 const has = (text: string, word: string) => text.includes(` ${word} `) || text.includes(` ${word}s `);
 
@@ -119,7 +142,7 @@ export function guessItem(name: string): { slot: Slot; colour: Colour; vibes: Vi
   let slot: Slot = "top";
   let end = -1;
   let length = 0;
-  for (const [s, words] of Object.entries(SLOT_WORDS) as [Slot, string[]][]) {
+  for (const [s, words] of Object.entries(ALL_SLOT_WORDS) as [Slot, string[]][]) {
     for (const w of words) {
       for (const form of [w, `${w}s`]) {
         const i = text.lastIndexOf(` ${form} `);
@@ -224,6 +247,10 @@ export interface Outfit {
   pieces: WardrobeItem[];
   score: number;
   why: string[];
+  /** The outfit formula it follows ("All black", "Miami camp shirt"…). */
+  title?: string;
+  /** The one thing a stylist would change, when something's off (after a swap, say). */
+  tip?: string;
 }
 
 const ORDER: Slot[] = ["hat", "glasses", "outer", "top", "onepiece", "bottom", "shoes", "accessory"];
@@ -244,7 +271,7 @@ export function scoreOutfit(pieces: WardrobeItem[], occasion: Occasion, context:
   if (occasion.vibes.length) {
     const fit = (p: WardrobeItem) => p.vibes.some((v) => occasion.vibes.includes(v));
     const fits = pieces.filter(fit).length;
-    score += fits * 2 - (pieces.length - fits) * 1.5;
+    score += fits * 1 - (pieces.length - fits) * 0.75;
     if (fits === pieces.length && occasion.fits) note(2, occasion.fits);
   }
   if (occasion.id === "beach" || occasion.id === "tourist") {
@@ -335,6 +362,9 @@ export function scoreOutfit(pieces: WardrobeItem[], occasion: Occasion, context:
     if (hits >= 3) note(5, "Full holiday mode: all that's missing is a map held upside down.");
   }
 
+  // Pieces that don't belong together (dress codes, sandals with trousers…).
+  for (const f of faults(pieces)) score -= f.penalty;
+
   // Favourites get worn; what was worn last time rests.
   const favs = pieces.filter((p) => p.favourite);
   if (favs.length) {
@@ -344,7 +374,8 @@ export function scoreOutfit(pieces: WardrobeItem[], occasion: Occasion, context:
   if (ctx.recent) score -= pieces.filter((p) => ctx.recent!.has(p.id) && p.id !== ctx.lock).length * 2;
 
   if (occasion.id === "lowkey") {
-    for (const p of pieces) score += BRIGHT.has(p.colour) ? -3 : DARK.has(p.colour) ? 1 : 0;
+    // Dark core pieces help; extras only need to not stand out.
+    for (const p of pieces) score += BRIGHT.has(p.colour) ? -3 : DARK.has(p.colour) && !EXTRA.has(p.slot) ? 1 : 0;
   }
   if (occasion.id === "photo" && (distinct.length > 0 || prints > 0 || metals > 0)) score += 2;
 
@@ -363,19 +394,6 @@ export function scoreOutfit(pieces: WardrobeItem[], occasion: Occasion, context:
   return { score, why };
 }
 
-/** A small seeded random generator, so Shuffle is repeatable for a given seed. */
-function random(seed: number) {
-  let x = (seed ^ 0x9e3779b9) >>> 0 || 1;
-  return () => {
-    x ^= x << 13;
-    x >>>= 0;
-    x ^= x >>> 17;
-    x ^= x << 5;
-    x >>>= 0;
-    return x / 4294967296;
-  };
-}
-
 export interface MissingPieces {
   who: Who;
   need: string[];
@@ -392,11 +410,146 @@ export function missingPieces(items: WardrobeItem[], who: Who): MissingPieces | 
   return { who, need };
 }
 
+type Candidate = { pieces: WardrobeItem[]; score: number; look?: Look; penalty: number };
+
+const LOOK_BONUS = 3;
+const totalPenalty = (pieces: WardrobeItem[]) => faults(pieces).reduce((n, f) => n + f.penalty, 0);
+
+/** Add the extras that improve the outfit most, one at a time, up to `max`. */
+function addExtras(pieces: WardrobeItem[], pool: WardrobeItem[], max: number, rate: (p: WardrobeItem[]) => number): { pieces: WardrobeItem[]; score: number } {
+  let current = pieces;
+  let score = rate(current);
+  for (let round = 0; round < max; round++) {
+    let best: { pieces: WardrobeItem[]; score: number } | null = null;
+    for (const extra of pool) {
+      if (current.some((p) => p.slot === extra.slot && (p.slot !== "accessory" || p.id === extra.id))) continue;
+      if (extra.slot === "accessory" && current.filter((p) => p.slot === "accessory").length >= 2) continue;
+      const next = [...current, extra];
+      const s = rate(next);
+      if (s > score + 0.25 && (!best || s > best.score)) best = { pieces: next, score: s };
+    }
+    if (!best) break;
+    current = best.pieces;
+    score = best.score;
+  }
+  return { pieces: current, score };
+}
+
+/** Every outfit the looks can build from this wardrobe, scored. */
+function lookCandidates(mine: WardrobeItem[], occasion: Occasion, ctx: StyleContext, locked?: WardrobeItem): Candidate[] {
+  const out: Candidate[] = [];
+  const ownsShoes = mine.some((i) => i.slot === "shoes");
+  const lockedExtra = locked && EXTRA.has(locked.slot) ? locked : undefined;
+  for (const look of looksFor(occasion.id)) {
+    if (look.who && look.who !== mine[0]?.who) continue;
+    // A look made for this occasion (listed first) edges out ones that merely suit it.
+    const bonus = LOOK_BONUS + (look.occasions[0] === occasion.id ? 1.5 : 0);
+    const rate = (p: WardrobeItem[]) => scoreOutfit(p, occasion, ctx).score + bonus;
+    const pool = mine.filter((i) => {
+      const kinds = look.extras[i.slot];
+      return kinds?.includes(kindOf(i)) && i.id !== lockedExtra?.id;
+    });
+    for (const variant of look.variants) {
+      const options = variant
+        .map((need) => {
+          let list = mine.filter((i) => i.slot === need.slot && need.kinds.includes(kindOf(i)) && (!need.colours || need.colours.includes(i.colour)));
+          if (locked && locked.slot === need.slot) list = list.filter((i) => i.id === locked.id);
+          return { need, list };
+        })
+        // No shoes at all in the wardrobe: ideas go without.
+        .filter((o) => !(o.need.slot === "shoes" && !ownsShoes));
+      if (options.some((o) => o.list.length === 0)) continue;
+      let combos: WardrobeItem[][] = [[]];
+      for (const o of options) {
+        combos = combos.flatMap((c) => o.list.map((i) => [...c, i]));
+        if (combos.length > 600) combos = combos.slice(0, 600);
+      }
+      // The look's signature pieces (listed first) make it more itself:
+      // a hoodie and cargos say "streetwear" more than a tee and jeans.
+      const signature = (base: WardrobeItem[]) =>
+        base.reduce((n, item) => {
+          const need = options.find((o) => o.need.slot === item.slot)?.need;
+          return n + (need && need.kinds.slice(0, 2).includes(kindOf(item)) ? 0.75 : 0);
+        }, 0);
+      for (const base of combos) {
+        const start = lockedExtra ? [...base, lockedExtra] : base;
+        const { pieces, score } = addExtras(start, pool, look.maxExtras - (lockedExtra ? 1 : 0), rate);
+        out.push({ pieces, score: score + signature(base), look, penalty: totalPenalty(pieces) });
+      }
+    }
+  }
+  return out;
+}
+
+/** Fallback when no look fits (an odd wardrobe, or building around an odd piece): best free mix. */
+function mixCandidates(mine: WardrobeItem[], occasion: Occasion, ctx: StyleContext, locked?: WardrobeItem): Candidate[] {
+  const by = (slot: Slot) => (locked?.slot === slot ? [locked] : mine.filter((i) => i.slot === slot));
+  const onepieces = locked && (locked.slot === "top" || locked.slot === "bottom") ? [] : by("onepiece");
+  const twoPiece = locked?.slot === "onepiece" ? [] : by("top").flatMap((t) => by("bottom").map((b) => [t, b]));
+  const bases: WardrobeItem[][] = [...onepieces.map((o) => [o]), ...twoPiece];
+  const shoes = by("shoes");
+  const withShoes = (shoes.length ? bases.flatMap((b) => shoes.map((sh) => [...b, sh])) : bases).slice(0, 1500);
+  const lockedExtra = locked && EXTRA.has(locked.slot) ? locked : undefined;
+  const pool = mine.filter((i) => EXTRA.has(i.slot) && i.id !== lockedExtra?.id);
+  const rate = (p: WardrobeItem[]) => scoreOutfit(p, occasion, ctx).score;
+  return withShoes.map((base) => {
+    const { pieces, score } = addExtras(lockedExtra ? [...base, lockedExtra] : base, pool, lockedExtra ? 1 : 2, rate);
+    return { pieces, score, penalty: totalPenalty(pieces) };
+  });
+}
+
+function differsEnough(a: WardrobeItem[], b: WardrobeItem[]): boolean {
+  const ids = new Set(b.map((p) => p.id));
+  const shared = a.filter((p) => ids.has(p.id)).length;
+  return Math.max(a.length, b.length) - shared >= 2;
+}
+
+function toOutfit(who: Who, c: Candidate, occasion: Occasion, ctx: StyleContext): Outfit {
+  const { score, why } = scoreOutfit(c.pieces, occasion, ctx);
+  const worst = faults(c.pieces).sort((a, b) => b.penalty - a.penalty)[0];
+  return {
+    who,
+    pieces: sortPieces(c.pieces),
+    score,
+    title: c.look?.name ?? "Easy mix",
+    why: [...(c.look ? [c.look.blurb] : []), ...why].slice(0, 2),
+    tip: worst && worst.penalty >= 2 ? worst.text : undefined,
+  };
+}
+
 /**
- * Up to `count` outfit ideas for one character. Every idea has a base (top and
- * bottoms, or a one-piece), shoes when any are owned, and extras only when they
- * make the look better. Ideas differ from each other by at least two pieces.
+ * Outfit ideas for one character, best first, built from real outfit formulas
+ * (see looks.ts) and checked against styling rules. The first ideas come from
+ * different formulas so they feel different; `seed` pages through the rest
+ * (Shuffle), so there's no randomness: the same wardrobe gives the same ideas.
  */
+export function rankOutfits(items: WardrobeItem[], who: Who, occasion: Occasion, context: StyleContext = {}, limit = 12): Outfit[] {
+  const mine = items.filter((i) => i.who === who);
+  const locked = context.lock ? mine.find((i) => i.id === context.lock) : undefined;
+  let candidates = lookCandidates(mine, occasion, context, locked);
+  if (locked) candidates = candidates.filter((c) => c.pieces.some((p) => p.id === locked.id));
+  // Ideas a stylist would wince at are dropped while better ones exist.
+  const spotless = candidates.filter((c) => c.penalty < 2);
+  const clean = candidates.filter((c) => c.penalty < 4);
+  candidates = spotless.length >= 3 ? spotless : clean.length ? clean : candidates;
+  if (!candidates.length) candidates = mixCandidates(mine, occasion, context, locked);
+  if (!candidates.length) return [];
+  candidates.sort((a, b) => b.score - a.score);
+  const top = candidates[0].score;
+  // One idea per look first (variety), then the next-best of any look.
+  const firsts = new Map<string, Candidate>();
+  for (const c of candidates) if (c.look && !firsts.has(c.look.id)) firsts.set(c.look.id, c);
+  const ordered = [...firsts.values(), ...candidates].filter((c) => c.score >= top - 10);
+  const chosen: Candidate[] = [];
+  for (const c of ordered) {
+    if (chosen.length >= limit) break;
+    if (chosen.includes(c) || !chosen.every((o) => differsEnough(o.pieces, c.pieces))) continue;
+    chosen.push(c);
+  }
+  return chosen.map((c) => toOutfit(who, c, occasion, context));
+}
+
+/** A page of `count` ideas; `seed` (Shuffle) moves to the next page. */
 export function suggestOutfits(
   items: WardrobeItem[],
   who: Who,
@@ -405,78 +558,18 @@ export function suggestOutfits(
   count = 3,
   context: Colour | (StyleContext & { exact?: boolean }) = {},
 ): Outfit[] {
-  const ctx: StyleContext & { exact?: boolean } = typeof context === "string" ? { accent: context } : context;
-  const mine = items.filter((i) => i.who === who);
-  const locked = ctx.lock ? mine.find((i) => i.id === ctx.lock) : undefined;
-  const pick = (slot: Slot) => mine.filter((i) => i.slot === slot);
-  // Building around a piece: its slot holds only that piece.
-  const by = (slot: Slot) => (locked?.slot === slot ? [locked] : pick(slot));
-  const tops = by("top");
-  const bottoms = by("bottom");
-  const shoes = by("shoes");
-  const onepieces = locked && (locked.slot === "top" || locked.slot === "bottom") ? [] : by("onepiece");
-  const twoPiece = locked?.slot === "onepiece" ? [] : tops.flatMap((t) => bottoms.map((b) => [t, b]));
-  const bases: WardrobeItem[][] = [...onepieces.map((o) => [o]), ...twoPiece];
-  if (bases.length === 0) return [];
-  const rand = random(seed);
-  // "Surprise me" leans on chance more; occasions lean on the rules.
-  const noise = ctx.exact ? () => 0 : () => rand() * (occasion.id === "any" ? 5 : 2.5);
-
-  const withShoes = shoes.length ? bases.flatMap((b) => shoes.map((s) => [...b, s])) : bases;
-  // Keep the search small on big wardrobes.
-  const MAX = 1500;
-  const candidates = withShoes.length > MAX ? withShoes.map((c) => ({ c, k: rand() })).sort((a, b) => a.k - b.k).slice(0, MAX).map((x) => x.c) : withShoes;
-
-  const lockedExtra = locked && EXTRA.has(locked.slot) ? locked : undefined;
-  const extras: Slot[] = (["outer", "hat", "glasses", "accessory"] as Slot[]).filter((s) => s !== lockedExtra?.slot);
-  const built = candidates.map((base) => {
-    let pieces = lockedExtra ? [...base, lockedExtra] : base;
-    let { score } = scoreOutfit(pieces, occasion, ctx);
-    score += noise();
-    for (const slot of extras) {
-      let best: { pieces: WardrobeItem[]; score: number } | null = null;
-      for (const extra of by(slot)) {
-        const next = [...pieces, extra];
-        const s = scoreOutfit(next, occasion, ctx).score + noise() * 0.6;
-        if (s > score && (!best || s > best.score)) best = { pieces: next, score: s };
-      }
-      if (best) {
-        pieces = best.pieces;
-        score = best.score;
-      }
-    }
-    return { pieces, score };
-  });
-
-  // Pick ideas one at a time, nudging away from pieces already used so the
-  // three ideas feel different (not the same cap on every look).
-  const chosen: Outfit[] = [];
-  const used = new Map<string, number>();
-  const remaining = [...built];
-  while (chosen.length < count && remaining.length) {
-    let bestIndex = -1;
-    let bestScore = -Infinity;
-    remaining.forEach((b, i) => {
-      const ids = new Set(b.pieces.map((p) => p.id));
-      const tooClose = chosen.some((o) => {
-        const shared = o.pieces.filter((p) => ids.has(p.id)).length;
-        return Math.max(o.pieces.length, b.pieces.length) - shared < 2;
-      });
-      if (tooClose) return;
-      const reuse = b.pieces.reduce((sum, p) => sum + (used.get(p.id) ?? 0), 0);
-      const adjusted = b.score - reuse * 1.2;
-      if (adjusted > bestScore) {
-        bestScore = adjusted;
-        bestIndex = i;
-      }
-    });
-    if (bestIndex < 0) break;
-    const [b] = remaining.splice(bestIndex, 1);
-    b.pieces.forEach((p) => used.set(p.id, (used.get(p.id) ?? 0) + 1));
-    const { score, why } = scoreOutfit(b.pieces, occasion, ctx);
-    chosen.push({ who, pieces: sortPieces(b.pieces), score, why });
+  const ctx: StyleContext = typeof context === "string" ? { accent: context } : context;
+  const ranked = rankOutfits(items, who, occasion, ctx, Math.max(12, count));
+  if (!ranked.length) return [];
+  const pages = Math.max(1, Math.ceil(ranked.length / count));
+  const page = (((seed - 1) % pages) + pages) % pages;
+  const slice = ranked.slice(page * count, page * count + count);
+  // Short last page: top it up from the start so there are always `count` ideas.
+  for (const o of ranked) {
+    if (slice.length >= count) break;
+    if (!slice.includes(o)) slice.push(o);
   }
-  return chosen;
+  return slice;
 }
 
 /** The colour both characters could wear to match: owned by both, most wearable first. */
@@ -517,7 +610,8 @@ export function swapOptions(outfit: Outfit, pieceId: string, items: WardrobeItem
     .map((alt) => {
       const pieces = sortPieces([...rest, alt]);
       const { score, why } = scoreOutfit(pieces, occasion, ctx);
-      return { who: outfit.who, pieces, score, why };
+      const worst = faults(pieces).sort((a, b) => b.penalty - a.penalty)[0];
+      return { who: outfit.who, pieces, score, why, title: outfit.title, tip: worst && worst.penalty >= 2 ? worst.text : undefined };
     })
     .sort((a, b) => b.score - a.score);
 }
