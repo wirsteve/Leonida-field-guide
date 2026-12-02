@@ -101,6 +101,8 @@ export const wardrobeSchema: z.ZodType<Wardrobe> = z.object({
         name: z.string().min(1).max(80),
         colour: z.enum(["black", "white", "grey", "navy", "beige", "brown", "denim", "red", "orange", "yellow", "green", "teal", "blue", "purple", "pink", "print", "metallic"]),
         vibes: z.array(z.enum(["casual", "beach", "street", "smart", "sporty", "tactical", "flashy"])).max(7),
+        favourite: z.boolean().optional(),
+        wornAt: isoDateTime.optional(),
       }),
     )
     .max(500),
@@ -110,7 +112,7 @@ export const wardrobeSchema: z.ZodType<Wardrobe> = z.object({
         id: wardrobeId,
         who: z.enum(["Jason", "Lucia"]),
         itemIds: z.array(wardrobeId).max(12),
-        occasion: z.enum(["any", "beach", "night", "street", "lowkey", "photo", "sporty"]),
+        occasion: z.enum(["any", "beach", "night", "street", "lowkey", "photo", "sporty", "mono", "tourist", "clash"]),
       }),
     )
     .max(200),

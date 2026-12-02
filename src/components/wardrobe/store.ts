@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { wardrobeSchema } from "@/contracts/schemas";
-import { EMPTY_WARDROBE, guessItem, mergeWardrobes, type OccasionId, type Wardrobe, type WardrobeItem, type Who } from "./outfits";
+import { EMPTY_WARDROBE, guessItem, mergeWardrobes, owns, type OccasionId, type Wardrobe, type WardrobeItem, type Who } from "./outfits";
 
 const KEY = "lfg:wardrobe:v1";
 
@@ -52,14 +52,28 @@ function subscribe(listener: () => void) {
 const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export const wardrobe = {
+  /** Adds new items (skipping ones this character already has); returns what was added. */
   add(names: string[], who: Who): WardrobeItem[] {
-    const added = names.map((raw) => {
-      const name = raw.trim().slice(0, 80);
-      return { id: newId("w"), who, name, ...guessItem(name) };
-    });
     const now = wardrobeSnapshot();
-    set({ ...now, items: [...now.items, ...added] });
+    const added: WardrobeItem[] = [];
+    for (const raw of names) {
+      const name = raw.trim().slice(0, 80);
+      if (!name || owns([...now.items, ...added], who, name)) continue;
+      added.push({ id: newId("w"), who, name, ...guessItem(name) });
+    }
+    if (added.length) set({ ...now, items: [...now.items, ...added] });
     return added;
+  },
+  toggleFavourite(id: string) {
+    const now = wardrobeSnapshot();
+    set({ ...now, items: now.items.map((i) => (i.id === id ? { ...i, favourite: !i.favourite || undefined } : i)) });
+  },
+  /** "Wore it": these pieces get a rest from the next ideas. */
+  wore(itemIds: string[]) {
+    const at = new Date().toISOString();
+    const ids = new Set(itemIds);
+    const now = wardrobeSnapshot();
+    set({ ...now, items: now.items.map((i) => (ids.has(i.id) ? { ...i, wornAt: at } : i)) });
   },
   update(id: string, patch: Partial<Omit<WardrobeItem, "id">>) {
     const now = wardrobeSnapshot();

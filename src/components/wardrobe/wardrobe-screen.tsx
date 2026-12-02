@@ -1,27 +1,53 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Bookmark, BookmarkCheck, ChevronDown, Heart, Plus, Shuffle, Trash2 } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import {
+  Bookmark,
+  BookmarkCheck,
+  Check,
+  ChevronDown,
+  Heart,
+  Lock,
+  Plus,
+  RefreshCw,
+  Share2,
+  Shirt,
+  ShoppingBag,
+  Shuffle,
+  Star,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useActions } from "@/components/shell/actions-provider";
 import { PageHeader } from "@/components/shell/masthead";
 import { Button, Card, SectionLabel } from "@/components/ui/primitives";
 import { cx } from "@/components/ui/cx";
 import {
+  BASICS,
   COLOURS,
   COLOUR_LABEL,
   OCCASIONS,
   SLOTS,
   SLOT_LABEL,
+  THEME_IDS,
   VIBES,
   WHO,
+  buyNext,
+  guessItem,
   missingPieces,
+  outfitText,
+  owns,
+  recentlyWorn,
   sharedAccent,
   splitNames,
   suggestOutfits,
+  swapOptions,
+  type BuyIdea,
   type Colour,
   type Occasion,
   type Outfit,
   type Slot,
+  type StyleContext,
   type Vibe,
   type WardrobeItem,
   type Who,
@@ -40,7 +66,7 @@ function Swatch({ colour, className }: { colour: Colour; className?: string }) {
   );
 }
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({ active, onClick, children, tone = "ivory" }: { active: boolean; onClick: () => void; children: React.ReactNode; tone?: "ivory" | "coral" }) {
   return (
     <button
       type="button"
@@ -48,7 +74,25 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       onClick={onClick}
       className={cx(
         "tap inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-[0.875rem]",
-        active ? "bg-ivory text-ink" : "bg-ivory/8 text-ivory-2 hover:bg-ivory/12",
+        active ? (tone === "coral" ? "bg-coral text-ink" : "bg-ivory text-ink") : "bg-ivory/8 text-ivory-2 hover:bg-ivory/12",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function SmallAction({ onClick, children, label, active, disabled }: { onClick: () => void; children: React.ReactNode; label?: string; active?: boolean; disabled?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={active}
+      disabled={disabled}
+      className={cx(
+        "tap inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] disabled:opacity-60",
+        active ? "text-gold" : "bg-ivory/6 text-ivory-2 hover:bg-ivory/10",
       )}
     >
       {children}
@@ -63,21 +107,34 @@ export function WardrobeScreen() {
   const [occasionId, setOccasionId] = useState<Occasion["id"]>("any");
   const [seed, setSeed] = useState(1);
   const [match, setMatch] = useState(false);
+  const [lockId, setLockId] = useState<string | null>(null);
+  const ideasRef = useRef<HTMLElement>(null);
   const occasion = OCCASIONS.find((o) => o.id === occasionId) ?? OCCASIONS[0];
   const other: Who = who === "Jason" ? "Lucia" : "Jason";
 
+  const locked = items.find((i) => i.id === lockId && i.who === who);
   const accent = useMemo(() => sharedAccent(items), [items]);
+  const recent = useMemo(() => recentlyWorn(items), [items]);
   const canMatch = Boolean(accent) && !missingPieces(items, "Jason") && !missingPieces(items, "Lucia");
-  const matching = match && canMatch;
+  const matching = match && canMatch && !locked;
 
-  const ideas = useMemo(() => suggestOutfits(items, who, occasion, seed, 3, matching ? accent! : undefined), [items, who, occasion, seed, matching, accent]);
+  const ctx: StyleContext = useMemo(() => ({ accent: matching ? accent! : undefined, recent, lock: locked?.id }), [matching, accent, recent, locked]);
+  const ideas = useMemo(() => suggestOutfits(items, who, occasion, seed, 3, ctx), [items, who, occasion, seed, ctx]);
   const partner = useMemo(
-    () => (matching ? suggestOutfits(items, other, occasion, seed * 7 + 3, 3, accent!) : []),
-    [items, other, occasion, seed, matching, accent],
+    () => (matching ? suggestOutfits(items, other, occasion, seed * 7 + 3, 3, { accent: accent!, recent }) : []),
+    [items, other, occasion, seed, matching, accent, recent],
   );
   const missing = missingPieces(items, who);
   const mine = items.filter((i) => i.who === who);
   const myLooks = looks.filter((l) => l.who === who);
+  const everyday = OCCASIONS.filter((o) => !THEME_IDS.has(o.id));
+  const themes = OCCASIONS.filter((o) => THEME_IDS.has(o.id));
+
+  const buildAround = (item: WardrobeItem) => {
+    setLockId(item.id);
+    setMatch(false);
+    ideasRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <main className="page">
@@ -89,7 +146,10 @@ export function WardrobeScreen() {
             key={w}
             type="button"
             aria-pressed={who === w}
-            onClick={() => setWho(w)}
+            onClick={() => {
+              setWho(w);
+              setLockId(null);
+            }}
             className={cx("tap min-h-11 rounded-full text-[0.95rem]", who === w ? "bg-ivory font-medium text-ink" : "text-ivory-2")}
           >
             {w}
@@ -98,7 +158,9 @@ export function WardrobeScreen() {
         ))}
       </div>
 
-      <section className="mt-7" aria-label="Outfit ideas">
+      {mine.length < 6 && <QuickStart who={who} />}
+
+      <section ref={ideasRef} className="mt-7 scroll-mt-4" aria-label="Outfit ideas">
         <SectionLabel
           aside={
             !missing && (
@@ -112,32 +174,55 @@ export function WardrobeScreen() {
         </SectionLabel>
         <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none]" role="toolbar" aria-label="Occasion">
           <div className="flex w-max gap-2">
-            {OCCASIONS.map((o) => (
+            {everyday.map((o) => (
               <Chip key={o.id} active={o.id === occasionId} onClick={() => setOccasionId(o.id)}>
                 {o.label}
               </Chip>
             ))}
           </div>
         </div>
-        {canMatch && (
-          <button
-            type="button"
-            aria-pressed={matching}
-            onClick={() => setMatch((m) => !m)}
-            className={cx(
-              "tap mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.875rem]",
-              matching ? "bg-coral/15 text-coral" : "bg-ivory/6 text-ivory-2",
-            )}
-          >
-            <Heart size={15} aria-hidden className={matching ? "fill-current" : undefined} />
-            Match Jason &amp; Lucia
-            {matching && accent && (
-              <span className="inline-flex items-center gap-1 text-ivory-3">
-                · <Swatch colour={accent} className="size-3" /> {COLOUR_LABEL[accent].toLowerCase()}
-              </span>
-            )}
-          </button>
-        )}
+        <div className="-mx-4 mt-2 overflow-x-auto px-4 [scrollbar-width:none]" role="toolbar" aria-label="Themes">
+          <div className="flex w-max items-center gap-2">
+            <span className="eyebrow pr-1 text-ivory-3">Themes</span>
+            {themes.map((o) => (
+              <Chip key={o.id} tone="coral" active={o.id === occasionId} onClick={() => setOccasionId(o.id)}>
+                {o.label}
+              </Chip>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-2 flex flex-wrap gap-2">
+          {locked && (
+            <button
+              type="button"
+              onClick={() => setLockId(null)}
+              aria-label={`Stop building around ${locked.name}`}
+              className="tap inline-flex min-h-11 items-center gap-2 rounded-full bg-sea/15 px-4 text-[0.875rem] text-sea"
+            >
+              <Lock size={14} aria-hidden /> Built around {locked.name} <X size={14} aria-hidden />
+            </button>
+          )}
+          {canMatch && !locked && (
+            <button
+              type="button"
+              aria-pressed={matching}
+              onClick={() => setMatch((m) => !m)}
+              className={cx(
+                "tap inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.875rem]",
+                matching ? "bg-coral/15 text-coral" : "bg-ivory/6 text-ivory-2",
+              )}
+            >
+              <Heart size={15} aria-hidden className={matching ? "fill-current" : undefined} />
+              Match Jason &amp; Lucia
+              {matching && accent && (
+                <span className="inline-flex items-center gap-1 text-ivory-3">
+                  · <Swatch colour={accent} className="size-3" /> {COLOUR_LABEL[accent].toLowerCase()}
+                </span>
+              )}
+            </button>
+          )}
+        </div>
 
         {missing ? (
           <Card className="mt-3">
@@ -146,18 +231,27 @@ export function WardrobeScreen() {
             </p>
             <p className="mt-1 text-[0.8125rem] text-ivory-3">Shoes, jackets, hats, glasses and accessories make the ideas better.</p>
           </Card>
+        ) : ideas.length === 0 ? (
+          <Card className="mt-3">
+            <p className="text-[0.95rem] text-ivory">Nothing works around that piece yet. Add something to wear with it, or clear the lock.</p>
+          </Card>
         ) : (
           <ol className="mt-3 space-y-3">
             {ideas.map((outfit, i) => (
-              <li key={outfit.pieces.map((p) => p.id).join()}>
-                <OutfitCard outfit={outfit} index={i} occasion={occasionId} partner={partner[i]} />
+              <li key={`${seed}-${occasionId}-${outfit.pieces.map((p) => p.id).join()}`}>
+                <OutfitCard outfit={outfit} index={i} occasion={occasion} partner={partner[i]} items={items} ctx={ctx} recent={recent} />
               </li>
             ))}
           </ol>
         )}
+        {recent.size > 0 && !missing && (
+          <p className="mt-2 text-[0.75rem] leading-snug text-ivory-3">Pieces you wore last time get a rest, so ideas stay fresh.</p>
+        )}
       </section>
 
       <AddClothes who={who} />
+
+      <BuyNext who={who} items={items} />
 
       {myLooks.length > 0 && (
         <section className="mt-8" aria-label="Saved looks">
@@ -169,7 +263,14 @@ export function WardrobeScreen() {
                 <li key={look.id} className="flex items-start gap-3 rounded-2xl border border-rule bg-panel/60 p-3">
                   <div className="min-w-0 flex-1">
                     <p className="eyebrow text-gold">{OCCASIONS.find((o) => o.id === look.occasion)?.label ?? "Look"}</p>
-                    <p className="mt-1 text-[0.9rem] leading-snug text-ivory">{pieces.map((p) => p.name).join(" · ")}</p>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.9rem] leading-snug text-ivory">
+                      {pieces.map((p) => (
+                        <span key={p.id} className="inline-flex items-center gap-1.5">
+                          <Swatch colour={p.colour} className="size-2.5" />
+                          {p.name}
+                        </span>
+                      ))}
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -191,7 +292,7 @@ export function WardrobeScreen() {
         {mine.length === 0 ? (
           <p className="text-[0.9rem] text-ivory-3">Nothing yet. Add what {who} owns above.</p>
         ) : (
-          <ClothesList items={mine} />
+          <ClothesList items={mine} onBuildAround={buildAround} />
         )}
         <p className="mt-4 text-[0.75rem] leading-snug text-ivory-3">
           Saved on this device. Journal → Backup includes your wardrobe, so Send or Export moves it to another device too.
@@ -201,32 +302,64 @@ export function WardrobeScreen() {
   );
 }
 
-function OutfitCard({ outfit, index, occasion, partner }: { outfit: Outfit; index: number; occasion: Occasion["id"]; partner?: Outfit }) {
+function OutfitCard({
+  outfit: initial,
+  index,
+  occasion,
+  partner,
+  items,
+  ctx,
+  recent,
+}: {
+  outfit: Outfit;
+  index: number;
+  occasion: Occasion;
+  partner?: Outfit;
+  items: WardrobeItem[];
+  ctx: StyleContext;
+  recent: Set<string>;
+}) {
   const { looks } = useWardrobe();
+  const { notify } = useActions();
+  // Swaps are local to this card; a new Shuffle or occasion starts fresh (keyed by the parent).
+  const [outfit, setOutfit] = useState(initial);
+  const [swaps, setSwaps] = useState<Record<string, number>>({});
+  const [worn, setWorn] = useState(false);
   const key = (o: Outfit) => o.pieces.map((p) => p.id).sort().join();
   const saved = (o: Outfit) => looks.some((l) => [...l.itemIds].sort().join() === key(o));
-  const save = (o: Outfit) => wardrobe.saveLook(o.who, o.pieces.map((p) => p.id), occasion);
-  const isSaved = saved(outfit) && (!partner || saved(partner));
+  const all = partner ? [outfit, partner] : [outfit];
+  const isSaved = all.every(saved);
+
+  const swap = (piece: WardrobeItem) => {
+    const options = swapOptions(outfit, piece.id, items, occasion, ctx);
+    if (!options.length) {
+      notify(`No other ${SLOT_LABEL[piece.slot].toLowerCase()} to swap in`);
+      return;
+    }
+    const step = swaps[piece.slot] ?? 0;
+    setOutfit(options[step % options.length]);
+    setSwaps((s) => ({ ...s, [piece.slot]: step + 1 }));
+  };
+
+  const share = async () => {
+    const text = outfitText(all, occasion);
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({ text });
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      notify("Outfit copied");
+    } catch (e) {
+      if ((e as { name?: string }).name !== "AbortError") notify("Couldn't share the outfit");
+    }
+  };
+
   return (
     <article className="rounded-[var(--radius-card)] border border-rule-strong bg-panel p-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="eyebrow text-sea">Idea {index + 1}</p>
-        <button
-          type="button"
-          aria-pressed={isSaved}
-          onClick={() => {
-            save(outfit);
-            if (partner) save(partner);
-          }}
-          disabled={isSaved}
-          className={cx("tap inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.8125rem]", isSaved ? "text-gold" : "bg-ivory/6 text-ivory-2 hover:bg-ivory/10")}
-        >
-          {isSaved ? <BookmarkCheck size={15} aria-hidden /> : <Bookmark size={15} aria-hidden />}
-          {isSaved ? "Saved" : "Save look"}
-        </button>
-      </div>
-      <Pieces outfit={outfit} label={partner ? outfit.who : undefined} />
-      {partner && <Pieces outfit={partner} label={partner.who} />}
+      <p className="eyebrow text-sea">Idea {index + 1}</p>
+      <Pieces outfit={outfit} label={partner ? outfit.who : undefined} onSwap={swap} lock={ctx.lock} recent={recent} />
+      {partner && <Pieces outfit={partner} label={partner.who} recent={recent} />}
       {outfit.why.length > 0 && (
         <ul className="mt-3 space-y-1 border-t border-rule pt-3">
           {outfit.why.map((w) => (
@@ -236,24 +369,131 @@ function OutfitCard({ outfit, index, occasion, partner }: { outfit: Outfit; inde
           ))}
         </ul>
       )}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <SmallAction
+          active={isSaved}
+          disabled={isSaved}
+          onClick={() => all.forEach((o) => wardrobe.saveLook(o.who, o.pieces.map((p) => p.id), occasion.id))}
+        >
+          {isSaved ? <BookmarkCheck size={15} aria-hidden /> : <Bookmark size={15} aria-hidden />}
+          {isSaved ? "Saved" : "Save look"}
+        </SmallAction>
+        <SmallAction
+          active={worn}
+          disabled={worn}
+          onClick={() => {
+            wardrobe.wore(all.flatMap((o) => o.pieces.map((p) => p.id)));
+            setWorn(true);
+            notify("Nice fit. Those pieces get a rest from the next ideas.");
+          }}
+        >
+          {worn ? <Check size={15} aria-hidden /> : <Shirt size={15} aria-hidden />}
+          {worn ? "Wearing it" : "Wore it"}
+        </SmallAction>
+        <SmallAction onClick={() => void share()}>
+          <Share2 size={15} aria-hidden /> Share
+        </SmallAction>
+      </div>
     </article>
   );
 }
 
-function Pieces({ outfit, label }: { outfit: Outfit; label?: string }) {
+function Pieces({
+  outfit,
+  label,
+  onSwap,
+  lock,
+  recent,
+}: {
+  outfit: Outfit;
+  label?: string;
+  onSwap?: (piece: WardrobeItem) => void;
+  lock?: string;
+  recent: Set<string>;
+}) {
   return (
     <div className="mt-2">
       {label && <p className="mb-1 text-[0.75rem] font-medium uppercase tracking-wide text-ivory-3">{label}</p>}
-      <ul className="space-y-1.5">
+      <ul className="space-y-0.5">
         {outfit.pieces.map((p) => (
-          <li key={p.id} className="flex items-center gap-2.5 text-[1rem] text-ivory">
+          <li key={p.id} className="flex min-h-9 items-center gap-2.5 text-[1rem] text-ivory">
             <Swatch colour={p.colour} />
-            <span className="min-w-0 flex-1">{p.name}</span>
+            <span className="min-w-0 flex-1">
+              {p.name}
+              {p.favourite && <Star size={12} aria-label="favourite" className="ml-1.5 inline fill-gold text-gold" />}
+              {recent.has(p.id) && <span className="ml-1.5 text-[0.75rem] text-ivory-3">worn lately</span>}
+            </span>
             <span className="shrink-0 text-[0.75rem] text-ivory-3">{SLOT_LABEL[p.slot]}</span>
+            {onSwap &&
+              (p.id === lock ? (
+                <span className="grid size-9 shrink-0 place-items-center text-sea" aria-label="Built around this">
+                  <Lock size={14} aria-hidden />
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onSwap(p)}
+                  aria-label={`Swap ${p.name}`}
+                  className="tap -my-1 grid size-11 shrink-0 place-items-center rounded-full text-ivory-3 hover:bg-ivory/8 hover:text-ivory"
+                >
+                  <RefreshCw size={15} aria-hidden />
+                </button>
+              ))}
           </li>
         ))}
       </ul>
     </div>
+  );
+}
+
+/** First visit: tick the common basics the character already has. */
+function QuickStart({ who }: { who: Who }) {
+  const { items } = useWardrobe();
+  const { notify } = useActions();
+  const [picked, setPicked] = useState<Set<string>>(() => new Set());
+  const options = BASICS[who].filter((n) => !owns(items, who, n));
+  if (!options.length) return null;
+  const toggle = (n: string) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (next.has(n)) next.delete(n);
+      else next.add(n);
+      return next;
+    });
+  return (
+    <section aria-label="Quick start" className="mt-5 rounded-[var(--radius-card)] border border-rule-strong bg-panel p-4">
+      <p className="eyebrow text-gold">Quick start</p>
+      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ivory">Tap the everyday basics {who} already has, then add them in one go.</p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {options.map((n) => {
+          const on = picked.has(n);
+          return (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={on}
+              onClick={() => toggle(n)}
+              className={cx("tap inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.8125rem]", on ? "bg-sea/20 text-sea" : "bg-ivory/6 text-ivory-2")}
+            >
+              <Swatch colour={guessItem(n).colour} className="size-2.5" />
+              {n}
+            </button>
+          );
+        })}
+      </div>
+      <Button
+        className="mt-3"
+        variant="primary"
+        disabled={!picked.size}
+        onClick={() => {
+          const added = wardrobe.add([...picked], who);
+          setPicked(new Set());
+          notify(`Added ${added.length} to ${who}'s clothes`);
+        }}
+      >
+        <Plus size={16} aria-hidden /> Add {picked.size || ""} {picked.size === 1 ? "item" : "items"}
+      </Button>
+    </section>
   );
 }
 
@@ -263,9 +503,14 @@ function AddClothes({ who }: { who: Who }) {
   const names = splitNames(text);
   const add = () => {
     if (!names.length) return;
-    wardrobe.add(names, who);
+    const added = wardrobe.add(names, who);
     setText("");
-    notify(names.length === 1 ? `Added to ${who}'s clothes` : `Added ${names.length} items to ${who}'s clothes`);
+    const skipped = names.length - added.length;
+    notify(
+      added.length === 0
+        ? `${who} already has ${names.length === 1 ? "that" : "those"}`
+        : `Added ${added.length === 1 ? added[0].name : `${added.length} items`} to ${who}'s clothes${skipped ? ` (${skipped} already there)` : ""}`,
+    );
   };
   return (
     <section className="mt-8" aria-label="Add clothes">
@@ -304,7 +549,50 @@ function AddClothes({ who }: { who: Who }) {
   );
 }
 
-function ClothesList({ items }: { items: WardrobeItem[] }) {
+/** "What should I get next?": everyday basics that would unlock or improve the most outfits. */
+function BuyNext({ who, items }: { who: Who; items: WardrobeItem[] }) {
+  const { notify } = useActions();
+  const [shown, setShown] = useState<Who | null>(null);
+  const ideas: BuyIdea[] = useMemo(() => (shown === who ? buyNext(items, who) : []), [shown, who, items]);
+  if (items.filter((i) => i.who === who).length === 0) return null;
+  return (
+    <section className="mt-8" aria-label="What to get next">
+      <SectionLabel>What to get next</SectionLabel>
+      {shown !== who ? (
+        <Button onClick={() => setShown(who)}>
+          <ShoppingBag size={16} aria-hidden /> What should {who} get next?
+        </Button>
+      ) : ideas.length === 0 ? (
+        <p className="text-[0.9rem] leading-relaxed text-ivory-2">{who}&apos;s wardrobe already covers the basics. Anything new is just for fun.</p>
+      ) : (
+        <ul className="space-y-2">
+          {ideas.map((idea) => (
+            <li key={idea.name} className="flex items-center gap-3 rounded-2xl border border-rule bg-panel/60 p-3">
+              <Swatch colour={idea.colour} />
+              <div className="min-w-0 flex-1">
+                <p className="text-[0.95rem] text-ivory">{idea.name}</p>
+                <p className="text-[0.75rem] leading-snug text-ivory-3">
+                  {idea.helps.length ? `Better outfits for: ${idea.helps.join(", ")}` : "Adds more variety"}
+                </p>
+              </div>
+              <SmallAction
+                onClick={() => {
+                  wardrobe.add([idea.name], who);
+                  notify(`Added ${idea.name}`);
+                }}
+              >
+                <Plus size={14} aria-hidden /> Got it
+              </SmallAction>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-2 text-[0.75rem] leading-snug text-ivory-3">Everyday basics only. Look for something similar in any clothing store in the game.</p>
+    </section>
+  );
+}
+
+function ClothesList({ items, onBuildAround }: { items: WardrobeItem[]; onBuildAround: (item: WardrobeItem) => void }) {
   const [open, setOpen] = useState<string | null>(null);
   const groups = SLOTS.map((s) => ({ ...s, items: items.filter((i) => i.slot === s.id) })).filter((g) => g.items.length);
   return (
@@ -322,11 +610,23 @@ function ClothesList({ items }: { items: WardrobeItem[] }) {
                   className="tap flex min-h-12 w-full items-center gap-3 px-3.5 text-left"
                 >
                   <Swatch colour={item.colour} />
-                  <span className="min-w-0 flex-1 text-[0.95rem] text-ivory">{item.name}</span>
+                  <span className="min-w-0 flex-1 text-[0.95rem] text-ivory">
+                    {item.name}
+                    {item.favourite && <Star size={12} aria-label="favourite" className="ml-1.5 inline fill-gold text-gold" />}
+                  </span>
                   <span className="shrink-0 text-[0.75rem] text-ivory-3">{item.vibes.map((v) => VIBES.find((x) => x.id === v)?.label).join(", ")}</span>
                   <ChevronDown size={16} aria-hidden className={cx("shrink-0 text-ivory-3 transition-transform", open === item.id && "rotate-180")} />
                 </button>
-                {open === item.id && <ItemEditor item={item} onDone={() => setOpen(null)} />}
+                {open === item.id && (
+                  <ItemEditor
+                    item={item}
+                    onDone={() => setOpen(null)}
+                    onBuildAround={() => {
+                      setOpen(null);
+                      onBuildAround(item);
+                    }}
+                  />
+                )}
               </li>
             ))}
           </ul>
@@ -336,7 +636,7 @@ function ClothesList({ items }: { items: WardrobeItem[] }) {
   );
 }
 
-function ItemEditor({ item, onDone }: { item: WardrobeItem; onDone: () => void }) {
+function ItemEditor({ item, onDone, onBuildAround }: { item: WardrobeItem; onDone: () => void; onBuildAround: () => void }) {
   const select = "min-h-11 w-full rounded-xl border border-rule-strong bg-ink/40 px-3 text-[0.95rem] text-ivory";
   const toggleVibe = (v: Vibe) => {
     const vibes = item.vibes.includes(v) ? item.vibes.filter((x) => x !== v) : [...item.vibes, v];
@@ -344,6 +644,14 @@ function ItemEditor({ item, onDone }: { item: WardrobeItem; onDone: () => void }
   };
   return (
     <div className="space-y-3 border-t border-rule bg-ink/30 px-3.5 py-3">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="primary" onClick={onBuildAround}>
+          <Lock size={14} aria-hidden /> Build outfits around this
+        </Button>
+        <Button size="sm" variant="quiet" aria-pressed={Boolean(item.favourite)} onClick={() => wardrobe.toggleFavourite(item.id)}>
+          <Star size={14} aria-hidden className={item.favourite ? "fill-gold text-gold" : undefined} /> {item.favourite ? "Favourite" : "Mark favourite"}
+        </Button>
+      </div>
       <div className="grid grid-cols-2 gap-2">
         <label className="text-[0.75rem] text-ivory-3">
           Type
@@ -375,10 +683,7 @@ function ItemEditor({ item, onDone }: { item: WardrobeItem; onDone: () => void }
               type="button"
               aria-pressed={item.vibes.includes(v.id)}
               onClick={() => toggleVibe(v.id)}
-              className={cx(
-                "tap min-h-11 rounded-full px-3 text-[0.8125rem]",
-                item.vibes.includes(v.id) ? "bg-sea/20 text-sea" : "bg-ivory/6 text-ivory-3",
-              )}
+              className={cx("tap min-h-11 rounded-full px-3 text-[0.8125rem]", item.vibes.includes(v.id) ? "bg-sea/20 text-sea" : "bg-ivory/6 text-ivory-3")}
             >
               {v.label}
             </button>
