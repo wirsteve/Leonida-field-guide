@@ -4,7 +4,7 @@ import { useId } from "react";
 import type { WardrobeColour as Colour, WardrobeItem } from "@/contracts";
 import { cx } from "@/components/ui/cx";
 import { kindInfo, type Icon } from "./kinds";
-import { kindOf } from "./outfits";
+import { coloursIn, kindOf } from "./outfits";
 import { usePhotos } from "./photos";
 
 /** Garment colours, tuned to read well on the paper-coloured board. */
@@ -83,7 +83,7 @@ const SHAPES: Record<Icon, { d: string; detail?: string; stroke?: boolean }> = {
 
 const OUTLINE = "rgba(20,20,24,0.55)";
 
-function Garment({ item, className }: { item: WardrobeItem; className?: string }) {
+export function Garment({ item, className }: { item: Pick<WardrobeItem, "id" | "name" | "slot" | "colour">; className?: string }) {
   const uid = useId().replace(/:/g, "");
   const photo = usePhotos()[item.id];
   if (photo) {
@@ -100,7 +100,9 @@ function Garment({ item, className }: { item: WardrobeItem; className?: string }
   const raw = FILL[item.colour];
   const fill = raw === "print" ? `url(#p${uid})` : raw === "metal" ? `url(#m${uid})` : raw;
   const light = item.colour === "white" || item.colour === "beige" || item.colour === "yellow" || item.colour === "metallic";
-  const detail = light || item.colour === "print" ? "rgba(20,20,24,0.35)" : "rgba(255,255,255,0.35)";
+  // Two-tone designs ("Red & Navy") draw their trim in the second colour.
+  const second = coloursIn(item.name).find((c) => c !== item.colour && FILL[c] !== "print" && FILL[c] !== "metal");
+  const detail = second ? FILL[second] : light || item.colour === "print" ? "rgba(20,20,24,0.35)" : "rgba(255,255,255,0.35)";
   return (
     <svg viewBox="0 0 64 64" className={className} role="img" aria-label={item.name}>
       <defs>
@@ -120,7 +122,7 @@ function Garment({ item, className }: { item: WardrobeItem; className?: string }
       ) : (
         <path d={shape.d} fill={fill} stroke={OUTLINE} strokeWidth="1.2" strokeLinejoin="round" fillRule="evenodd" />
       )}
-      {shape.detail && <path d={shape.detail} fill="none" stroke={shape.stroke ? fill : detail} strokeWidth="1.3" strokeLinecap="round" />}
+      {shape.detail && <path d={shape.detail} fill="none" stroke={shape.stroke ? fill : detail} strokeWidth={second ? 2.6 : 1.3} strokeLinecap="round" />}
     </svg>
   );
 }

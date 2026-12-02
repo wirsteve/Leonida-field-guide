@@ -64,6 +64,17 @@ export const wardrobe = {
     if (added.length) set({ ...now, items: [...now.items, ...added] });
     return added;
   },
+  /** Adds fully described items (from the shop catalogue), skipping ones already owned. */
+  addItems(list: Omit<WardrobeItem, "id">[]): WardrobeItem[] {
+    const now = wardrobeSnapshot();
+    const added: WardrobeItem[] = [];
+    for (const item of list) {
+      if (owns([...now.items, ...added], item.who, item.name)) continue;
+      added.push({ ...item, id: newId("w") });
+    }
+    if (added.length) set({ ...now, items: [...now.items, ...added] });
+    return added;
+  },
   toggleFavourite(id: string) {
     const now = wardrobeSnapshot();
     set({ ...now, items: now.items.map((i) => (i.id === id ? { ...i, favourite: !i.favourite || undefined } : i)) });

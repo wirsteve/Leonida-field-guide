@@ -124,3 +124,19 @@ test("wardrobe photos: your own picture of a piece and of a saved look", async (
   await page.reload();
   await expect(main.getByRole("region", { name: "Lookbook" }).getByRole("img", { name: "Your photo of this Jason look" })).toBeVisible();
 });
+
+test("wardrobe shop catalogue: search real items and add the ones you own", async ({ page }) => {
+  await page.goto("/wardrobe");
+  const main = page.getByRole("main");
+  await main.getByRole("group", { name: "Character" }).getByRole("button", { name: /Lucia/ }).click();
+  await main.getByRole("button", { name: /Shop catalogue/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Shop catalogue" });
+  await expect(sheet.getByText(/of \d+ items/)).toBeVisible();
+  await sheet.getByRole("searchbox").fill("crop top black");
+  const first = sheet.getByRole("button", { name: /^Add .*Crop Top/ }).first();
+  const label = (await first.getAttribute("aria-label"))!.replace(/^Add /, "");
+  await first.click();
+  await expect(sheet.getByRole("button", { name: `Remove ${label}` })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(main.getByRole("region", { name: "Lucia's clothes" }).getByText(label)).toBeVisible();
+});

@@ -94,25 +94,43 @@ const SLOT_WORDS: Record<Slot, string[]> = {
   accessory: ["chain", "necklace", "watch", "bag", "purse", "earrings", "bracelet", "ring", "belt", "gloves", "mask", "bandana", "scarf", "backpack", "grills", "anklet", "tie", "choker"],
 };
 
-const COLOUR_WORDS: [Colour, string[]][] = [
-  ["print", ["floral", "hawaiian", "camo", "leopard", "zebra", "plaid", "tartan", "striped", "stripe", "graphic", "tie-dye", "tie dye", "paisley", "print", "pattern", "checked", "checkered", "flannel", "snakeskin", "cheetah"]],
-  ["metallic", ["gold", "silver", "chrome", "sequin", "glitter", "metallic", "rhinestone"]],
-  ["black", ["black", "jet", "onyx"]],
-  ["white", ["white", "ivory", "cream", "off-white"]],
-  ["grey", ["grey", "gray", "charcoal", "heather", "ash", "slate"]],
-  ["navy", ["navy", "midnight"]],
-  ["beige", ["beige", "tan", "khaki", "sand", "camel", "stone", "nude", "taupe", "oat"]],
-  ["brown", ["brown", "chocolate", "mocha", "leather", "suede", "cognac", "rust"]],
-  ["red", ["red", "maroon", "burgundy", "crimson", "wine", "cherry", "scarlet"]],
-  ["orange", ["orange", "peach", "coral", "tangerine", "neon orange"]],
-  ["yellow", ["yellow", "mustard", "lemon", "canary"]],
-  ["green", ["green", "olive", "lime", "mint", "sage", "emerald", "forest", "army"]],
-  ["teal", ["teal", "turquoise", "aqua", "cyan"]],
-  ["blue", ["blue", "royal", "cobalt", "sky", "baby blue", "electric blue"]],
-  ["purple", ["purple", "lilac", "lavender", "violet", "plum", "mauve"]],
-  ["pink", ["pink", "magenta", "fuchsia", "rose", "blush", "hot pink"]],
+export const COLOUR_WORDS: [Colour, string[]][] = [
+  ["print", ["floral", "hawaiian", "camo", "leopard", "zebra", "plaid", "tartan", "striped", "stripe", "stripes", "graphic", "tie-dye", "tie dye", "paisley", "print", "pattern", "checked", "checkered", "check", "flannel", "snakeskin", "cheetah", "tiger", "houndstooth", "polka", "animal", "argyle", "gingham"]],
+  ["metallic", ["gold", "silver", "chrome", "sequin", "glitter", "metallic", "rhinestone", "bronze", "rose gold", "platinum"]],
+  ["black", ["black", "jet", "onyx", "monochrome", "ebony"]],
+  ["white", ["white", "ivory", "cream", "off-white", "bone", "ecru", "pearl", "chalk", "snow"]],
+  ["grey", ["grey", "gray", "charcoal", "heather", "ash", "slate", "pewter", "storm", "graphite", "smoke"]],
+  ["navy", ["navy", "midnight", "indigo", "ink"]],
+  ["beige", ["beige", "tan", "khaki", "sand", "sandstone", "camel", "stone", "nude", "taupe", "oat", "oatmeal", "biscuit", "wheat"]],
+  ["brown", ["brown", "chocolate", "mocha", "leather", "suede", "cognac", "rust", "cinnamon", "cedar", "caramel", "coffee", "espresso", "walnut", "mahogany", "copper", "tobacco"]],
+  ["red", ["red", "maroon", "burgundy", "crimson", "wine", "cherry", "scarlet", "oxblood", "bordeaux", "brick"]],
+  ["orange", ["orange", "peach", "coral", "tangerine", "neon orange", "flame", "apricot", "terracotta"]],
+  ["yellow", ["yellow", "mustard", "lemon", "canary", "sunflower", "butter"]],
+  ["green", ["green", "olive", "lime", "mint", "sage", "emerald", "forest", "army", "moss", "hunter", "jade", "khaki green"]],
+  ["teal", ["teal", "turquoise", "aqua", "cyan", "seafoam"]],
+  ["blue", ["blue", "royal", "cobalt", "sky", "baby blue", "electric blue", "sapphire", "azure", "denim blue"]],
+  ["purple", ["purple", "lilac", "lavender", "violet", "plum", "mauve", "periwinkle", "aubergine", "berry"]],
+  ["pink", ["pink", "magenta", "fuchsia", "rose", "blush", "hot pink", "bubblegum", "salmon"]],
   ["denim", ["denim", "jean", "jeans", "chambray"]],
 ];
+
+/**
+ * Colours named in a text, in the order they appear ("Ivory & Black" →
+ * white, black). A print or pattern word puts "print" first.
+ */
+export function coloursIn(text: string): Colour[] {
+  const t = ` ${text.toLowerCase().replace(/[^a-z0-9-]+/g, " ").trim()} `;
+  const hits: { at: number; colour: Colour }[] = [];
+  for (const [colour, words] of COLOUR_WORDS) {
+    for (const w of words) {
+      const at = t.indexOf(` ${w} `);
+      if (at >= 0) hits.push({ at, colour });
+    }
+  }
+  hits.sort((a, b) => a.at - b.at);
+  const ordered = [...new Set(hits.map((h) => h.colour))];
+  return ordered.includes("print") ? ["print", ...ordered.filter((c) => c !== "print")] : ordered;
+}
 
 const VIBE_WORDS: Record<Vibe, string[]> = {
   casual: ["tee", "t-shirt", "jeans", "hoodie", "sweater", "cardigan", "chinos"],
@@ -413,6 +431,7 @@ export function missingPieces(items: WardrobeItem[], who: Who): MissingPieces | 
 type Candidate = { pieces: WardrobeItem[]; score: number; look?: Look; penalty: number };
 
 const LOOK_BONUS = 3;
+const SHORTLIST = 24;
 const totalPenalty = (pieces: WardrobeItem[]) => faults(pieces).reduce((n, f) => n + f.penalty, 0);
 
 /** Add the extras that improve the outfit most, one at a time, up to `max`. */
@@ -447,6 +466,8 @@ function lookCandidates(mine: WardrobeItem[], occasion: Occasion, ctx: StyleCont
     const rate = (p: WardrobeItem[]) => scoreOutfit(p, occasion, ctx).score + bonus;
     const pool = mine.filter((i) => {
       const kinds = look.extras[i.slot];
+      // The shared accent (matching Jason & Lucia) is always allowed.
+      if (look.extraColours && !look.extraColours.includes(i.colour) && i.colour !== ctx.accent) return false;
       return kinds?.includes(kindOf(i)) && i.id !== lockedExtra?.id;
     });
     for (const variant of look.variants) {
@@ -471,7 +492,16 @@ function lookCandidates(mine: WardrobeItem[], occasion: Occasion, ctx: StyleCont
           const need = options.find((o) => o.need.slot === item.slot)?.need;
           return n + (need && need.kinds.slice(0, 2).includes(kindOf(item)) ? 0.75 : 0);
         }, 0);
-      for (const base of combos) {
+      // Big wardrobes: score the bare outfits first and only dress up the
+      // best ones with extras (keeps ideas instant with a full catalogue).
+      const shortlist = combos.length > SHORTLIST
+        ? combos
+            .map((base) => ({ base, s: rate(lockedExtra ? [...base, lockedExtra] : base) + signature(base) }))
+            .sort((a, b) => b.s - a.s)
+            .slice(0, SHORTLIST)
+            .map((x) => x.base)
+        : combos;
+      for (const base of shortlist) {
         const start = lockedExtra ? [...base, lockedExtra] : base;
         const { pieces, score } = addExtras(start, pool, look.maxExtras - (lockedExtra ? 1 : 0), rate);
         out.push({ pieces, score: score + signature(base), look, penalty: totalPenalty(pieces) });
