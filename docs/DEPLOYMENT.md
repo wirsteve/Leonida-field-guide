@@ -20,11 +20,11 @@ Login uses **passkeys** (Face ID / Touch ID / your phone), so there are no passw
 
 1. Open **vercel.com** → your **leonida-field-guide** project → **Storage**.
 2. **Create Database** → **Upstash for Redis** → choose the **free** plan → **Create**.
-3. When asked, **Connect** it to this project (all environments). Vercel adds the `KV_REST_API_URL` / `KV_REST_API_TOKEN` variables for you. A custom prefix is fine: the app finds any `…_REST_API_URL` / `…_REST_API_TOKEN` pair. If sync still says it's off, the Account card's "How to switch it on" lists the storage variable names the site can see.
+3. When asked, **Connect** it to this project (all environments). Vercel adds the `KV_REST_API_URL` / `KV_REST_API_TOKEN` variables for you. A custom prefix is fine: the app finds any `…_REST_API_URL` / `…_REST_API_TOKEN` pair. If the Account card doesn't appear after a redeploy, `/api/auth/me` lists the storage variable names the site can see.
 4. **Deployments** → **⋯** on the latest → **Redeploy**.
 5. In the app: **Journal → Account & sync → Create account** on your phone. On a computer, **Sign in** and use the passkey from your phone.
 
-Notes: don't add a payment method to the Upstash account (that moves free databases to paid). Without the database, the app works exactly as before and the Account card says sync isn't switched on. Progress is stored on the server as the same backup file the app exports. Signing out keeps progress on the device; "Delete account" removes the server copy.
+Notes: don't add a payment method to the Upstash account (that moves free databases to paid). Without the database, the app works exactly as before, the Account card is hidden, and Journal → Backup → Send (or Export) moves progress between devices. Progress is stored on the server as the same backup file the app exports. Signing out keeps progress on the device; "Delete account" removes the server copy.
 
 ## 2. Install on your Home Screen
 

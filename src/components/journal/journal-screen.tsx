@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
-import { Download, FileUp, RotateCcw, Trash2, Undo2 } from "lucide-react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Download, FileUp, RotateCcw, Send, Trash2, Undo2 } from "lucide-react";
 import type { ImportPreview } from "@/contracts";
 import { LOCAL_CHANGE, useGuide } from "@/components/guide/guide-provider";
 import { useActions } from "@/components/shell/actions-provider";
@@ -165,7 +165,24 @@ function Notes() {
   );
 }
 
+const backupName = (exportedAt: string) => `leonida-field-guide-${exportedAt.slice(0, 10)}.json`;
+
+/** Whether this browser can hand a file to the share sheet (AirDrop, Messages, Files…). */
+function canShareFiles(): boolean {
+  try {
+    const probe = new File(["{}"], "probe.json", { type: "application/json" });
+    return typeof navigator.share === "function" && Boolean(navigator.canShare?.({ files: [probe] }));
+  } catch {
+    return false;
+  }
+}
+
 function Backup() {
+  const canShare = useSyncExternalStore(
+    () => () => undefined,
+    canShareFiles,
+    () => false,
+  );
   const { store } = useGuide();
   const { notify } = useActions();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -179,12 +196,23 @@ function Backup() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `leonida-field-guide-${backup.exportedAt.slice(0, 10)}.json`;
+      a.download = backupName(backup.exportedAt);
       a.click();
       URL.revokeObjectURL(url);
       notify("Backup downloaded");
     } catch {
       notify("Backup couldn't be created");
+    }
+  }
+
+  async function sendBackup() {
+    if (!store) return;
+    try {
+      const backup = await store.exportBackup();
+      const file = new File([JSON.stringify(backup)], backupName(backup.exportedAt), { type: "application/json" });
+      await navigator.share({ files: [file], title: "Leonida Field Guide progress" });
+    } catch (e) {
+      if ((e as { name?: string }).name !== "AbortError") notify("Couldn't open the share sheet. Use Export instead.");
     }
   }
 
@@ -210,7 +238,15 @@ function Backup() {
         <p className="text-[0.9rem] leading-relaxed text-ivory-2">
           Progress lives only on this device and survives app updates. Export a backup now and then. The guide can&apos;t read your console save.
         </p>
+        <p className="mt-2 text-[0.8125rem] leading-relaxed text-ivory-3">
+          Playing on your phone and the web? {canShare ? "Send" : "Export"} on one, then Import on the other and choose Merge.
+        </p>
         <div className="mt-3 flex flex-wrap gap-2">
+          {canShare && (
+            <Button variant="primary" onClick={sendBackup}>
+              <Send size={17} aria-hidden /> Send
+            </Button>
+          )}
           <Button onClick={exportBackup}>
             <Download size={17} aria-hidden /> Export
           </Button>
