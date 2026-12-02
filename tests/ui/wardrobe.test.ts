@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   OCCASIONS,
   guessItem,
+  buyNext,
   mergeWardrobes,
+  outfitText,
+  recentlyWorn,
+  swapOptions,
   missingPieces,
   sharedAccent,
   splitNames,
@@ -124,5 +128,60 @@ describe("outfit ideas", () => {
     const merged = mergeWardrobes(a, b);
     expect(merged.items.map((i) => i.id)).toEqual(closet.slice(0, 5).map((i) => i.id));
     expect(merged.looks).toHaveLength(1);
+  });
+
+  it("builds every idea around a locked piece", () => {
+    const jacket = closet.find((i) => i.name === "black leather jacket")!;
+    const shorts = closet.find((i) => i.name === "khaki shorts")!;
+    for (const lock of [jacket, shorts]) {
+      const ideas = suggestOutfits(closet, "Jason", occasion("street"), 4, 3, { lock: lock.id });
+      expect(ideas.length).toBeGreaterThan(0);
+      ideas.forEach((o) => expect(o.pieces.map((p) => p.id)).toContain(lock.id));
+    }
+  });
+
+  it("swaps a piece for others in the same slot, best first", () => {
+    const [idea] = suggestOutfits(closet, "Jason", occasion("street"), 4);
+    const shoes = idea.pieces.find((p) => p.slot === "shoes")!;
+    const options = swapOptions(idea, shoes.id, closet, occasion("street"));
+    expect(options.length).toBe(1);
+    expect(options[0].pieces.filter((p) => p.slot === "shoes").map((p) => p.id)).not.toContain(shoes.id);
+    expect(options[0].pieces.length).toBe(idea.pieces.length);
+  });
+
+  it("themes: monochrome, tourist and clash do what they say", () => {
+    const mono = suggestOutfits(closet, "Jason", occasion("mono"), 2)[0];
+    const colours = mono.pieces.map((p) => p.colour);
+    expect(Math.max(...colours.map((c) => colours.filter((x) => x === c).length)) / colours.length).toBeGreaterThanOrEqual(0.6);
+    const tourist = suggestOutfits(closet, "Jason", occasion("tourist"), 2)[0];
+    expect(tourist.pieces.map((p) => p.name)).toEqual(expect.arrayContaining(["Hawaiian shirt", "khaki shorts"]));
+    const clash = suggestOutfits(closet, "Jason", occasion("clash"), 2)[0];
+    expect(new Set(clash.pieces.map((p) => p.colour).filter((c) => !["black", "white", "grey", "navy", "beige", "brown", "denim"].includes(c))).size).toBeGreaterThanOrEqual(2);
+  });
+
+  it("favourites get picked; what was worn lately rests", () => {
+    const fav = closet.map((i) => (i.name === "black hoodie" ? { ...i, favourite: true } : i));
+    const picks = suggestOutfits(fav, "Jason", occasion("street"), 3).flatMap((o) => o.pieces.map((p) => p.name));
+    expect(picks).toContain("black hoodie");
+
+    const worn = closet.map((i) => (["white tee", "blue jeans"].includes(i.name) ? { ...i, wornAt: "2026-12-01T20:00:00.000Z" } : i));
+    const recent = recentlyWorn(worn);
+    expect(recent.size).toBe(2);
+    const [first] = suggestOutfits(worn, "Jason", occasion("street"), 3, 1, { recent });
+    expect(first.pieces.some((p) => recent.has(p.id))).toBe(false);
+  });
+
+  it("suggests everyday basics that would help most", () => {
+    const sparse = [item("Jason", "white tee"), item("Jason", "black jeans")];
+    const ideas = buyNext(sparse, "Jason");
+    expect(ideas.length).toBeGreaterThan(0);
+    expect(ideas.every((i) => i.helps.length > 0)).toBe(true);
+    expect(ideas.map((i) => i.name)).not.toContain("white tee");
+  });
+
+  it("shares an outfit as plain text", () => {
+    const [idea] = suggestOutfits(closet, "Lucia", occasion("night"), 1);
+    const text = outfitText([idea], occasion("night"));
+    expect(text).toMatch(/^Night out fit\n\nLucia\n• /);
   });
 });

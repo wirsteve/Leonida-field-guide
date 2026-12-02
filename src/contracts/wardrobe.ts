@@ -9,7 +9,7 @@ export type WardrobeColour =
   | "red" | "orange" | "yellow" | "green" | "teal" | "blue" | "purple" | "pink"
   | "print" | "metallic";
 export type WardrobeVibe = "casual" | "beach" | "street" | "smart" | "sporty" | "tactical" | "flashy";
-export type WardrobeOccasion = "any" | "beach" | "night" | "street" | "lowkey" | "photo" | "sporty";
+export type WardrobeOccasion = "any" | "beach" | "night" | "street" | "lowkey" | "photo" | "sporty" | "mono" | "tourist" | "clash";
 
 export interface WardrobeItem {
   id: string;
@@ -18,6 +18,10 @@ export interface WardrobeItem {
   name: string;
   colour: WardrobeColour;
   vibes: WardrobeVibe[];
+  /** The player's favourites get picked more often. */
+  favourite?: boolean;
+  /** When the player last wore it ("Wore it"), so ideas rotate. */
+  wornAt?: string;
 }
 
 export interface SavedLook {

@@ -6,6 +6,7 @@ import { ArrowRight, MessageCircleQuestion, Mic, X } from "lucide-react";
 import { useGuide } from "@/components/guide/guide-provider";
 import { useActions } from "@/components/shell/actions-provider";
 import { answer, SUGGESTIONS, type AskAction, type AskAnswer } from "./answer";
+import { wardrobeSnapshot } from "@/components/wardrobe/store";
 import { cx } from "@/components/ui/cx";
 
 /** Offline "Ask the guide": answers from what the player has already reached. */
@@ -66,7 +67,7 @@ export function AskBox() {
 
   const ask = (q: string) => {
     setQuery(q);
-    setResult({ q, a: answer(q, evaluation) });
+    setResult({ q, a: answer(q, evaluation, wardrobeSnapshot()) });
   };
 
   const run = (action: AskAction) => {

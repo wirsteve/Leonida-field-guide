@@ -1,4 +1,5 @@
-import type { GuideEvaluation, PublicGuideRecord } from "@/contracts";
+import type { GuideEvaluation, PublicGuideRecord, Wardrobe } from "@/contracts";
+import { OCCASIONS, missingPieces, recentlyWorn, sharedAccent, suggestOutfits, type OccasionId, type Who } from "@/components/wardrobe/outfits";
 import { cashGoalOf } from "@/components/money/plan";
 
 /**
@@ -13,7 +14,7 @@ export type AskAction =
   | { kind: "cash"; label: string };
 
 export interface AskAnswer {
-  topic: "money" | "next" | "advance" | "missable" | "fun" | "pastime" | "completion" | "save" | "side" | "search" | "none";
+  topic: "money" | "next" | "advance" | "missable" | "fun" | "pastime" | "completion" | "save" | "side" | "outfit" | "search" | "none";
   headline: string;
   body?: string;
   actions: AskAction[];
@@ -31,6 +32,7 @@ export function normalize(text: string): string {
 const has = (q: string, re: RegExp) => re.test(q);
 
 const INTENTS: { topic: AskAnswer["topic"]; re: RegExp }[] = [
+  { topic: "outfit", re: /\b(wear|wearing|outfits?|fits?|clothes|clothing|dressed|drip|styles?|styling|wardrobe|put on)\b/ },
   { topic: "side", re: /\b(side ?(stor(y|ies)|missions?|quests?|jobs?)|strangers|questlines?)\b/ },
   { topic: "save", re: /\b(save|saving|backup slot|manual save)\b/ },
   { topic: "missable", re: /\b(miss|missable|missed|last chance|lose|lost forever|permanent|point of no return)\b/ },
@@ -41,7 +43,7 @@ const INTENTS: { topic: AskAnswer["topic"]; re: RegExp }[] = [
   { topic: "next", re: /\b(what (now|next|should)|next|now what|where (do|should) i|what do i do|todo|to do|priority|priorities)\b/ },
 ];
 
-export function answer(query: string, evaluation: GuideEvaluation): AskAnswer {
+export function answer(query: string, evaluation: GuideEvaluation, wardrobe?: Wardrobe): AskAnswer {
   const q = normalize(query);
   if (!q) return { topic: "none", headline: "Ask about money, what to do next, or anything you've unlocked.", actions: [] };
   const records = evaluation.records;
@@ -53,6 +55,8 @@ export function answer(query: string, evaluation: GuideEvaluation): AskAnswer {
   if (!intent && hits.length > 0 && isPastime(hits[0])) return pastimeAnswer(hits.filter(isPastime));
 
   switch (intent) {
+    case "outfit":
+      return outfitAnswer(q, wardrobe);
     case "money":
       return moneyAnswer(evaluation);
     case "next":
@@ -273,3 +277,49 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 export const SUGGESTIONS = ["Something stupid to do", "What should I do next?", "A good side story", "Is it safe to move on?", "Where can I golf?", "How do I make money?"];
+
+const OCCASION_WORDS: [OccasionId, RegExp][] = [
+  ["tourist", /\b(tourist|vacation|holiday)\b/],
+  ["mono", /\b(mono|monochrome|all (black|white|one colou?r)|one colou?r)\b/],
+  ["clash", /\b(clash|clashing|loud|ugly|crazy|wild)\b/],
+  ["beach", /\b(beach|pool|swim|swimming|sun)\b/],
+  ["night", /\b(night|club|clubbing|party|date|dinner|fancy)\b/],
+  ["lowkey", /\b(low ?key|low profile|quiet|blend|stealth|heist|job|robbery|unnoticed)\b/],
+  ["sporty", /\b(sport|sporty|gym|run|running|workout)\b/],
+  ["photo", /\b(photo|pic|pics|picture|selfie|viral|post|insta)\b/],
+  ["street", /\b(street|streetwear|hang out|chill)\b/],
+];
+
+/** "What should Lucia wear to the beach?": the top idea from the player's own Wardrobe. */
+function outfitAnswer(q: string, wardrobe?: Wardrobe): AskAnswer {
+  const both = /\b(both|couple|match|matching|together|twin|twinning)\b/.test(q);
+  const who: Who = /\blucia\b/.test(q) && !/\bjason\b/.test(q) ? "Lucia" : "Jason";
+  const occasionId = OCCASION_WORDS.find(([, re]) => re.test(q))?.[0] ?? "any";
+  const occasion = OCCASIONS.find((o) => o.id === occasionId) ?? OCCASIONS[0];
+  const items = wardrobe?.items ?? [];
+  const open = { kind: "link" as const, href: "/wardrobe", label: "Open the Wardrobe" };
+  const people: Who[] = both ? ["Jason", "Lucia"] : [who];
+  const gap = people.map((w) => missingPieces(items, w)).find(Boolean);
+  if (gap) {
+    const has = items.some((i) => i.who === gap.who);
+    return {
+      topic: "outfit",
+      headline: has ? `${gap.who} needs ${gap.need.join(" and ")} first.` : `Add ${gap.who}'s clothes to the Wardrobe first.`,
+      body: "Type what they own (or tick the everyday basics) and outfit ideas appear.",
+      actions: [open],
+    };
+  }
+  const recent = recentlyWorn(items);
+  const accent = both ? sharedAccent(items) ?? undefined : undefined;
+  const seed = Math.floor(Date.now() / 3_600_000);
+  const fits = people.map((w) => suggestOutfits(items, w, occasion, seed, 1, { recent, accent })[0]).filter(Boolean);
+  if (!fits.length) return { topic: "outfit", headline: "Nothing comes together yet. Add a few more pieces.", actions: [open] };
+  const line = (o: (typeof fits)[number]) => o.pieces.map((p) => p.name).join(" + ");
+  const label = occasionId === "any" ? "" : ` for ${occasion.label.toLowerCase()}`;
+  return {
+    topic: "outfit",
+    headline: fits.length === 1 ? `${fits[0].who}${label}: ${line(fits[0])}.` : `Matching${label}: ${fits.map((o) => `${o.who} in ${line(o)}`).join("; ")}.`,
+    body: fits[0].why[0],
+    actions: [{ ...open, label: "More ideas in the Wardrobe" }],
+  };
+}

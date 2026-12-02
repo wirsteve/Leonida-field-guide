@@ -86,3 +86,5 @@ Input is a record id from suggestions, or free text. Output verdicts:
 ## Wardrobe (optional backup field)
 
 `BackupFile.wardrobe?: Wardrobe` (`src/contracts/wardrobe.ts`, schema `wardrobeSchema`) carries the clothes the player typed in on the Wardrobe page, plus their saved looks. It's additive and optional: older backups import as before, and older builds drop the field. The wardrobe lives in localStorage (`lfg:wardrobe:v1`), outside the progress store. The Journal adds it on export and restores it on import (replace or merge by id). It holds only what the player typed: no guide content and nothing that could spoil.
+
+Additive fields since then: `WardrobeItem.favourite?` (favourites get picked more often), `WardrobeItem.wornAt?` (set by "Wore it", so the next ideas rest those pieces), and three theme occasions for saved looks: `mono`, `tourist` and `clash`.

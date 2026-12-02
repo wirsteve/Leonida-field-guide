@@ -3,6 +3,7 @@ import { PLAYER_STATE_SCHEMA_VERSION, type ProgressSnapshot } from "@/contracts"
 import { loadGuideDataset } from "@/content/guide";
 import { evaluateGuide } from "@/server/guide/evaluate";
 import { answer, SUGGESTIONS } from "@/components/ask/answer";
+import { guessItem } from "@/components/wardrobe/outfits";
 
 const dataset = loadGuideDataset();
 const storyIds = dataset.records.filter((r) => r.kind === "story-mission").map((r) => r.id);
@@ -67,5 +68,23 @@ describe("Ask the guide", () => {
       for (const name of [...future, ...unseen]) expect(text, `query "${q}" leaked "${name}"`).not.toContain(name);
       for (const x of a.actions) if (x.kind === "record") expect(visible.has(x.recordId)).toBe(true);
     }
+  });
+
+  it("answers outfit questions from the player's wardrobe", () => {
+    const empty = answer("what should Lucia wear to the beach", evaluation, { items: [], looks: [] });
+    expect(empty.topic).toBe("outfit");
+    expect(empty.headline).toMatch(/Add Lucia's clothes/);
+    expect(empty.actions[0]).toMatchObject({ kind: "link", href: "/wardrobe" });
+
+    const items = ["white crop top", "denim shorts", "white sandals", "black dress", "black heels"].map((name, i) => ({
+      id: `w${i}`,
+      who: "Lucia" as const,
+      name,
+      ...guessItem(name),
+    }));
+    const a = answer("what should Lucia wear to the beach", evaluation, { items, looks: [] });
+    expect(a.topic).toBe("outfit");
+    expect(a.headline).toMatch(/^Lucia for beach day: .*denim shorts/);
+    expect(a.headline).not.toMatch(/heels/);
   });
 });
