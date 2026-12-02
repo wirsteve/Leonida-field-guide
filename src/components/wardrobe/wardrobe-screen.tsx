@@ -53,6 +53,7 @@ import {
   type Who,
 } from "./outfits";
 import { useWardrobe, wardrobe } from "./store";
+import { FlatLay } from "./flat-lay";
 
 const SWATCH = Object.fromEntries(COLOURS.map((c) => [c.id, c.swatch])) as Record<Colour, string>;
 
@@ -356,10 +357,28 @@ function OutfitCard({
   };
 
   return (
-    <article className="rounded-[var(--radius-card)] border border-rule-strong bg-panel p-4">
-      <p className="eyebrow text-sea">Idea {index + 1}</p>
+    <article className="rounded-[var(--radius-card)] border border-rule-strong bg-panel p-3.5">
+      <div className="flex items-baseline justify-between gap-3 px-0.5">
+        <h3 className="headline text-[1.35rem] leading-tight text-ivory">{outfit.title ?? `Idea ${index + 1}`}</h3>
+        <span className="eyebrow shrink-0 text-ivory-3">Idea {index + 1}</span>
+      </div>
+      {partner ? (
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <div>
+            <p className="mb-1 text-[0.75rem] font-medium uppercase tracking-wide text-ivory-3">{outfit.who}</p>
+            <FlatLay pieces={outfit.pieces} className="h-[180px]" />
+          </div>
+          <div>
+            <p className="mb-1 text-[0.75rem] font-medium uppercase tracking-wide text-ivory-3">{partner.who}</p>
+            <FlatLay pieces={partner.pieces} className="h-[180px]" />
+          </div>
+        </div>
+      ) : (
+        <FlatLay pieces={outfit.pieces} className="mt-2" />
+      )}
       <Pieces outfit={outfit} label={partner ? outfit.who : undefined} onSwap={swap} lock={ctx.lock} recent={recent} />
       {partner && <Pieces outfit={partner} label={partner.who} recent={recent} />}
+      {outfit.tip && <p className="mt-2 rounded-xl bg-gold/10 px-3 py-2 text-[0.8125rem] leading-snug text-gold">Stylist&apos;s note: {outfit.tip}</p>}
       {outfit.why.length > 0 && (
         <ul className="mt-3 space-y-1 border-t border-rule pt-3">
           {outfit.why.map((w) => (
