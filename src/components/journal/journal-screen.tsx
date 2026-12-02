@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Download, FileUp, RotateCcw, Send, Trash2, Undo2 } from "lucide-react";
-import type { ImportPreview } from "@/contracts";
+import type { BackupFile, ImportPreview } from "@/contracts";
 import { LOCAL_CHANGE, useGuide } from "@/components/guide/guide-provider";
 import { useActions } from "@/components/shell/actions-provider";
 import { PageHeader } from "@/components/shell/masthead";
@@ -13,6 +13,8 @@ import { useRevealedTitles } from "@/components/missions/reveal";
 import { StatsCard } from "./stats-card";
 import { AccountCard } from "@/components/account/account-card";
 import { useAccount } from "@/components/account/sync-provider";
+import { wardrobe as wardrobeStore, wardrobeSnapshot } from "@/components/wardrobe/store";
+import { parseBackup } from "@/persistence/backup";
 
 export function JournalScreen() {
   const { evaluation, state } = useGuide();
@@ -165,6 +167,12 @@ function Notes() {
   );
 }
 
+/** Backups carry the wardrobe too (it lives outside the progress store). */
+function withWardrobe(backup: BackupFile): BackupFile {
+  const wardrobe = wardrobeSnapshot();
+  return wardrobe.items.length ? { ...backup, wardrobe } : backup;
+}
+
 const backupName = (exportedAt: string) => `leonida-field-guide-${exportedAt.slice(0, 10)}.json`;
 
 /** Whether this browser can hand a file to the share sheet (AirDrop, Messages, Files…). */
@@ -191,7 +199,7 @@ function Backup() {
   async function exportBackup() {
     if (!store) return;
     try {
-      const backup = await store.exportBackup();
+      const backup = withWardrobe(await store.exportBackup());
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -208,7 +216,7 @@ function Backup() {
   async function sendBackup() {
     if (!store) return;
     try {
-      const backup = await store.exportBackup();
+      const backup = withWardrobe(await store.exportBackup());
       const file = new File([JSON.stringify(backup)], backupName(backup.exportedAt), { type: "application/json" });
       await navigator.share({ files: [file], title: "Leonida Field Guide progress" });
     } catch (e) {
@@ -226,6 +234,8 @@ function Backup() {
     if (!store || !pending) return;
     const result = await store.importBackup(pending.text, mode);
     setPending(null);
+    const incoming = result.ok ? parseBackup(pending.text)?.wardrobe : undefined;
+    if (incoming) wardrobeStore.restore(incoming, mode);
     // Synced devices pick up the restored progress.
     if (result.ok) window.dispatchEvent(new CustomEvent(LOCAL_CHANGE));
     notify(result.ok ? (mode === "replace" ? "Backup restored" : "Backup merged") : result.issues[0] ?? "Import failed");

@@ -7,6 +7,7 @@
  */
 import type { IsoDateTime } from "./evidence";
 import type { RecordId } from "./guide-record";
+import type { Wardrobe } from "./wardrobe";
 
 export const PLAYER_STATE_SCHEMA_VERSION = 1 as const;
 
@@ -129,6 +130,8 @@ export interface BackupFile {
   exportedAt: IsoDateTime;
   appVersion: string;
   state: PlayerState;
+  /** Optional: the player's typed-in wardrobe and saved looks (added in a later build). */
+  wardrobe?: Wardrobe;
 }
 
 export type ImportMode = "replace" | "merge";

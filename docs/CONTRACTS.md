@@ -82,3 +82,7 @@ Input is a record id from suggestions, or free text. Output verdicts:
 1. Open a PR that touches only `src/contracts/`, `docs/CONTRACTS.md` and the conformance tests.
 2. Bump `CONTRACT_VERSION` for breaking changes. Additive optional fields don't need a bump.
 3. The other agent reviews before merge. Implementation PRs then follow separately.
+
+## Wardrobe (optional backup field)
+
+`BackupFile.wardrobe?: Wardrobe` (`src/contracts/wardrobe.ts`, schema `wardrobeSchema`) carries the clothes the player typed in on the Wardrobe page, plus their saved looks. It's additive and optional: older backups import as before, and older builds drop the field. The wardrobe lives in localStorage (`lfg:wardrobe:v1`), outside the progress store. The Journal adds it on export and restores it on import (replace or merge by id). It holds only what the player typed: no guide content and nothing that could spoil.

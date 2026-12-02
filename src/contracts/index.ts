@@ -7,3 +7,4 @@ export * from "./guide-record";
 export * from "./player-state";
 export * from "./public-guide";
 export * from "./api";
+export * from "./wardrobe";
