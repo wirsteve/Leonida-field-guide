@@ -73,7 +73,7 @@ test("wardrobe extras: quick start, build around, swap, wore it, themes, what to
   await expect(ideas.getByRole("button", { name: "Stop building around black leather jacket" })).toBeVisible();
   const cards = ideas.locator(":scope > ol > li");
   await expect(cards.first()).toBeVisible();
-  for (const card of await cards.all()) await expect(card.getByText("black leather jacket")).toBeVisible();
+  for (const card of await cards.all()) await expect(card.getByText("black leather jacket").first()).toBeVisible();
   await ideas.getByRole("button", { name: "Stop building around black leather jacket" }).click();
 
   // Swap a piece, mark worn, try a theme.

@@ -10,9 +10,16 @@ import { coloursIn, guessItem } from "./outfits";
 export interface CatalogueRow {
   n: string;
   d: string;
-  s: "top" | "bottom" | "onepiece" | "shoes" | "outer" | "accessory";
+  s: Slot;
   p?: number;
+  /** Jason can buy it too (Lucia-list rows). */
   j?: 1;
+  /** Who it's for, when the source says ("J", "L"); Lucia-list rows omit it. */
+  w?: "J" | "L";
+  /** An authentic in-game image of this item (approved source only). */
+  i?: string;
+  /** The design shown in that image, when it differs from this row's. */
+  pd?: string;
 }
 
 export interface CatalogueEntry {
@@ -22,14 +29,27 @@ export interface CatalogueEntry {
   slot: Slot;
   price: number | null;
   who: Who[];
+  image?: string;
+  /** The design the image shows. */
+  pictured?: string;
 }
 
 let loaded: Promise<CatalogueEntry[]> | null = null;
 
 /** Loaded on demand (it's a sizeable list), once. */
 export function loadCatalogue(): Promise<CatalogueEntry[]> {
-  loaded ??= import("@/content/wardrobe/catalogue.json").then((m) => (m.default as CatalogueRow[]).map(toEntry));
+  // The image catalogue (both characters, real in-game images) replaces the
+  // name-only list once it has been imported with the source's permission.
+  loaded ??= Promise.all([import("@/content/wardrobe/catalogue.json"), import("@/content/wardrobe/catalogue-images.json")]).then(([names, images]) => {
+    const withImages = images.default as CatalogueRow[];
+    return (withImages.length ? withImages : (names.default as CatalogueRow[])).map(toEntry);
+  });
   return loaded;
+}
+
+/** Whether the catalogue in use carries authentic images (and so needs the source credit). */
+export async function catalogueHasImages(): Promise<boolean> {
+  return (await loadCatalogue()).some((e) => e.image);
 }
 
 export function toEntry(row: CatalogueRow): CatalogueEntry {
@@ -39,13 +59,15 @@ export function toEntry(row: CatalogueRow): CatalogueEntry {
     const guess = guessItem(row.n).slot;
     if (guess === "hat" || guess === "glasses") slot = guess;
   }
+  const who: Who[] = row.w === "J" ? ["Jason"] : row.w === "L" ? ["Lucia"] : row.j ? ["Lucia", "Jason"] : ["Lucia"];
   return {
-    key: `${row.n}|${row.d}`,
+    key: `${row.w ?? ""}${row.n}|${row.d}`,
     name: row.n,
     design: row.d,
     slot,
     price: row.p ?? null,
-    who: row.j ? ["Lucia", "Jason"] : ["Lucia"],
+    who,
+    ...(row.i ? { image: row.i, pictured: row.pd ?? row.d } : {}),
   };
 }
 
@@ -56,7 +78,7 @@ export const itemName = (e: Pick<CatalogueEntry, "name" | "design">) => `${e.nam
 export function fromCatalogue(e: CatalogueEntry, who: Who): Omit<WardrobeItem, "id"> {
   const name = itemName(e);
   const guess = guessItem(`${e.design} ${e.name}`);
-  return { who, name, slot: e.slot, colour: coloursIn(e.design)[0] ?? guess.colour, vibes: guess.vibes };
+  return { who, name, slot: e.slot, colour: coloursIn(e.design)[0] ?? guess.colour, vibes: guess.vibes, ...(e.image ? { image: e.image } : {}) };
 }
 
 export const CATALOGUE_GROUPS: { id: "all" | Slot | "extras"; label: string; slots: Slot[] }[] = [
