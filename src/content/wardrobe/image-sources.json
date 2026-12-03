@@ -1,0 +1,36 @@
+[
+  {
+    "id": "niadb",
+    "name": "NiaDB (meowdb.com)",
+    "homepage": "https://meowdb.com/gta6/clothes",
+    "permission": "pending",
+    "allows": {
+      "download": false,
+      "hotlink": false
+    },
+    "attribution": {
+      "text": "NiaDB",
+      "url": "https://meowdb.com/gta6/clothes"
+    },
+    "evidence": "Reuse policy https://meowdb.com/reuse: crawling or republishing a catalogue needs permission (four-line email). Request drafted for the owner; not yet answered.",
+    "minIntervalMs": 10000,
+    "notes": "In-game store previews, one per item (alt text names the colourway shown). Update permission and allows once NiaDB replies."
+  },
+  {
+    "id": "leonidakit",
+    "name": "Leonidakit",
+    "homepage": "https://www.leonidakit.com/en/vetements/",
+    "permission": "pending",
+    "allows": {
+      "download": false,
+      "hotlink": false
+    },
+    "attribution": {
+      "text": "Leonidakit (community records)",
+      "url": "https://www.leonidakit.com/en/vetements/"
+    },
+    "evidence": "Legal page https://www.leonidakit.com/en/mentions-legales.html: own texts, code and tools all rights reserved; clothing images credited to community records with no reuse grant. Ask contact [at] leonidakit [dot] com.",
+    "minIntervalMs": 5000,
+    "notes": "Best coverage found: 2,490 in-game captures, one per colourway, across 890 items (728x728 WebP). No Jason/Lucia field; matched by name and colourway."
+  }
+]

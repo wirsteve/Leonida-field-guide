@@ -40,9 +40,19 @@ let loaded: Promise<CatalogueEntry[]> | null = null;
 export function loadCatalogue(): Promise<CatalogueEntry[]> {
   // The image catalogue (both characters, real in-game images) replaces the
   // name-only list once it has been imported with the source's permission.
-  loaded ??= Promise.all([import("@/content/wardrobe/catalogue.json"), import("@/content/wardrobe/catalogue-images.json")]).then(([names, images]) => {
+  loaded ??= Promise.all([
+    import("@/content/wardrobe/catalogue.json"),
+    import("@/content/wardrobe/catalogue-images.json"),
+    import("@/content/wardrobe/images-manifest.json"),
+  ]).then(([names, images, manifest]) => {
     const withImages = images.default as CatalogueRow[];
-    return (withImages.length ? withImages : (names.default as CatalogueRow[])).map(toEntry);
+    const library = (manifest.default as { images: Record<string, { file: string; pictured?: string; exactDesign: boolean }> }).images;
+    return (withImages.length ? withImages : (names.default as CatalogueRow[])).map((row) => {
+      const entry = toEntry(row);
+      // Images stored in the app's own library (downloaded with permission) come first.
+      const stored = library[`${row.w ?? (row.j ? "B" : "L")}|${row.n}|${row.d}`];
+      return stored ? { ...entry, image: stored.file, pictured: stored.exactDesign ? row.d : stored.pictured ?? entry.pictured } : entry;
+    });
   });
   return loaded;
 }
