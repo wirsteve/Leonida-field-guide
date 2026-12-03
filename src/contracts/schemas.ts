@@ -103,7 +103,8 @@ export const wardrobeSchema: z.ZodType<Wardrobe> = z.object({
         vibes: z.array(z.enum(["casual", "beach", "street", "smart", "sporty", "tactical", "flashy"])).max(7),
         favourite: z.boolean().optional(),
         wornAt: isoDateTime.optional(),
-        image: z.string().url().max(400).startsWith("https://").optional(),
+        // An approved source's https URL, or a file in the app's own image library.
+        image: z.string().max(400).regex(/^(https:\/\/|\/wardrobe\/items\/)\S+$/).optional(),
       }),
     )
     .max(500),

@@ -3,6 +3,7 @@
 import type { WardrobeColour as Colour, WardrobeItem } from "@/contracts";
 import { cx } from "@/components/ui/cx";
 import { usePhotos } from "./photos";
+import imageSources from "@/content/wardrobe/image-sources.json";
 
 /** Solid swatch colours (only for the small colour dot when a piece has no picture). */
 const SWATCH: Record<Colour, string> = {
@@ -77,17 +78,27 @@ export function FlatLay({ pieces, className }: { pieces: Piece[]; className?: st
   );
 }
 
-/** NiaDB's required credit, wherever their item images appear. */
-export const NIADB_HOST = "meowdb.com";
-export const fromNiaDB = (url: string | undefined) => Boolean(url && new URL(url).hostname.endsWith(NIADB_HOST));
+/** Credits for every cleared image source, wherever their images appear. */
+export const isSourcedImage = (url: string | undefined) => Boolean(url && (url.startsWith("/wardrobe/items/") || /^https:\/\/([a-z0-9-]+\.)*meowdb\.com\//.test(url)));
+/** Kept for existing callers. */
+export const fromNiaDB = isSourcedImage;
 
 export function ImageCredit({ className }: { className?: string }) {
+  const cleared = (imageSources as { name: string; permission: string; attribution: { text: string; url: string } }[]).filter(
+    (s) => s.permission === "granted" || s.permission === "licensed",
+  );
+  const credits = cleared.length ? cleared : (imageSources as { attribution: { text: string; url: string } }[]).slice(0, 1);
   return (
     <p className={cx("text-[0.75rem] leading-snug text-ivory-3", className)}>
       In-game item images and item data:{" "}
-      <a href="https://meowdb.com/gta6/clothes" target="_blank" rel="noopener" className="underline decoration-ivory/30 underline-offset-2 hover:text-ivory-2">
-        NiaDB
-      </a>
+      {credits.map((s, i) => (
+        <span key={s.attribution.url}>
+          {i > 0 && ", "}
+          <a href={s.attribution.url} target="_blank" rel="noopener" className="underline decoration-ivory/30 underline-offset-2 hover:text-ivory-2">
+            {s.attribution.text}
+          </a>
+        </span>
+      ))}
       . Game imagery © Rockstar Games.
     </p>
   );
