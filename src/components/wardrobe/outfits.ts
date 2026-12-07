@@ -298,7 +298,14 @@ export function scoreOutfit(pieces: WardrobeItem[], occasion: Occasion, context:
       if (p.vibes.includes("tactical") || p.vibes.includes("smart")) score -= 2;
     }
   }
-  if (occasion.id === "night" && pieces.some((p) => p.vibes.includes("beach"))) score -= 2;
+  if (occasion.id === "night") {
+    if (pieces.some((p) => p.vibes.includes("beach"))) score -= 2;
+    // Shorts, swimwear and sun hats read as daytime.
+    for (const p of pieces) {
+      const k = kindOf(p);
+      if (k === "shorts" || k === "denimshorts" || k === "swimshorts" || k === "swimbottom" || k === "sunhat" || k === "slides") score -= 4;
+    }
+  }
 
   // Colour.
   const hues = pieces.map((p) => p.colour).filter((c) => !NEUTRAL.has(c) && c !== "metallic" && c !== "print");
@@ -440,12 +447,16 @@ function addExtras(pieces: WardrobeItem[], pool: WardrobeItem[], max: number, ra
   let score = rate(current);
   for (let round = 0; round < max; round++) {
     let best: { pieces: WardrobeItem[]; score: number } | null = null;
+    let basePenalty: number | undefined;
     for (const extra of pool) {
       if (current.some((p) => p.slot === extra.slot && (p.slot !== "accessory" || p.id === extra.id))) continue;
       if (extra.slot === "accessory" && current.filter((p) => p.slot === "accessory").length >= 2) continue;
       const next = [...current, extra];
       const s = rate(next);
-      if (s > score + 0.25 && (!best || s > best.score)) best = { pieces: next, score: s };
+      if (!(s > score + 0.25 && (!best || s > best.score))) continue;
+      // An extra never brings in a styling problem (a sun hat on a night out…).
+      if (totalPenalty(next) > (basePenalty ??= totalPenalty(current))) continue;
+      best = { pieces: next, score: s };
     }
     if (!best) break;
     current = best.pieces;

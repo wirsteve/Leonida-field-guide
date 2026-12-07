@@ -60,6 +60,9 @@ export function PieceImage({ piece, className, label = true }: { piece: Piece; c
  * small. Pieces without a picture show their name instead.
  */
 export function FlatLay({ pieces, className }: { pieces: Piece[]; className?: string }) {
+  const photos = usePhotos();
+  // No real picture of any piece: skip the board (the list below says it all).
+  if (!pieces.some((p) => photos[p.id] ?? p.image)) return null;
   const main = pieces.filter((p) => p.slot === "onepiece" || p.slot === "top" || p.slot === "bottom" || p.slot === "outer");
   const rest = pieces.filter((p) => !main.includes(p));
   return (

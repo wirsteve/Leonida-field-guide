@@ -69,7 +69,15 @@ export function withImpliedProgress(dataset: GuideDataset, snapshot: ProgressSna
   let finished = 0;
   for (const r of story) if (done.has(r.id)) finished = Math.max(finished, chapterOf(r)! - 1);
   for (const [c, last] of lastOf) if (done.has(last.id)) finished = Math.max(finished, c);
-  const prereqs = [...done].filter((id) => !snapshot.completed.includes(id));
+  // Story trophies are earned by finishing their mission: tick them once it's done.
+  const earned = dataset.records
+    .filter((r) => r.public.tags.includes("story-trophy") && !snapshot.completed.includes(r.id))
+    .filter((r) => {
+      const needs = [...requiredCompletions(r.visibleWhen)];
+      return needs.length > 0 && needs.every((id) => done.has(id));
+    })
+    .map((r) => r.id);
+  const prereqs = [...[...done].filter((id) => !snapshot.completed.includes(id)), ...earned];
   // An implied completion outranks an "unsure" mark: it's necessarily done.
   const settle = (completed: string[]): ProgressSnapshot => {
     const all = new Set(completed);

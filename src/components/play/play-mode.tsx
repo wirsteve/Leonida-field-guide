@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Eye, Lightbulb, ListChecks, Compass, Sun, SunDim, X } from "lucide-react";
+import { AlarmClock, ArrowRight, Check, Eye, Lightbulb, ListChecks, Compass, PartyPopper, Sparkles, Sun, SunDim, X } from "lucide-react";
 import type { PublicGuideRecord } from "@/contracts";
 import { useGuide } from "@/components/guide/guide-provider";
 import { useActions } from "@/components/shell/actions-provider";
@@ -59,6 +59,14 @@ export function PlayMode() {
   const story = (evaluation?.records ?? []).filter((r) => r.kind === "story-mission" && open(r));
   const [pickedId, setPickedId] = useState<string | null>(null);
   const record = story.find((r) => r.id === pickedId) ?? story[0];
+  // After "Mission done": a short breather before the next one (what to do in between).
+  const [justDone, setJustDone] = useState<string | null>(null);
+  const finish = (r: PublicGuideRecord) => {
+    void mark(r, "complete");
+    setJustDone(r.nameWithheld ? stripWho(r.name) : r.name);
+    setPickedId(null);
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-ink" style={{ paddingTop: "var(--safe-top)", paddingBottom: "var(--safe-bottom)" }}>
@@ -89,7 +97,7 @@ export function PlayMode() {
           </div>
         )}
 
-        {story.length > 1 && (
+        {!justDone && story.length > 1 && (
           <div role="group" aria-label="Open story missions" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
             {story.map((r, i) => (
               <button
@@ -106,7 +114,14 @@ export function PlayMode() {
           </div>
         )}
 
-        {record && <PlayCard key={record.id} record={record} onDone={() => mark(record, "complete")} />}
+        {justDone ? (
+          <Breather done={justDone} records={evaluation?.records ?? []} next={record} onNext={() => {
+            setJustDone(null);
+            window.scrollTo({ top: 0 });
+          }} />
+        ) : (
+          record && <PlayCard key={record.id} record={record} onDone={() => finish(record)} />
+        )}
       </main>
     </div>
   );
@@ -184,6 +199,63 @@ function BigList({ icon, title, tone, items }: { icon: React.ReactNode; title: s
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Between missions: celebrate, flag anything about to close, suggest one fun detour. */
+function Breather({ done, records, next, onNext }: { done: string; records: PublicGuideRecord[]; next?: PublicGuideRecord; onNext: () => void }) {
+  const lastChance = records.filter((r) => open(r) && r.kind !== "story-mission" && (r.lastChance || r.missable === "yes")).slice(0, 3);
+  const fun = records.filter((r) => open(r) && r.tags.includes("try-this") && !r.lastChance);
+  const pick = fun.length ? fun[(done.length * 7) % fun.length] : undefined;
+  return (
+    <section className="rise-in mt-6 flex flex-1 flex-col" aria-label="Between missions">
+      <p className="eyebrow flex items-center gap-2 text-gold">
+        <PartyPopper size={18} aria-hidden /> Mission done
+      </p>
+      <h1 className="headline mt-2 text-[2.2rem] leading-[1.05] text-ivory">Nice work.</h1>
+      <p className="mt-2 text-[1.05rem] text-ivory-2">{done} is ticked off. Take a breather before the next one.</p>
+
+      {lastChance.length > 0 && (
+        <div className="mt-6 rounded-2xl bg-coral/12 p-4">
+          <p className="eyebrow flex items-center gap-2 text-coral">
+            <AlarmClock size={16} aria-hidden /> Before you move on
+          </p>
+          <ul className="mt-2 space-y-2">
+            {lastChance.map((r) => (
+              <li key={r.id} className="text-[1.05rem] leading-snug text-ivory">
+                {r.name}
+                <span className="block text-[0.875rem] text-ivory-3">{r.lastChance ? "Last chance soon" : "Can be missed"}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {pick && (
+        <div className="mt-4 rounded-2xl bg-panel p-4">
+          <p className="eyebrow flex items-center gap-2 text-sea">
+            <Sparkles size={16} aria-hidden /> Fun detour
+          </p>
+          <p className="mt-2 text-[1.1rem] leading-snug text-ivory">{pick.name}</p>
+          {pick.summary && <p className="mt-1 text-[0.95rem] leading-relaxed text-ivory-2">{pick.summary}</p>}
+        </div>
+      )}
+
+      <div className="mt-auto space-y-2 pt-8">
+        {next ? (
+          <button type="button" onClick={onNext} className="tap inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-2xl bg-sea text-[1.2rem] font-semibold text-ink hover:bg-sea-deep">
+            Next mission <ArrowRight size={22} aria-hidden />
+          </button>
+        ) : (
+          <Link href="/missions" className="tap inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-2xl bg-sea text-[1.2rem] font-semibold text-ink">
+            See what&apos;s open <ArrowRight size={22} aria-hidden />
+          </Link>
+        )}
+        <Link href="/explore" className="tap inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-ivory/8 text-[1rem] text-ivory-2">
+          Explore instead
+        </Link>
+      </div>
     </section>
   );
 }

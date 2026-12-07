@@ -495,8 +495,12 @@ function ChapterGroup({
   onCatchUp: (recordId: string) => Promise<string[]>;
   onTickOthers: (ids: string[]) => Promise<void>;
 }) {
+  const [showAll, setShowAll] = useState(false);
   const [catchUp, setCatchUp] = useState(false);
   const [others, setOthers] = useState<string[] | null>(null);
+  // Long chapters: show what's done, the next few, and fold the rest ("N more ahead").
+  const firstOpen = entries.findIndex((e) => e.status !== "completed");
+  const cut = showAll || catchUp || filter !== "all" || firstOpen < 0 ? entries.length : Math.min(entries.length, firstOpen + 3);
   // Follows "you're here" until the player opens or closes it themselves.
   const [toggled, setToggled] = useState<boolean | null>(null);
   const open = toggled ?? current;
@@ -568,7 +572,7 @@ function ChapterGroup({
             </li>
           )}
           {entries.map((entry, i) =>
-            matchesFilter(entry, filter) ? (
+            matchesFilter(entry, filter) && i < cut ? (
               <RosterRow
                 key={entry.recordId}
                 entry={entry}
@@ -578,6 +582,17 @@ function ChapterGroup({
                 onCatchUp={catchUp && entry.status !== "completed" ? async () => { setOthers(await onCatchUp(entry.recordId)); setCatchUp(false); } : undefined}
               />
             ) : null,
+          )}
+          {cut < entries.length && (
+            <li>
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="tap flex min-h-12 w-full items-center justify-center gap-1.5 text-[0.875rem] font-medium text-sea hover:bg-panel/60"
+              >
+                {entries.length - cut} more story missions ahead · show them
+              </button>
+            </li>
           )}
           {!entries.some((e) => matchesFilter(e, filter)) && (
             <li className="p-4 text-[0.875rem] text-ivory-3">Nothing in this chapter matches that filter.</li>
@@ -637,7 +652,7 @@ function RosterRow({
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2">
-            <span className={cx("truncate text-[0.975rem]", done ? "text-ivory-2" : entry.status === "upcoming" ? "text-ivory-3" : "text-ivory")}>{shown}</span>
+            <span className={cx("line-clamp-2 break-words text-[0.975rem]", done ? "text-ivory-2" : entry.status === "upcoming" ? "text-ivory-3" : "text-ivory")}>{shown}</span>
             <PlayChip playAs={entry.playAs} label={entry.label} />
           </span>
           <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.75rem]">

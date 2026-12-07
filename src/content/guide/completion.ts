@@ -242,7 +242,8 @@ function trophyRecords(storyByName: Map<string, string>): GuideRecord[] {
       summary: `${t.tier} trophy. ${t.how}`,
       guidance: t.how,
       tips: t.tips,
-      tags: ["trophy", TIER_TAG[t.tier]],
+      // Story trophies pop when their mission is done: the engine ticks them automatically.
+      tags: ["trophy", TIER_TAG[t.tier], ...(t.how === "Story progress." ? ["story-trophy"] : [])],
       uniqueExperience: false,
       officialCompletion: "no",
       timing: "anytime",

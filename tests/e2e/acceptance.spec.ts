@@ -206,6 +206,8 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     // Reveal one hidden title.
     await chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 3" }).click();
     await expect(chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 3" })).toHaveCount(0);
+    // Later missions are folded until asked for.
+    await chapterList.getByRole("button", { name: /more story missions ahead/ }).click();
     // Tick mission 5: the missions it depends on (1 and 2 in this branching chapter) tick too.
     await chapterList.getByRole("button", { name: "Mark chapter 3 story mission 5 complete" }).click();
     await expect(chapterList.getByText(/^3 of \d+ done$/)).toBeVisible();
@@ -221,6 +223,7 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await main(page).getByRole("button", { name: "Done" }).first().click();
     const chapterList = main(page).getByRole("region", { name: /Chapter 03 story/ });
     await expect(chapterList.getByText("Play as").first()).toBeAttached();
+    await chapterList.getByRole("button", { name: /more story missions ahead/ }).click();
     const rows = chapterList.getByRole("listitem");
     const all = await rows.count();
     await main(page).getByRole("group", { name: "Filter story missions" }).getByRole("button", { name: "Lucia" }).click();
@@ -258,6 +261,7 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await expect(main(page).getByText("Afternoon Delight").first()).toBeVisible();
     await main(page).getByRole("button", { name: "Done" }).first().click();
     const chapterList = main(page).getByRole("region", { name: /Chapter 03 story/ });
+    await chapterList.getByRole("button", { name: /more story missions ahead/ }).click();
     await chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 3" }).click();
     await chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 4" }).click();
     await expect(main(page).getByRole("region", { name: "Revealed titles" }).getByText("2 hidden titles revealed on this phone.")).toBeVisible();
@@ -268,6 +272,9 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Journal" }).click();
     await main(page).getByRole("button", { name: "Hide all again" }).click();
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Missions" }).click();
+    // The screen may come back as it was left (already expanded).
+    const more = chapterList.getByRole("button", { name: /more story missions ahead/ });
+    if (await more.count()) await more.click();
     await expect(chapterList.getByRole("button", { name: "Reveal the title of chapter 3 story mission 4" })).toBeVisible();
     await expect(main(page).getByRole("region", { name: "Revealed titles" })).toHaveCount(0);
   });
@@ -288,7 +295,13 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await expect(page.getByText(/^Hint 1/)).toBeVisible();
     await page.getByRole("button", { name: "Mission done" }).click();
     await expect(page.getByText(/Marked complete/).first()).toBeVisible();
+    // A breather between missions, starting at the top of the screen.
+    const breather = page.getByRole("region", { name: "Between missions" });
+    await expect(breather.getByText("Nice work.")).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
     await expect(page.getByText(/^Hint 1/)).toHaveCount(0);
+    await breather.getByRole("button", { name: /Next mission/ }).click();
+    await expect(page.getByRole("button", { name: "Mission done" })).toBeVisible();
   });
 
   test("the old Strategy address lands on Missions", async ({ page }) => {
