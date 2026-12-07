@@ -242,15 +242,15 @@ test.describe("§10 missions: tracker and spoiler-free guide", () => {
     await expect(main(page).getByText("Afternoon Delight").first()).toBeVisible();
     await main(page).getByRole("button", { name: "Done" }).first().click();
     const chapterList = main(page).getByRole("region", { name: /Chapter 03 story/ });
-    await expect(chapterList.getByText(/^0 of 27 done$/)).toBeVisible();
+    await expect(chapterList.getByText(/^0 of 28 done$/)).toBeVisible();
     await chapterList.getByRole("button", { name: "Played ahead? Catch up in one tap" }).click();
     await chapterList.getByRole("button", { name: "I'm up to chapter 3 story mission 15", exact: true }).click();
     // Only what it depends on is ticked first: this chapter branches.
     await expect(page.getByText(/Marked \d+ missions? it depends on/)).toBeVisible();
-    await expect(chapterList.getByText(/^14 of 27 done$/)).toHaveCount(0);
+    await expect(chapterList.getByText(/^14 of 28 done$/)).toHaveCount(0);
     // Then one tap for the rest above it.
     await chapterList.getByRole("button", { name: "Yes, tick them too" }).click();
-    await expect(chapterList.getByText(/^14 of 27 done$/)).toBeVisible();
+    await expect(chapterList.getByText(/^14 of 28 done$/)).toBeVisible();
   });
 
   test("revealed titles can be hidden again, one at a time or all at once", async ({ page }) => {
@@ -375,7 +375,7 @@ test.describe("§14 journal", () => {
     await setup(page);
     await page.goto("/journal");
     const stats = main(page).getByRole("region", { name: "Your stats" });
-    await expect(stats.getByText(/^\d+ of 100 story missions$/)).toBeVisible();
+    await expect(stats.getByText(/^\d+ of 101 story missions$/)).toBeVisible();
     await expect(stats.getByText("Days played")).toBeVisible();
     await page.getByLabel("New note").fill("Stash spot: behind the motel");
     await page.getByRole("button", { name: "Add note" }).click();

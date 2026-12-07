@@ -66,6 +66,10 @@ const all = (from: number, to: number, chapter: number, except: number[] = []) =
 
 // ── Chapter 3 ────────────────────────────────────────────────────────────────
 const c3 = (n: number) => `story-3${String(n).padStart(2, "0")}`;
+// Display order follows the published lists (game8, GTA Playbook, Duuro; checked 2026-12-07).
+// Ids never change (they're stored in players' progress); only the order (seq) and unlocks do.
+// The chapter branches: several missions are open at once, so seq is the order guides list them.
+const TYRONE = "story-328";
 const chapter3: GuideRecord[] = [
   mission(c3(1), 301, 3, "Welcome to Vice City", after(CH2_LAST), "both", { gateNote: "starts automatically after the Chapter 2 finale" }),
   mission(c3(2), 302, 3, "Dealer's Choice", after(c3(1)), "Jason"),
@@ -73,27 +77,28 @@ const chapter3: GuideRecord[] = [
   mission(c3(4), 304, 3, "Dubious Provenance", after(c3(2)), "both"),
   mission(c3(5), 305, 3, "Mami Knows Best", after(c3(2)), "Lucia"),
   mission(c3(6), 306, 3, "South Leonida Real Estate", after(c3(5)), "Lucia", { gateNote: "after Mami Knows Best once contact is made, which can take a few days" }),
-  mission(c3(7), 307, 3, "Here, Kitty Kitty", after(c3(4)), "Jason", { conf: "ppx-gb", gateNote: "after the first part of Dubious Provenance" }),
-  mission(c3(8), 308, 3, "Send Money to Lorena", after(c3(5)), "Lucia", { conf: "ppx-gb", notes: "BuckMe payment of $5,000 (PPX)." }),
-  mission(c3(9), 309, 3, "Car Service", after(c3(3)), "Lucia", { aliases: ["Car Services"] }),
-  mission(c3(10), 310, 3, "Send More Money to Lorena", after(c3(8)), "both", { conf: "ppx-gb", notes: "Second $5,000 payment (PPX)." }),
-  mission(c3(11), 311, 3, "Top Billing", after(c3(9)), "both"),
-  mission(c3(12), 312, 3, "Boobie Time", after(c3(4)), "Jason"),
-  mission(c3(13), 313, 3, "First Impressions", after(c3(9)), "both"),
-  mission(c3(14), 314, 3, "Caught Slipping", after(c3(12), c3(13)), "both", { conf: "ppx-gb" }),
-  mission(c3(15), 315, 3, "Crosstown Traffic", after(c3(9)), "both"),
-  mission(c3(16), 316, 3, "Credit Check", after(c3(15)), "both"),
-  mission(c3(17), 317, 3, "Steal the Zorrusso for Randy", after(c3(15)), "both", { aliases: ["Clonin' Keys, Makin' Gs", "Clonin' Keys, Makin' G's", "Steal the Zorruso for Randy"] }),
-  mission(c3(18), 318, 3, "Ride or Die", after(c3(16)), "Jason"),
+  mission(c3(8), 307, 3, "Send Money to Lorena", after(c3(5)), "Lucia", { conf: "ppx-gb", notes: "BuckMe payment of $5,000 (PPX). Some guides count it as a story task, not a mission." }),
+  mission(TYRONE, 308, 3, "Tyrone", after(c3(4)), "Jason", { gateNote: "after the first part of Dubious Provenance; some guides fold it into Here, Kitty Kitty", notes: "Listed as its own story mission by game8, GTA Playbook, Duuro and Atlas; PowerPyx and GTABase merge it into Here, Kitty Kitty." }),
+  mission(c3(7), 309, 3, "Here, Kitty Kitty", after(TYRONE), "Jason", { conf: "ppx-gb", gateNote: "after Tyrone" }),
+  mission(c3(9), 310, 3, "Car Service", after(c3(3)), "Lucia", { aliases: ["Car Services"] }),
+  mission(c3(10), 311, 3, "Send More Money to Lorena", after(c3(8)), "both", { conf: "ppx-gb", notes: "Second $5,000 payment (PPX). Some guides count it as a story task, not a mission." }),
+  mission(c3(11), 312, 3, "Top Billing", after(c3(9)), "both"),
+  mission(c3(12), 313, 3, "Boobie Time", after(c3(4)), "Jason"),
+  mission(c3(13), 314, 3, "First Impressions", after(c3(9)), "both"),
+  mission(c3(14), 315, 3, "Caught Slipping", after(c3(12), c3(13)), "both", { conf: "ppx-gb" }),
+  mission(c3(15), 316, 3, "Crosstown Traffic", after(c3(9)), "both"),
+  mission(c3(16), 317, 3, "Credit Check", after(c3(15)), "both"),
+  mission(c3(17), 318, 3, "Steal the Zorrusso for Randy", after(c3(16)), "both", { aliases: ["Clonin' Keys, Makin' Gs", "Clonin' Keys, Makin' G's", "Steal the Zorruso for Randy"], gateNote: "Randy calls after Crosstown Traffic and Credit Check" }),
   mission(c3(19), 319, 3, "Sinfrontera National Bank", after(c3(16)), "both"),
   mission(c3(20), 320, 3, "Security Expert", after(c3(19)), "both"),
-  mission(c3(21), 321, 3, "Company Property", after(c3(20)), "both"),
-  mission(c3(22), 322, 3, "The Missing Link", after(c3(21)), "Lucia"),
-  mission(c3(23), 323, 3, "Safe Word", after(c3(21)), "both"),
-  mission(c3(24), 324, 3, "Cooties", after(c3(18)), "Lucia"),
-  mission(c3(25), 325, 3, "Hidden Charges", after(c3(21), c3(24)), "both"),
-  mission(c3(26), 326, 3, "Bricked Up", after(...all(1, 25, 3)), "both", { gateNote: "after Hidden Charges and all other remaining Chapter 3 main missions" }),
-  mission(c3(27), 327, 3, "The Cartel Heist", after(...all(1, 26, 3)), "both", { save: true, gateNote: "needs every other Chapter 3 main mission" }),
+  mission(c3(18), 321, 3, "Ride or Die", after(c3(16)), "Jason", { gateNote: "after Credit Check; the text usually arrives later, so most guides list it after Security Expert" }),
+  mission(c3(21), 322, 3, "Company Property", after(c3(20)), "both"),
+  mission(c3(22), 323, 3, "The Missing Link", after(c3(21)), "Lucia"),
+  mission(c3(23), 324, 3, "Safe Word", after(c3(21)), "both"),
+  mission(c3(24), 325, 3, "Cooties", after(c3(18)), "Lucia"),
+  mission(c3(25), 326, 3, "Hidden Charges", after(c3(21), c3(24)), "both"),
+  mission(c3(26), 327, 3, "Bricked Up", after(...all(1, 25, 3), TYRONE), "both", { gateNote: "after Hidden Charges and all other remaining Chapter 3 main missions" }),
+  mission(c3(27), 328, 3, "The Cartel Heist", after(...all(1, 26, 3), TYRONE), "both", { save: true, gateNote: "needs every other Chapter 3 main mission" }),
 ];
 
 // ── Chapter 4 ────────────────────────────────────────────────────────────────
