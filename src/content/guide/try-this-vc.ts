@@ -58,6 +58,14 @@ function toRecord(item: Item): GuideRecord {
       timing: missable ? "now" : "anytime",
       ...(missable ? { lastChanceCopy: "Last chance: do this before your next story mission." } : {}),
     },
+    // Only two coarse, already-reached areas are named (finer place names stay out: spoilers).
+    ...(item.unlockAfter === "chapter-3-start" && item.area
+      ? /vice/i.test(item.area)
+        ? { area: "vice-city" }
+        : /port gellhorn/i.test(item.area) && !/near/i.test(item.area)
+          ? { area: "port-gellhorn" }
+          : {}
+      : {}),
     restricted: {
       ...(item.surprise ? { notes: `Surprise: ${item.surprise}${item.area ? ` (area: ${item.area})` : ""}` } : {}),
       ...(item.missable ? { internalExplanation: `Missable: ${item.missable}` } : {}),

@@ -485,3 +485,32 @@ test.describe("§6 & §15 quality, PWA and iPhone fit", () => {
     expect(problems).toEqual([]);
   });
 });
+
+test.describe("viral moments", () => {
+  const PNG = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==",
+    "base64",
+  );
+
+  test("pull off a fun item, keep a screenshot, and see it in the highlight reel", async ({ page }) => {
+    await setup(page);
+    await page.goto("/catch-up?to=cp-214");
+    await expect(page).toHaveURL(/\/$/);
+    await page.goto("/explore");
+    await main(page).getByRole("toolbar", { name: "Filters" }).getByRole("button", { name: "Try this" }).click();
+    // Open the first fun item (its name comes from its "Mark … done" button).
+    const tick = main(page).getByRole("button", { name: /^Mark .+ (complete|done)$/ }).first();
+    const name = (await tick.getAttribute("aria-label"))!.replace(/^Mark /, "").replace(/ (complete|done)$/, "");
+    await main(page).getByText(name, { exact: true }).first().click();
+    const sheet = page.getByRole("dialog");
+    await sheet.getByRole("button", { name: "I pulled it off" }).click();
+    await expect(sheet.getByText("Your moment")).toBeVisible();
+    await sheet.getByLabel(/Add a screenshot of/).setInputFiles({ name: "moment.png", mimeType: "image/png", buffer: PNG });
+    await expect(sheet.getByRole("img", { name: /Your screenshot of/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Journal" }).click();
+    const reel = main(page).getByRole("region", { name: "Highlight reel" });
+    await expect(reel.getByText("1 pulled off")).toBeVisible();
+    await expect(reel.locator("img")).toHaveCount(1);
+  });
+});

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PLAYER_STATE_SCHEMA_VERSION, type ProgressSnapshot } from "@/contracts";
 import { loadGuideDataset } from "@/content/guide";
 import { evaluateGuide } from "@/server/guide/evaluate";
-import { answer, SUGGESTIONS } from "@/components/ask/answer";
+import { answer, dontMissNotes, SUGGESTIONS } from "@/components/ask/answer";
 import { guessItem } from "@/components/wardrobe/outfits";
 
 const dataset = loadGuideDataset();
@@ -86,5 +86,16 @@ describe("Ask the guide", () => {
     expect(a.topic).toBe("outfit");
     expect(a.headline).toMatch(/^Lucia for beach day: .*denim shorts/);
     expect(a.headline).not.toMatch(/heels/);
+  });
+
+  it("missable answers include the next missions' own don't-miss notes", () => {
+    const { evaluation: ch3 } = evaluationThrough("story-215");
+    const notes = dontMissNotes(ch3);
+    const a = answer("anything I can miss in chapter 3?", ch3);
+    expect(a.topic).toBe("missable");
+    if (notes.length) {
+      expect(a.body).toContain(notes[0].text);
+      expect(a.actions[0]).toMatchObject({ kind: "record", recordId: notes[0].recordId });
+    }
   });
 });

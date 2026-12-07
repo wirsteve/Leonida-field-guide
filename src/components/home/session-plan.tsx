@@ -20,7 +20,7 @@ export function SessionPlanCard({ evaluation, state }: { evaluation: GuideEvalua
 
   const rows: { key: string; icon: React.ReactNode; label: string; tone: string; record?: PublicGuideRecord }[] = [
     { key: "story", icon: <BookOpen size={18} aria-hidden />, label: "Story beat", tone: "text-gold", record: plan.story },
-    { key: "side", icon: <Sparkles size={18} aria-hidden />, label: plan.sideIsLeftover ? "Side story · left over from earlier" : "Side story", tone: "text-sea", record: plan.side },
+    { key: "side", icon: <Sparkles size={18} aria-hidden />, label: plan.sideIsCityFun ? "Out in the city" : plan.sideIsLeftover ? "Side story · left over from earlier" : "Side story", tone: "text-sea", record: plan.side },
     { key: "stupid", icon: <Flame size={18} aria-hidden />, label: "Something stupid", tone: "text-coral", record: plan.stupid },
     { key: "chill", icon: <Coffee size={18} aria-hidden />, label: "Chill", tone: "text-ivory-2", record: plan.chill },
   ];

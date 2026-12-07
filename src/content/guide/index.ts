@@ -33,6 +33,8 @@ const dataset: GuideDataset = {
   areas: [
     { id: "port-gellhorn", label: "Port Gellhorn", visibleWhen: { completed: CH1_LAST } },
     { id: "kelly-county", label: "Kelly County", visibleWhen: { completed: CH1_LAST } },
+    // The big city, once Chapter 3 begins (its own fun items use it).
+    { id: "vice-city", label: "Vice City", visibleWhen: { completed: "story-215" } },
   ],
   records: [...stages, ...laterStages, ...allStory, ...chapter2Records, ...side12, ...side345, ...laterPrep, ...tryThisRecords, ...tryThisRecords2, ...tryThisViceCity, ...challengeIdeas, ...pastimes, ...completionRecords(storyByName)],
 };
