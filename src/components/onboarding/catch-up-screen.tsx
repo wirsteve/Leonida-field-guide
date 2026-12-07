@@ -53,9 +53,17 @@ export function CatchUpScreen() {
           <>
             <p className="headline text-[1.6rem] text-ivory">That link didn&apos;t work.</p>
             <p className="mt-2 text-[0.95rem] text-ivory-3">Nothing was changed.</p>
-            <Link href="/" className="tap mt-6 inline-flex min-h-11 items-center text-sea">
-              Go to the guide
-            </Link>
+            <p className="mx-auto mt-4 max-w-[32ch] text-[0.95rem] leading-relaxed text-ivory-2">
+              To catch up by hand, open Missions, find the mission you&apos;re on and tap &ldquo;I&apos;m up to this one&rdquo;.
+            </p>
+            <div className="mt-6 flex justify-center gap-3">
+              <Link href="/missions" className="tap inline-flex min-h-11 items-center rounded-full bg-sea px-5 font-medium text-ink">
+                Catch up in Missions
+              </Link>
+              <Link href="/" className="tap inline-flex min-h-11 items-center text-sea">
+                Go to the guide
+              </Link>
+            </div>
           </>
         ) : (
           <p className="headline text-[1.6rem] text-ivory">Updating your progress…</p>

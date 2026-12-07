@@ -292,6 +292,15 @@ const OCCASION_WORDS: [OccasionId, RegExp][] = [
 
 /** "What should Lucia wear to the beach?": the top idea from the player's own Wardrobe. */
 function outfitAnswer(q: string, wardrobe?: Wardrobe): AskAnswer {
+  // "Where can I buy clothes?": point at the real catalogue (store names stay out: some are places).
+  if (/\b(buy|buying|shop|shops|shopping|store|stores|purchase|where (can|do) i get)\b/.test(q)) {
+    return {
+      topic: "outfit",
+      headline: "Every clothing store sells its own range. Browse the real items and prices in the Wardrobe's Shop catalogue.",
+      body: "Tick what you already own there and outfit ideas start using it straight away.",
+      actions: [{ kind: "link", href: "/wardrobe", label: "Open the Shop catalogue" }],
+    };
+  }
   const both = /\b(both|couple|match|matching|together|twin|twinning)\b/.test(q);
   const who: Who = /\blucia\b/.test(q) && !/\bjason\b/.test(q) ? "Lucia" : "Jason";
   const occasionId = OCCASION_WORDS.find(([, re]) => re.test(q))?.[0] ?? "any";
