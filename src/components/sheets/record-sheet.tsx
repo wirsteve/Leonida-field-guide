@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CircleHelp, Clock, Handshake, MapPin, RotateCcw, ShieldCheck, Sparkles, Trophy, UserRound } from "lucide-react";
+import { Check, CircleHelp, Clock, Handshake, MapPin, PartyPopper, RotateCcw, ShieldCheck, Sparkles, Trophy, UserRound } from "lucide-react";
 import { useGuide, useRecord } from "@/components/guide/guide-provider";
 import { CONFIDENCE_LABEL, KIND_LABEL, isOutstanding, sourceLine, triLabel } from "@/components/guide/labels";
 import { useActions } from "@/components/shell/actions-provider";
@@ -8,6 +8,7 @@ import { Button, formatCash, formatMinutes } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/sheet";
 import { CashPlan, cashGoalOf } from "@/components/money/cash-plan";
 import { MissionGuide } from "./mission-guide";
+import { MomentPhoto, isFunItem } from "@/components/journal/highlights";
 import { useRevealedTitles } from "@/components/missions/reveal";
 
 export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose: () => void }) {
@@ -40,10 +41,12 @@ export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose:
                 className="flex-1"
                 onClick={async () => {
                   await mark(record, "complete");
-                  onClose();
+                  // Fun items stay open so the player can add their screenshot of the moment.
+                  if (!isFunItem(record)) onClose();
                 }}
               >
-                <Check size={18} aria-hidden /> Mark complete
+                {isFunItem(record) ? <PartyPopper size={18} aria-hidden /> : <Check size={18} aria-hidden />}
+                {isFunItem(record) ? "I pulled it off" : "Mark complete"}
               </Button>
               {record.status !== "unsure" && (
                 <Button size="lg" onClick={() => mark(record, "unsure")}>
@@ -86,6 +89,7 @@ export function RecordSheet({ recordId, onClose }: { recordId?: string; onClose:
       )}
 
       {hiddenTitle && <RevealTitle recordId={record.id} />}
+      {isFunItem(record) && record.status === "completed" && <MomentPhoto record={record} />}
 
       <p className="text-[1rem] leading-relaxed text-ivory-2">{record.summary}</p>
 

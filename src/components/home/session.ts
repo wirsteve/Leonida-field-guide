@@ -31,6 +31,8 @@ export interface SessionPlan {
   side?: PublicGuideRecord;
   /** True when no current-chapter side story is open and this one is from earlier. */
   sideIsLeftover?: boolean;
+  /** True when, with only earlier leftovers open, the side slot holds fun in the new area instead. */
+  sideIsCityFun?: boolean;
   stupid?: PublicGuideRecord;
   chill?: PublicGuideRecord;
 }
@@ -44,14 +46,23 @@ export function planSession(evaluation: GuideEvaluation, seed: number): SessionP
   // Side stories in the engine's order: current chapter first, earlier leftovers last.
   const sides = records.filter((r) => r.kind === "side-mission" && open(r) && r.name !== "Spoiler").sort(byQueue);
   const fresh = sides.filter((r) => evaluation.queue.find((q) => q.recordId === r.id)?.priority !== "optional");
-  const stupid = records.filter((r) => isTryThis(r) && open(r));
+  const stupidAll = records.filter((r) => isTryThis(r) && open(r));
+  // Once the city is open, its fun comes first (anything left in earlier areas still counts).
+  const newest = evaluation.areas.at(-1)?.id;
+  const local = newest ? stupidAll.filter((r) => r.area?.id === newest) : [];
+  const stupid = local.length ? local : stupidAll;
   const chill = records.filter((r) => isPastime(r) && open(r));
+  const funPick = stupidAll.find((r) => r.lastChance || r.timing === "now") ?? pick(stupid, seed);
+  const leftover = fresh.length === 0 && sides.length > 0;
+  // Only leftovers from earlier? Offer a second fun thing in the new area instead.
+  const cityAlt = leftover ? local.filter((r) => r.id !== funPick?.id) : [];
   return {
     story,
-    side: (fresh.length ? fresh : sides)[0],
-    sideIsLeftover: fresh.length === 0 && sides.length > 0,
+    side: cityAlt.length ? pick(cityAlt, seed * 17 + 3) : (fresh.length ? fresh : sides)[0],
+    sideIsLeftover: leftover && cityAlt.length === 0,
+    sideIsCityFun: cityAlt.length > 0,
     // A time-limited find beats a random one: it won't be there later.
-    stupid: stupid.find((r) => r.lastChance || r.timing === "now") ?? pick(stupid, seed),
+    stupid: funPick,
     chill: pick(chill, seed * 31 + 7),
   };
 }

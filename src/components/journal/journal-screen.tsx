@@ -11,6 +11,7 @@ import { Button, Card, SectionLabel } from "@/components/ui/primitives";
 import { cx } from "@/components/ui/cx";
 import { useRevealedTitles } from "@/components/missions/reveal";
 import { StatsCard } from "./stats-card";
+import { HighlightReel } from "./highlights";
 import { AccountCard } from "@/components/account/account-card";
 import { useAccount } from "@/components/account/sync-provider";
 import { wardrobe as wardrobeStore, wardrobeSnapshot } from "@/components/wardrobe/store";
@@ -18,12 +19,14 @@ import { parseBackup } from "@/persistence/backup";
 
 export function JournalScreen() {
   const { evaluation, state } = useGuide();
+  const { openRecord } = useActions();
 
   return (
     <main className="page">
       <PageHeader eyebrow="Journal" title="Your journal" lede="Milestones, notes and backups. Saved on this device." />
 
       {evaluation && <StatsCard evaluation={evaluation} state={state} />}
+      <HighlightReel onOpen={openRecord} />
       <div className="mt-4">
         <AccountCard />
       </div>

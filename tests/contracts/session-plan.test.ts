@@ -47,4 +47,19 @@ describe("tonight's session", () => {
     const plan = planSession(e, 3);
     expect(plan.stupid?.id).toBe("vvc-1010-murals");
   });
+
+  it("once in the city, its fun comes first, and an earlier leftover makes way for it", () => {
+    expect(story).toContain("story-301");
+    const start = evaluateGuide(dataset, snap("story-301"));
+    expect(start.areas.map((a) => a.id)).toContain("vice-city");
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const plan = planSession(start, seed);
+      if (plan.stupid && !plan.stupid.lastChance && plan.stupid.timing !== "now") expect(plan.stupid.area?.id).toBe("vice-city");
+      if (plan.sideIsCityFun) {
+        expect(plan.side?.tags).toContain("try-this");
+        expect(plan.side?.area?.id).toBe("vice-city");
+        expect(plan.sideIsLeftover).toBe(false);
+      }
+    }
+  });
 });

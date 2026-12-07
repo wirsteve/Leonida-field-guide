@@ -74,7 +74,9 @@ function forbidden(snapshot: ProgressSnapshot): { needle: string; why: string }[
   }
   // Canonical titles we deliberately withhold are never projected, at any point.
   for (const [id, title] of Object.entries({ ...TITLE_NOTES, ...LATER_TITLE_NOTES })) out.push({ needle: title.toLowerCase(), why: `withheld canonical title of ${id}` });
-  for (const area of dataset.areas) if (!meets(area.visibleWhen, done)) add(area.label, `ineligible area ${area.id}`);
+  // An area that isn't open yet must not be projected. Its id is what a projection would carry
+  // (a city's name can appear earlier in ordinary text, which the name lints already police).
+  for (const area of dataset.areas) if (!meets(area.visibleWhen, done)) add(`"${area.id}"`, `ineligible area ${area.id}`);
   return out;
 }
 

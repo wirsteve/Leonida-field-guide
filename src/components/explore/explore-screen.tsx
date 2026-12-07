@@ -120,7 +120,7 @@ export function ExploreScreen() {
             <Chip active={area === null} onClick={() => setArea(null)} subtle>
               Everywhere
             </Chip>
-            {evaluation!.areas.map((a) => (
+            {[...evaluation!.areas].reverse().map((a) => (
               <Chip key={a.id} active={area === a.id} onClick={() => setArea(a.id)} subtle>
                 <MapPin size={13} aria-hidden /> {a.label}
               </Chip>

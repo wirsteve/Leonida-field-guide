@@ -140,6 +140,8 @@ function Verdict({ result, onBack }: { result: MissionCheckResult; onBack: () =>
         )}
       </div>
 
+      <MissionPrep result={result} />
+
       {result.tasks.length > 0 && (
         <div className="mt-5">
           <p className="eyebrow text-ivory-3">Finish first</p>
@@ -172,6 +174,35 @@ function Verdict({ result, onBack }: { result: MissionCheckResult; onBack: () =>
       <Button variant="ghost" className="mt-5" onClick={onBack}>
         <ArrowLeft size={18} aria-hidden /> Check another mission
       </Button>
+    </div>
+  );
+}
+
+/** Whatever the verdict, the practical part: who you play as, how long, what to have ready. */
+function MissionPrep({ result }: { result: MissionCheckResult }) {
+  const { evaluation } = useGuide();
+  const record = result.matched ? evaluation?.records.find((r) => r.id === result.matched!.recordId) : undefined;
+  if (!record) return null;
+  const prep = record.prep ?? [];
+  const facts = [
+    record.playAs && `Play as ${record.playAs === "Both" ? "Jason & Lucia" : record.playAs}`,
+    record.estimatedMinutes && `About ${record.estimatedMinutes.min === record.estimatedMinutes.max ? record.estimatedMinutes.min : `${record.estimatedMinutes.min}–${record.estimatedMinutes.max}`} min`,
+  ].filter(Boolean);
+  if (!prep.length && !facts.length) return null;
+  return (
+    <div className="mt-5 rounded-2xl border border-rule bg-panel/60 p-4">
+      <p className="eyebrow text-gold">Before you start</p>
+      {facts.length > 0 && <p className="mt-1.5 text-[0.9rem] text-ivory-2">{facts.join(" · ")}</p>}
+      {prep.length > 0 && (
+        <ul className="mt-2 space-y-1.5">
+          {prep.map((p) => (
+            <li key={p} className="flex gap-2 text-[0.95rem] leading-snug text-ivory">
+              <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-gold" />
+              {p}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

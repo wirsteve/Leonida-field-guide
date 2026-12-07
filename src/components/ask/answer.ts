@@ -189,9 +189,35 @@ function advanceAnswer(e: GuideEvaluation): AskAnswer {
   };
 }
 
+/**
+ * "Don't miss" notes from the mission guides of story missions the player can
+ * start now: the same warnings the mission sheet shows, in one place.
+ */
+export function dontMissNotes(e: GuideEvaluation): { recordId: string; mission: string; text: string }[] {
+  return e.records
+    .filter((r) => r.kind === "story-mission" && open(r))
+    .flatMap((r) =>
+      (r.prep ?? [])
+        .filter((p) => /^don.t miss/i.test(p))
+        .map((p) => ({ recordId: r.id, mission: r.name, text: p.replace(/^don.t miss:?\s*/i, "") })),
+    );
+}
+
 function missableAnswer(e: GuideEvaluation): AskAnswer {
   const at = e.records.filter((r) => open(r) && (r.lastChance || r.missable === "yes"));
   const unsure = e.records.some((r) => open(r) && r.missable === "unknown");
+  const notes = dontMissNotes(e);
+  if (notes.length) {
+    return {
+      topic: "missable",
+      headline: `${at.length + notes.length} thing${at.length + notes.length === 1 ? "" : "s"} you could miss`,
+      body: `During your next mission: ${notes.map((n) => n.text).join(" ")}${at.length ? " And do these before you move the story on." : ""}`,
+      actions: [
+        ...notes.slice(0, 2).map((n) => ({ kind: "record" as const, recordId: n.recordId, label: `Mission guide: ${n.mission}` })),
+        ...at.slice(0, 4).map((r) => ({ kind: "record" as const, recordId: r.id, label: r.lastChance ? `Last chance: ${r.name}` : r.name })),
+      ],
+    };
+  }
   if (at.length === 0) {
     return {
       topic: "missable",
